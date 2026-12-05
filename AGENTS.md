@@ -48,22 +48,22 @@ This application serves the Pádel in Río association in Riotorto. It manages m
 - Use function components, call hooks at the top level, and derive stable keys from the data. Calculate derived values during rendering and use effects to synchronize with external systems. Handle loading, error, and empty states in data-driven views.
 - `next.config.ts` enables `cacheComponents`. Use `"use cache"`, `cacheLife`, and `cacheTag` for shareable reads. Keep `cookies()`, `headers()`, and identity-dependent data outside shared caches. Use `Suspense` or `loading.tsx` when dynamic content needs a loading state.
 - After a successful mutation, use `updateTag` in a Server Action when users need to see their changes immediately. Use `revalidateTag(tag, "max")` when background revalidation is sufficient, including from Route Handlers.
-- Validate inputs, sessions, and permissions on the server for actions and handlers that require protected access. `proxy.ts` refreshes the session and applies the navigation rules from `lib/auth/route-rules.ts`. Protected operations require their own authorization check or an applicable RLS policy.
+- Validate inputs, sessions, and permissions on the server for actions and handlers that require protected access. `src/proxy.ts` refreshes the session and applies the navigation rules from `src/lib/auth/route-rules.ts`. Protected operations require their own authorization check or an applicable RLS policy.
 
 ## Project structure and code style
 
 | Path                   | Responsibility                                                                                   |
 | ---------------------- | ------------------------------------------------------------------------------------------------ |
-| `app/`                 | Public, authentication, and administration routes, plus HTTP handlers.                           |
-| `app/actions/`         | Server Functions grouped by domain. They delegate to services and coordinate cache invalidation. |
-| `server/services/`     | Business rules and operation coordination.                                                       |
-| `server/repositories/` | Supabase queries, RPC calls, and Storage access.                                                 |
-| `components/`          | Domain components, shared components under `common/`, and UI primitives under `ui/`.             |
-| `lib/`                 | Authentication, Supabase clients, integrations, domain functions, and types.                     |
+| `src/app/`                 | Public, authentication, and administration routes, plus HTTP handlers.                           |
+| `src/app/actions/`         | Server Functions grouped by domain. They delegate to services and coordinate cache invalidation. |
+| `src/server/services/`     | Business rules and operation coordination.                                                       |
+| `src/server/repositories/` | Supabase queries, RPC calls, and Storage access.                                                 |
+| `src/components/`          | Domain components, shared components under `common/`, and UI primitives under `ui/`.             |
+| `src/lib/`                 | Authentication, Supabase clients, integrations, domain functions, and types.                     |
 | `public/`              | Static images, icons, documents, and other assets.                                               |
 | `supabase/`            | Local configuration, migrations, seed data, email templates, and SQL snippets.                   |
 
-- Use TypeScript 5.9 in strict mode and `.tsx` for JSX. Use `import type` for type-only imports and `@/` for imports across project areas. Reuse the types in `lib/types/` and the generated database types. Use `unknown` and narrow it when an input's shape is uncertain.
+- Use TypeScript 5.9 in strict mode and `.tsx` for JSX. Use `import type` for type-only imports and `@/` for imports across project areas. Reuse the types in `src/lib/types/` and the generated database types. Use `unknown` and narrow it when an input's shape is uncertain.
 - Keep all application code fully typed. Define explicit types for component props, exported function parameters and return values, and data that crosses API or database boundaries. Let TypeScript infer local types when the inference is precise. Avoid `any`, unchecked type assertions, and type-check suppressions. Validate external data at runtime before using it as a domain type.
 - Use `kebab-case` for new application files, `PascalCase` for components and types, and `camelCase` for functions and variables. Follow Next.js conventions for special filenames and preserve existing names unless the task calls for a rename.
 - Give functions descriptive names that contain a verb and convey what they do, such as `calculateStandings`, `findMemberById`, or `isRegistrationOpen`. Keep names required by framework conventions or existing public contracts, and name React components after what they render.
@@ -78,19 +78,19 @@ This application serves the Pádel in Río association in Riotorto. It manages m
 
 ## UI and integrations
 
-- **Tailwind CSS 4 and PostCSS.** Use the semantic tokens and CSS variables in `app/globals.css`, configured through `@theme inline`. The app imports `tw-animate-css` and shadcn styles. Montserrat and JetBrains Mono load through `next/font`.
-- **shadcn/ui.** Follow `components.json` (`base-vega`, TypeScript, and RSC). Reuse Base UI and Radix primitives from `components/ui/`, Class Variance Authority variants, and `cn()` from `lib/utils.ts` (clsx and tailwind-merge). Use Lucide for general icons and the existing brand icons in `components/icons/`.
+- **Tailwind CSS 4 and PostCSS.** Use the semantic tokens and CSS variables in `src/app/globals.css`, configured through `@theme inline`. The app imports `tw-animate-css` and shadcn styles. Montserrat and JetBrains Mono load through `next/font`.
+- **shadcn/ui.** Follow `components.json` (`base-vega`, TypeScript, and RSC). Reuse Base UI and Radix primitives from `src/components/ui/`, Class Variance Authority variants, and `cn()` from `src/lib/utils.ts` (clsx and tailwind-merge). Use Lucide for general icons and the existing brand icons in `src/components/icons/`.
 - **Controls and views.** Use Sonner for notifications, the existing input-otp and React DayPicker primitives for codes and dates, TanStack Table for the member table, Embla for carousels, and React DnD for the assignment board. Keep mouse and touch support on the board. The notification component uses `next-themes`.
-- **Accessibility and mobile.** Keep accessible labels, keyboard navigation, visible focus, and interaction states. Check navigation changes on mobile and desktop. Preserve installation assets and settings in `app/manifest.json`, `app/layout.tsx`, and `public/icons/`.
-- **Maps and documents.** Google Maps uses `@vis.gl/react-google-maps` and `NEXT_PUBLIC_GOOGLE_MAPS_KEY`. Markdown documents use `react-markdown`, `remark-gfm`, and `app/css/typeset.css`. Match PDFs render on the server with `@react-pdf/renderer` from `lib/pdf/`.
-- **Telegram.** The webhook in `app/telegram/route.ts` verifies the secret header and delegates to `lib/telegram/`. Preserve authorization checks for administrative commands. Keep `TELEGRAM_BOT_TOKEN`, `TELEGRAM_WEBHOOK_SECRET`, and `ADMIN_CHAT_IDS` on the server. `npm run tunnel` uses `cloudflared` and registers a webhook, replacing the bot's active webhook. Use a development bot for testing.
+- **Accessibility and mobile.** Keep accessible labels, keyboard navigation, visible focus, and interaction states. Check navigation changes on mobile and desktop. Preserve installation assets and settings in `src/app/manifest.json`, `src/app/layout.tsx`, and `public/icons/`.
+- **Maps and documents.** Google Maps uses `@vis.gl/react-google-maps` and `NEXT_PUBLIC_GOOGLE_MAPS_KEY`. Markdown documents use `react-markdown`, `remark-gfm`, and `src/app/css/typeset.css`. Match PDFs render on the server with `@react-pdf/renderer` from `src/lib/pdf/`.
+- **Telegram.** The webhook in `src/app/telegram/route.ts` verifies the secret header and delegates to `src/lib/telegram/`. Preserve authorization checks for administrative commands. Keep `TELEGRAM_BOT_TOKEN`, `TELEGRAM_WEBHOOK_SECRET`, and `ADMIN_CHAT_IDS` on the server. `npm run tunnel` uses `cloudflared` and registers a webhook, replacing the bot's active webhook. Use a development bot for testing.
 
 ## Supabase and PostgreSQL
 
-- Use the typed clients in `lib/supabase/` (Supabase SDK and `@supabase/ssr`). The browser client uses the publishable key, the server client with cookies uses the current session, and the Proxy client refreshes it. Use the anonymous client without cookies for public reads when policies allow it.
-- Restrict `SUPABASE_SERVICE_KEY` and the admin client to operations that require elevated privileges. The admin client bypasses RLS. Use `isAdmin` from `lib/auth/permissions.ts` to check `app_metadata.admin`.
+- Use the typed clients in `src/lib/supabase/` (Supabase SDK and `@supabase/ssr`). The browser client uses the publishable key, the server client with cookies uses the current session, and the Proxy client refreshes it. Use the anonymous client without cookies for public reads when policies allow it.
+- Restrict `SUPABASE_SERVICE_KEY` and the admin client to operations that require elevated privileges. The admin client bypasses RLS. Use `isAdmin` from `src/lib/auth/permissions.ts` to check `app_metadata.admin`.
 - Add a new migration under `supabase/migrations/` for changes to tables, constraints, RPC functions, grants, RLS, or Storage. Use `supabase/snippets/` as a reference for manual tasks and `supabase/seed.sql` for development data. Review affected role permissions and bucket access.
-- `npm run supabase:start` starts local Supabase through the CLI. After applying schema changes locally, run `npm run update-types` to regenerate `lib/database.types.ts`. `npm run db:reset` clears local data, including authentication accounts, and regenerates types.
+- `npm run supabase:start` starts local Supabase through the CLI. After applying schema changes locally, run `npm run update-types` to regenerate `src/lib/database.types.ts`. `npm run db:reset` clears local data, including authentication accounts, and regenerates types.
 - Supabase Auth manages authentication and email templates. Google OAuth is declared in `supabase/config.toml`, and the confirmation template is in `supabase/templates/`. The README mentions Resend. Verify the active provider in the relevant environment before changing email delivery.
 
 ## Verification and deployment

@@ -101,11 +101,13 @@ Web application for the **Pádel in Río** association, built with Next.js and S
 
 ```
 padel-in-rio-web/
-├── app/               # Routes and pages (Next.js App Router)
-├── components/        # Reusable UI components
-├── lib/               # Utilities
 ├── public/            # Static assets
-├── server/            # DB connection and services
+├── src/
+│   ├── app/           # Routes and pages (Next.js App Router)
+│   ├── components/    # Reusable UI components
+│   ├── lib/           # Shared utilities, integrations, and types
+│   ├── server/        # Repositories and services
+│   └── proxy.ts       # Session refresh and route access
 └── supabase/          # Migrations, seeds, and local configuration
 ```
 
@@ -119,6 +121,6 @@ padel-in-rio-web/
 | `npm run lint` | 🧹 Runs the linter over the codebase. |
 | `npm run typecheck` | ✅ Runs type checking. |
 | `npm run supabase:start` | 🐳 Starts the local Supabase stack. |
-| `npm run update-types` | 🔄 Updates `/lib/database.types.ts` based on the DB schema. |
+| `npm run update-types` | 🔄 Updates `src/lib/database.types.ts` based on the DB schema. |
 | `npm run db:reset` | ♻️ Resets the DB to the migrations and updates types. |
 | `npm run tunnel` | 🌐 Starts the HTTPS tunnel and configures the Telegram webhook. |

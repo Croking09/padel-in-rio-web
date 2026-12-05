@@ -11,7 +11,7 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "supabase:start": "supabase start",
-    "update-types": "supabase gen types --lang typescript > database.types.ts",
+    "update-types": "supabase gen types --lang typescript > src/lib/database.types.ts",
     "db:reset": "supabase db reset && npm run update-types",
     "tunnel": "node tunnel.mjs"
   },
