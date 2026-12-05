@@ -1,4 +1,4 @@
-import { createClient } from "@/lib/supabase/server";
+import { createSupabaseServerClient } from "@/lib/supabase/server";
 import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
 import { isAdmin } from "@/lib/auth/permissions";
@@ -12,7 +12,7 @@ export default async function SectionNav({
   publicLinks: { href: string; label: string }[];
   children?: React.ReactNode;
 }) {
-  const supabase = await createClient();
+  const supabase = await createSupabaseServerClient();
 
   const {
     data: { user },

@@ -1,6 +1,7 @@
 import "server-only";
 
-import { tournamentRepository } from "@/server/repositories/tournament-repository";
+import { createSupabaseAdminClient } from "@/lib/supabase/admin";
+import { createSupabaseServerClient } from "@/lib/supabase/server";
 import type {
   TournamentRow,
   TournamentWithImage,
@@ -9,17 +10,30 @@ import type {
 import { isPgError } from "@/lib/errors";
 
 export const tournamentService = {
-  async getCount() {
-    return tournamentRepository.count();
+  async getCount(): Promise<number | null> {
+    const supabase = createSupabaseAdminClient();
+    const { count, error } = await supabase
+      .from("tournaments")
+      .select("*", { count: "exact", head: true });
+
+    if (error) throw error;
+    return count;
   },
 
   async getAll(): Promise<TournamentWithImage[]> {
     try {
-      const data = await tournamentRepository.findAll();
+      const supabase = createSupabaseAdminClient();
+      const { data, error } = await supabase
+        .from("tournaments")
+        .select("*")
+        .order("start_date", { ascending: false });
+
+      if (error) throw error;
       return data.map((tournament) => ({
         ...tournament,
         imageUrl: tournament.img_path
-          ? tournamentRepository.getPublicImageUrl(tournament.img_path)
+          ? supabase.storage.from("torneos").getPublicUrl(tournament.img_path)
+              .data.publicUrl
           : null,
       }));
     } catch {
@@ -29,7 +43,15 @@ export const tournamentService = {
 
   async getById(id: number): Promise<TournamentRow | null> {
     try {
-      return await tournamentRepository.findById(id);
+      const supabase = createSupabaseAdminClient();
+      const { data, error } = await supabase
+        .from("tournaments")
+        .select("*")
+        .eq("id", id)
+        .single();
+
+      if (error) throw error;
+      return data;
     } catch {
       return null;
     }
@@ -47,7 +69,10 @@ export const tournamentService = {
     } = data;
 
     const rollbackImage = async () => {
-      if (img_path) await tournamentRepository.removeImage(img_path);
+      if (img_path) {
+        const supabase = await createSupabaseServerClient();
+        await supabase.storage.from("torneos").remove([img_path]);
+      }
     };
 
     if (!name || !start_date || !end_date || !inscription_end_date) {
@@ -77,7 +102,8 @@ export const tournamentService = {
     }
 
     try {
-      await tournamentRepository.insert({
+      const supabase = await createSupabaseServerClient();
+      const { error } = await supabase.from("tournaments").insert({
         name,
         description,
         start_date,
@@ -87,6 +113,7 @@ export const tournamentService = {
         categories,
         manually_closed: false,
       });
+      if (error) throw error;
     } catch (error) {
       await rollbackImage();
       if (isPgError(error, "42501")) {
@@ -106,7 +133,9 @@ export const tournamentService = {
 
   async delete(id: number) {
     try {
-      await tournamentRepository.deleteById(id);
+      const supabase = await createSupabaseServerClient();
+      const { error } = await supabase.from("tournaments").delete().eq("id", id);
+      if (error) throw error;
     } catch (error) {
       if (
         error &&

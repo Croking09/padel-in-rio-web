@@ -2,7 +2,7 @@
 
 import { appRoutes } from "@/lib/app-routes";
 import { useState, useEffect } from "react";
-import { createClient } from "@/lib/supabase/client";
+import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 
 import {
   Card,
@@ -21,7 +21,7 @@ import {
 import { Button } from "@/components/ui/button";
 
 export default function Page() {
-  const supabase = createClient();
+  const supabase = createSupabaseBrowserClient();
 
   const [code, setCode] = useState("");
   const [loading, setLoading] = useState(false);

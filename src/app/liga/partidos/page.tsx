@@ -13,7 +13,7 @@ import {
 } from "@/components/ui/empty";
 import EmptyMonths from "@/components/liga/empty-months";
 import { getActiveMonth } from "@/lib/liga/resolve-month";
-import { authServerService } from "@/lib/auth/services/server-service";
+import { authServerService } from "@/features/auth/service/auth-server-service";
 import {
   getMatchesByMonth,
   getMatchesWithResults,

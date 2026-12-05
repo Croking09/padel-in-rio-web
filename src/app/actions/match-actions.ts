@@ -2,7 +2,7 @@
 
 import { MatchParticipantInsert } from "@/lib/types/match-participant";
 import { SetInsert } from "@/lib/types/set";
-import { matchService } from "@/server/services/match-service";
+import { matchService } from "@/features/league/service/match-service";
 import { cacheLife, cacheTag, updateTag } from "next/cache";
 
 export async function getMatchesByMonth(monthId: number) {

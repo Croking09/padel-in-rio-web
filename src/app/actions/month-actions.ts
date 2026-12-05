@@ -1,6 +1,6 @@
 "use server";
 
-import { monthService } from "@/server/services/month-service";
+import { monthService } from "@/features/league/service/month-service";
 import { cacheLife, cacheTag } from "next/cache";
 
 export async function getMonthsBySeason(seasonId: number) {

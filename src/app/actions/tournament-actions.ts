@@ -1,7 +1,7 @@
 "use server";
 
 import { cacheLife, cacheTag, updateTag } from "next/cache";
-import { tournamentService } from "@/server/services/tournament-service";
+import { tournamentService } from "@/features/tournaments/service/tournament-service";
 import type { CreateTournamentInput } from "@/lib/types/tournament";
 
 export async function getTournamentsCount() {

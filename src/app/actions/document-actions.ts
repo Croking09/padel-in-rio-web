@@ -1,6 +1,6 @@
 "use server";
 
-import { documentService } from "@/server/services/document-service";
+import { documentService } from "@/features/documents/service/document-service";
 import { cacheLife } from "next/cache";
 
 export async function getLeagueRules(seasonId: number) {

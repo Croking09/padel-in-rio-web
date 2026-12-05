@@ -1,16 +1,16 @@
 import { appRoutes } from "@/lib/app-routes";
 import { PasswordsDontMatchError } from "@/lib/auth/auth-flows-error";
-import { createClient } from "@/lib/supabase/client";
+import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 
 export const authClientService = {
   async logout() {
-    const supabase = createClient();
+    const supabase = createSupabaseBrowserClient();
     const { error } = await supabase.auth.signOut();
     if (error) throw error;
   },
 
   async loginWithEmail(email: string, password: string) {
-    const supabase = createClient();
+    const supabase = createSupabaseBrowserClient();
     const { error } = await supabase.auth.signInWithPassword({
       email,
       password,
@@ -19,7 +19,7 @@ export const authClientService = {
   },
 
   async loginWithGoogle(redirectTo: string) {
-    const supabase = createClient();
+    const supabase = createSupabaseBrowserClient();
     const { error } = await supabase.auth.signInWithOAuth({
       provider: "google",
       options: {
@@ -40,7 +40,7 @@ export const authClientService = {
       throw new PasswordsDontMatchError();
     }
 
-    const supabase = createClient();
+    const supabase = createSupabaseBrowserClient();
     const { error } = await supabase.auth.signUp({
       email,
       password,
@@ -52,7 +52,7 @@ export const authClientService = {
   },
 
   async signUpWithGoogle() {
-    const supabase = createClient();
+    const supabase = createSupabaseBrowserClient();
     const { error } = await supabase.auth.signInWithOAuth({
       provider: "google",
       options: {
@@ -63,7 +63,7 @@ export const authClientService = {
   },
 
   async resetPassword(email: string) {
-    const supabase = createClient();
+    const supabase = createSupabaseBrowserClient();
     // The url which will be included in the email. This URL needs to be configured in your redirect URLs in the Supabase dashboard at https://supabase.com/dashboard/project/_/auth/url-configuration
     const { error } = await supabase.auth.resetPasswordForEmail(email, {
       redirectTo: `${window.location.origin}${appRoutes.AUTH_UPDATE_PASSWORD}`,
@@ -72,7 +72,7 @@ export const authClientService = {
   },
 
   async updatePassword(newPassword: string) {
-    const supabase = createClient();
+    const supabase = createSupabaseBrowserClient();
     const { error } = await supabase.auth.updateUser({ password: newPassword });
     if (error) throw error;
   },

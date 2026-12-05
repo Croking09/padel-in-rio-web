@@ -1,15 +1,25 @@
 import "server-only";
 
-import { bonusRepository } from "@/server/repositories/bonus-repository";
-import { classificationRepository } from "@/server/repositories/classification-repository";
-import { CategoryClassification } from "@/lib/types/classification";
-import { BonusInsert } from "@/lib/types/bonus";
+import { createSupabaseAdminClient } from "@/lib/supabase/admin";
+import { createSupabaseServerClient } from "@/lib/supabase/server";
+import type { CategoryClassification } from "@/lib/types/classification";
+import type { BonusInsert } from "@/lib/types/bonus";
 import { isPgError } from "@/lib/errors";
 
+async function hasBonusGiven(monthId: number): Promise<boolean> {
+  const supabase = createSupabaseAdminClient();
+  const { data, error } = await supabase
+    .from("bonuses")
+    .select("id")
+    .eq("month_id", monthId)
+    .limit(1);
+
+  if (error) throw error;
+  return data.length > 0;
+}
+
 export const classificationService = {
-  async hasBonusGiven(monthId: number) {
-    return bonusRepository.existsByMonth(monthId);
-  },
+  hasBonusGiven,
 
   async giveMonthlyBonus(
     classification: CategoryClassification[],
@@ -18,7 +28,7 @@ export const classificationService = {
     let alreadyGiven: boolean;
 
     try {
-      alreadyGiven = await bonusRepository.existsByMonth(monthId);
+      alreadyGiven = await hasBonusGiven(monthId);
     } catch {
       return {
         success: false as const,
@@ -51,7 +61,9 @@ export const classificationService = {
     }
 
     try {
-      await bonusRepository.insertBulk(bonuses);
+      const supabase = await createSupabaseServerClient();
+      const { error } = await supabase.from("bonuses").insert(bonuses);
+      if (error) throw error;
     } catch (error) {
       if (isPgError(error, "42501")) {
         return {
@@ -68,13 +80,18 @@ export const classificationService = {
     return { success: true as const };
   },
 
-  async getAscensor(monthId: number) {
+  async getAscensor(monthId: number): Promise<CategoryClassification[]> {
     try {
-      const rows = await classificationRepository.getAscensor(monthId);
+      const supabase = createSupabaseAdminClient();
+      const { data, error } = await supabase.rpc("get_ascensor", {
+        p_month_id: monthId,
+      });
+
+      if (error) throw error;
 
       const byCategory = new Map<number, CategoryClassification>();
 
-      for (const row of rows) {
+      for (const row of data) {
         let entry = byCategory.get(row.category_id);
         if (!entry) {
           entry = {
@@ -108,10 +125,12 @@ export const classificationService = {
   },
 
   async getGeneralClassification(seasonId: number) {
-    try {
-      return classificationRepository.getGeneral(seasonId);
-    } catch {
-      return [];
-    }
+    const supabase = createSupabaseAdminClient();
+    const { data, error } = await supabase.rpc("get_general_classification", {
+      p_season_id: seasonId,
+    });
+
+    if (error) throw error;
+    return data;
   },
 };

@@ -11,7 +11,7 @@ import {
   EmptyDescription,
 } from "@/components/ui/empty";
 import { isAdmin } from "@/lib/auth/permissions";
-import { authServerService } from "@/lib/auth/services/server-service";
+import { authServerService } from "@/features/auth/service/auth-server-service";
 import { Swords } from "lucide-react";
 import { redirect } from "next/navigation";
 

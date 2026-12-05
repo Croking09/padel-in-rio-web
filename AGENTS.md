@@ -56,8 +56,7 @@ This application serves the Pádel in Río association in Riotorto. It manages m
 | ---------------------- | ------------------------------------------------------------------------------------------------ |
 | `src/app/`                 | Public, authentication, and administration routes, plus HTTP handlers.                           |
 | `src/app/actions/`         | Server Functions grouped by domain. They delegate to services and coordinate cache invalidation. |
-| `src/server/services/`     | Business rules and operation coordination.                                                       |
-| `src/server/repositories/` | Supabase queries, RPC calls, and Storage access.                                                 |
+| `src/features/<domain>/service/` | Server-only business rules, operation coordination, and direct Supabase queries, RPC calls, and Storage access. |
 | `src/components/`          | Domain components, shared components under `common/`, and UI primitives under `ui/`.             |
 | `src/lib/`                 | Authentication, Supabase clients, integrations, domain functions, and types.                     |
 | `public/`              | Static images, icons, documents, and other assets.                                               |

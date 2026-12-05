@@ -1,12 +1,12 @@
 import "server-only";
 
-import { inscriptionRepository } from "@/server/repositories/inscription-repository";
-import { tournamentRepository } from "@/server/repositories/tournament-repository";
+import { createSupabaseAdminClient } from "@/lib/supabase/admin";
+import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { TELEGRAM_ADMINS, sendMessage } from "@/lib/telegram/utils";
 import { newInscriptionMessage } from "@/lib/telegram/commands/inscriptions";
 import { isPgError } from "@/lib/errors";
 import type { CreateInscriptionInput } from "@/lib/types/inscription";
-import { authServerService } from "@/lib/auth/services/server-service";
+import { authServerService } from "@/features/auth/service/auth-server-service";
 
 export const inscriptionService = {
   async create(data: CreateInscriptionInput, categoriesNeeded: boolean) {
@@ -35,7 +35,15 @@ export const inscriptionService = {
 
     let tournament;
     try {
-      tournament = await tournamentRepository.findMetaById(tournament_id);
+      const supabase = await createSupabaseServerClient();
+      const { data, error } = await supabase
+        .from("tournaments")
+        .select("name, inscription_end_date, manually_closed")
+        .eq("id", tournament_id)
+        .single();
+
+      if (error) throw error;
+      tournament = data;
     } catch {
       return {
         success: false as const,
@@ -54,7 +62,8 @@ export const inscriptionService = {
     }
 
     try {
-      await inscriptionRepository.insert({
+      const supabase = await createSupabaseServerClient();
+      const { error } = await supabase.from("inscriptions").insert({
         tournament_id,
         user_id: user.id,
         phone_number,
@@ -62,6 +71,7 @@ export const inscriptionService = {
         player1_full_name,
         player2_full_name,
       });
+      if (error) throw error;
     } catch (error) {
       if (isPgError(error, "23505")) {
         return {
@@ -98,7 +108,25 @@ export const inscriptionService = {
 
   async getAllForOpenTournaments() {
     try {
-      const data = await inscriptionRepository.findAllForOpenTournaments();
+      const supabase = createSupabaseAdminClient();
+      const today = new Date().toISOString();
+
+      const { data, error } = await supabase
+        .from("inscriptions")
+        .select(
+          `
+          *,
+          tournament:tournament_id (
+            name,
+            inscription_end_date,
+            manually_closed
+          )
+        `,
+        )
+        .eq("tournament.manually_closed", false)
+        .gte("tournament.inscription_end_date", today);
+
+      if (error) throw error;
       return { data, success: true as const };
     } catch {
       return {
@@ -110,7 +138,13 @@ export const inscriptionService = {
 
   async getByTournament(tournamentId: number) {
     try {
-      const data = await inscriptionRepository.findByTournamentId(tournamentId);
+      const supabase = createSupabaseAdminClient();
+      const { data, error } = await supabase
+        .from("inscriptions")
+        .select("*")
+        .eq("tournament_id", tournamentId);
+
+      if (error) throw error;
       return { data, success: true as const };
     } catch {
       return {
@@ -122,10 +156,13 @@ export const inscriptionService = {
 
   async toggle(tournamentId: number, shouldClose: boolean) {
     try {
-      await tournamentRepository.updateManuallyClosed(
-        tournamentId,
-        shouldClose,
-      );
+      const supabase = await createSupabaseServerClient();
+      const { error } = await supabase
+        .from("tournaments")
+        .update({ manually_closed: shouldClose })
+        .eq("id", tournamentId);
+
+      if (error) throw error;
     } catch (error) {
       if (isPgError(error, "42501")) {
         return {
@@ -144,9 +181,27 @@ export const inscriptionService = {
 
   async getMyOpenTournamentsInscriptions(userId: string) {
     try {
-      return await inscriptionRepository.findMyOpenTournamentInscriptions(
-        userId,
-      );
+      const supabase = createSupabaseAdminClient();
+      const today = new Date().toISOString();
+
+      const { data, error } = await supabase
+        .from("inscriptions")
+        .select(
+          `
+          tournament_id,
+          tournament:tournament_id (
+            id,
+            inscription_end_date,
+            manually_closed
+          )
+        `,
+        )
+        .eq("user_id", userId)
+        .eq("tournament.manually_closed", false)
+        .gte("tournament.inscription_end_date", today);
+
+      if (error) throw error;
+      return data;
     } catch {
       return [];
     }

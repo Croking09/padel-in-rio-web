@@ -1,6 +1,6 @@
 "use server";
 
-import { playerAssignmentService } from "@/server/services/player-assignment-service";
+import { playerAssignmentService } from "@/features/league/service/player-assignment-service";
 import { cacheLife, cacheTag, updateTag } from "next/cache";
 
 export async function getAssignmentData(monthId: number) {

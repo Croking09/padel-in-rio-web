@@ -1,17 +1,21 @@
-import { getTournamentById } from "@/app/actions/tournament-actions";
+import "server-only";
+
+import { createSupabaseAdminClient } from "@/lib/supabase/admin";
+import { createSupabaseServerClient } from "@/lib/supabase/server";
+import type { Database } from "@/lib/database.types";
+import { tournamentService } from "@/features/tournaments/service/tournament-service";
 import { isPgError } from "@/lib/errors";
-import {
+import type {
   TournamentMatchInsert,
+  TournamentMatchRow,
   TournamentMatchUpdate,
 } from "@/lib/types/tournament-match";
-import { tournamentMatchRepository } from "@/server/repositories/tournament-match-repository";
 import { endOfDay, isAfter, isBefore, startOfDay } from "date-fns";
-import "server-only";
 
 export const tournamentMatchService = {
   async create(input: TournamentMatchInsert) {
     try {
-      const tournament = await getTournamentById(input.tournament_id);
+      const tournament = await tournamentService.getById(input.tournament_id);
 
       if (!tournament) {
         throw new Error();
@@ -32,7 +36,13 @@ export const tournamentMatchService = {
         };
       }
 
-      await tournamentMatchRepository.insert(input);
+      const supabase = await createSupabaseServerClient();
+      const { error } = await supabase
+        .from("tournament_matches")
+        .insert(
+          input as Database["public"]["Tables"]["tournament_matches"]["Insert"],
+        );
+      if (error) throw error;
     } catch (error) {
       if (isPgError(error, "42501")) {
         return {
@@ -50,12 +60,16 @@ export const tournamentMatchService = {
     return { success: true as const };
   },
 
-  async getByTournament(tournamentId: number) {
-    try {
-      return tournamentMatchRepository.getByTournament(tournamentId);
-    } catch {
-      return [];
-    }
+  async getByTournament(tournamentId: number): Promise<TournamentMatchRow[]> {
+    const supabase = createSupabaseAdminClient();
+    const { data, error } = await supabase
+      .from("tournament_matches")
+      .select("*")
+      .eq("tournament_id", tournamentId)
+      .order("scheduled_datetime");
+
+    if (error) throw error;
+    return data as TournamentMatchRow[];
   },
 
   async update(
@@ -64,7 +78,7 @@ export const tournamentMatchService = {
     input: TournamentMatchUpdate,
   ) {
     try {
-      const tournament = await getTournamentById(tournamentId);
+      const tournament = await tournamentService.getById(tournamentId);
 
       if (!tournament) {
         throw new Error();
@@ -88,7 +102,14 @@ export const tournamentMatchService = {
         }
       }
 
-      await tournamentMatchRepository.update(matchId, input);
+      const supabase = await createSupabaseServerClient();
+      const { error } = await supabase
+        .from("tournament_matches")
+        .update(
+          input as Database["public"]["Tables"]["tournament_matches"]["Update"],
+        )
+        .eq("id", matchId);
+      if (error) throw error;
     } catch (error) {
       if (isPgError(error, "42501")) {
         return {

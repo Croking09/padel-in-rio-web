@@ -10,7 +10,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { authClientService } from "@/lib/auth/services/client-service";
+import { authClientService } from "@/features/auth/service/auth-client-service";
 import { User } from "@supabase/supabase-js";
 import { toast } from "sonner";
 

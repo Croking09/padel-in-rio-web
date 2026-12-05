@@ -12,7 +12,7 @@ import {
 } from "@/components/ui/empty";
 import { SearchX } from "lucide-react";
 import EmptyMonths from "@/components/liga/empty-months";
-import { authServerService } from "@/lib/auth/services/server-service";
+import { authServerService } from "@/features/auth/service/auth-server-service";
 import {
   getAscensor,
   hasBonusGiven,

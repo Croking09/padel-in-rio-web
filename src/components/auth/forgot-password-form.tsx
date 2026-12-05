@@ -19,7 +19,7 @@ import { Input } from "@/components/ui/input";
 import Link from "next/link";
 import { useState } from "react";
 import { AuthError, isAuthApiError } from "@supabase/supabase-js";
-import { authClientService } from "@/lib/auth/services/client-service";
+import { authClientService } from "@/features/auth/service/auth-client-service";
 
 type FieldErrors = {
   root?: string;

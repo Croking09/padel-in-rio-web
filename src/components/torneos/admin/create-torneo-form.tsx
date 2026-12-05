@@ -27,7 +27,7 @@ import {
   FieldError,
 } from "@/components/ui/field";
 import { createTournament } from "@/app/actions/tournament-actions";
-import { createClient } from "@/lib/supabase/client";
+import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 
 export default function CreateTournamentForm() {
   const [name, setName] = useState("");
@@ -97,7 +97,7 @@ export default function CreateTournamentForm() {
       let imgPath: string | null = null;
 
       if (imageFile && imageFile.size > 0) {
-        const supabase = createClient();
+        const supabase = createSupabaseBrowserClient();
         const fileExt = imageFile.name.split(".").pop();
         const uploadFileName = `${crypto.randomUUID()}.${fileExt}`;
 

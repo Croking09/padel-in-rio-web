@@ -1,19 +1,18 @@
-import { isPgError } from "@/lib/errors";
-import { generateCategoryMatches } from "@/lib/liga/match";
-import { GeneratedMatch, GenerateMatchesPayload } from "@/lib/types/match";
-import { Player } from "@/lib/types/member";
-import { categoryRepository } from "@/server/repositories/category-repository";
-import { matchRespository } from "@/server/repositories/match-repository";
-import { monthRepository } from "@/server/repositories/month-repository";
-import { playerAssignmentRepository } from "@/server/repositories/player-assignment-repository";
 import "server-only";
 
+import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { monthService } from "@/features/league/service/month-service";
+import { playerAssignmentService } from "@/features/league/service/player-assignment-service";
+import { isPgError } from "@/lib/errors";
+import { generateCategoryMatches } from "@/lib/liga/match";
+import type { GeneratedMatch, GenerateMatchesPayload } from "@/lib/types/match";
+import type { Player } from "@/lib/types/member";
 export const matchGeneratorService = {
   async previewMonth(monthId: number) {
     const [month, categories, assignments] = await Promise.all([
-      monthRepository.getById(monthId),
-      categoryRepository.getAll(),
-      playerAssignmentRepository.getByMonth(monthId),
+      monthService.getById(monthId),
+      playerAssignmentService.getCategories(),
+      playerAssignmentService.getAssignmentsByMonth(monthId),
     ]);
 
     const showFifthCategory = month.has_fifth_category ?? false;
@@ -52,7 +51,14 @@ export const matchGeneratorService = {
     }));
 
     try {
-      await matchRespository.generateForMonth(monthId, payload);
+      const supabase = await createSupabaseServerClient();
+
+      const { error } = await supabase.rpc("generate_month_matches", {
+        p_month_id: monthId,
+        p_matches: payload,
+      });
+
+      if (error) throw error;
     } catch (error) {
       if (isPgError(error, "42501")) {
         return {

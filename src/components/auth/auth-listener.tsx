@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
-import { createClient } from "@/lib/supabase/client";
+import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 
 export default function AuthListener() {
   const router = useRouter();
@@ -10,7 +10,7 @@ export default function AuthListener() {
   const initialized = useRef(false);
 
   useEffect(() => {
-    const supabase = createClient();
+    const supabase = createSupabaseBrowserClient();
 
     const {
       data: { subscription },

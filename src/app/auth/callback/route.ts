@@ -1,6 +1,6 @@
 import { appRoutes } from "@/lib/app-routes";
 import { NextResponse } from "next/server";
-import { createClient } from "@/lib/supabase/server";
+import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 export async function GET(request: Request) {
   const { searchParams, origin } = new URL(request.url);
@@ -8,7 +8,7 @@ export async function GET(request: Request) {
   const redirectTo = searchParams.get("redirectTo") ?? appRoutes.HOME;
 
   if (code) {
-    const supabase = await createClient();
+    const supabase = await createSupabaseServerClient();
     const { error } = await supabase.auth.exchangeCodeForSession(code);
 
     if (!error) {

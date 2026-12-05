@@ -1,21 +1,52 @@
 import "server-only";
 
+import { createSupabaseAdminClient } from "@/lib/supabase/admin";
+import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { isPgError } from "@/lib/errors";
-import { memberRepository } from "@/server/repositories/member-repository";
 import type { CreateMemberInput, MemberUpdate } from "@/lib/types/member";
 
 export const memberService = {
   async getCount(onlyActive?: boolean) {
-    return memberRepository.count(onlyActive);
+    const supabase = createSupabaseAdminClient();
+
+    let query = supabase
+      .from("members")
+      .select("*", { count: "exact", head: true });
+
+    if (onlyActive !== undefined) {
+      query = query.eq("is_active", onlyActive);
+    }
+
+    const { count, error } = await query;
+    if (error) throw error;
+    return count;
   },
 
   async getAll(onlyActive?: boolean) {
-    return memberRepository.findAll(onlyActive);
+    const supabase = createSupabaseAdminClient();
+    let query = supabase
+      .from("members")
+      .select("*")
+      .order("full_name", { ascending: true });
+
+    if (onlyActive !== undefined) {
+      query = query.eq("is_active", onlyActive);
+    }
+
+    const { data, error } = await query;
+    if (error) throw error;
+    return data;
   },
 
   async toggleActive(id: number, active: boolean) {
     try {
-      await memberRepository.updateActive(id, active);
+      const supabase = await createSupabaseServerClient();
+      const { error } = await supabase
+        .from("members")
+        .update({ is_active: active })
+        .eq("id", id);
+
+      if (error) throw error;
       return { success: true as const };
     } catch (error) {
       if (isPgError(error, "42501")) {
@@ -33,7 +64,9 @@ export const memberService = {
 
   async update(id: number, data: MemberUpdate) {
     try {
-      await memberRepository.update(id, data);
+      const supabase = await createSupabaseServerClient();
+      const { error } = await supabase.from("members").update(data).eq("id", id);
+      if (error) throw error;
       return { success: true as const };
     } catch (error) {
       if (isPgError(error, "42501")) {
@@ -55,11 +88,13 @@ export const memberService = {
         return { success: false as const, error: "El nombre es obligatorio." };
       }
 
-      await memberRepository.insert({
+      const supabase = await createSupabaseServerClient();
+      const { error } = await supabase.from("members").insert({
         full_name: data.full_name,
         nickname: data.nickname,
         is_active: true,
       });
+      if (error) throw error;
       return { success: true as const };
     } catch (error) {
       if (isPgError(error, "42501")) {

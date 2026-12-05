@@ -106,7 +106,7 @@ padel-in-rio-web/
 │   ├── app/           # Routes and pages (Next.js App Router)
 │   ├── components/    # Reusable UI components
 │   ├── lib/           # Shared utilities, integrations, and types
-│   ├── server/        # Repositories and services
+│   ├── features/      # Feature folders with domain services under service/
 │   └── proxy.ts       # Session refresh and route access
 └── supabase/          # Migrations, seeds, and local configuration
 ```

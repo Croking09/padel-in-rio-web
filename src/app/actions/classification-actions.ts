@@ -1,7 +1,7 @@
 "use server";
 
 import { CategoryClassification } from "@/lib/types/classification";
-import { classificationService } from "@/server/services/classification-service";
+import { classificationService } from "@/features/league/service/classification-service";
 import { cacheLife, cacheTag, updateTag } from "next/cache";
 
 export async function hasBonusGiven(monthId: number) {

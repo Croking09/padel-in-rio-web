@@ -6,7 +6,7 @@ import { PlusIcon } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { getMyOpenTournamentsInscriptions } from "@/app/actions/inscription-actions";
 import { getTournaments } from "@/app/actions/tournament-actions";
-import { authServerService } from "@/lib/auth/services/server-service";
+import { authServerService } from "@/features/auth/service/auth-server-service";
 
 export default async function Page() {
   const [tournaments, user] = await Promise.all([

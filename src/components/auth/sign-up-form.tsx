@@ -31,7 +31,7 @@ import {
   formatWeakPasswordReasons,
   PasswordsDontMatchError,
 } from "@/lib/auth/auth-flows-error";
-import { authClientService } from "@/lib/auth/services/client-service";
+import { authClientService } from "@/features/auth/service/auth-client-service";
 import { Eye, EyeOff } from "lucide-react";
 
 type FieldErrors = {

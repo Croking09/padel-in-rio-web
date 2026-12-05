@@ -1,7 +1,7 @@
 "use server";
 
 import { GeneratedMatch } from "@/lib/types/match";
-import { matchGeneratorService } from "@/server/services/match-generator-service";
+import { matchGeneratorService } from "@/features/league/service/match-generator-service";
 import { updateTag } from "next/cache";
 
 export async function previewMonth(monthId: number) {
