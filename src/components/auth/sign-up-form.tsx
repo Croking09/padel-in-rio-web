@@ -1,5 +1,6 @@
 "use client";
 
+import { appRoutes } from "@/lib/app-routes";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -135,7 +136,7 @@ export function SignUpForm() {
       await authClientService.signUpWithEmail(email, password, repeatPassword);
 
       sessionStorage.setItem("pendingEmail", email);
-      router.push("/auth/sign-up-success");
+      router.push(appRoutes.AUTH_SIGN_UP_SUCCESS);
     } catch (error) {
       if (error instanceof PasswordsDontMatchError) {
         setErrors({ repeatPassword: error.message });
@@ -279,7 +280,7 @@ export function SignUpForm() {
                 <FieldDescription className="text-center">
                   ¿Ya tienes cuenta?{" "}
                   <Link
-                    href="/auth/login"
+                    href={appRoutes.AUTH_LOGIN}
                     className="underline underline-offset-4"
                   >
                     Inicia Sesión

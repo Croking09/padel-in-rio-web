@@ -1,3 +1,4 @@
+import { appRoutes } from "@/lib/app-routes";
 import { Suspense } from "react";
 import SectionNav from "@/components/common/section-nav";
 
@@ -6,7 +7,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     <div>
       <Suspense>
         <SectionNav
-          adminLinks={[{ href: "/admin/asociacion/socios", label: "Socios" }]}
+          adminLinks={[{ href: appRoutes.ADMIN_MEMBERS, label: "Socios" }]}
           publicLinks={[]}
         />
       </Suspense>

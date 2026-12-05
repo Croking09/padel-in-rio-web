@@ -1,3 +1,4 @@
+import { appRoutes } from "@/lib/app-routes";
 import NavBar from "./navBar";
 import InstallTutorialCarousel from "./installTutorialCarousel";
 import { Button } from "@/components/ui/button";
@@ -21,7 +22,7 @@ export default function Header() {
     <>
       <header className="bg-secondary grid grid-cols-2 lg:grid-cols-3 items-center p-4">
         <div className="flex items-center gap-2 md:gap-4">
-          <Link href="/">
+          <Link href={appRoutes.HOME}>
             <Logo className="w-15 h-15 hover:text-primary hover:scale-110 transition-all duration-300" />
           </Link>
 

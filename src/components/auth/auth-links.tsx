@@ -1,5 +1,6 @@
 "use client";
 
+import { appRoutes } from "@/lib/app-routes";
 import Link from "next/link";
 import { LogIn } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
@@ -11,7 +12,7 @@ export default function AuthLinks({ compact = false }: { compact?: boolean }) {
   return (
     <div className="flex gap-2">
       <Link
-        href={`/auth/login?redirectTo=${encodeURIComponent(pathname)}`}
+        href={`${appRoutes.AUTH_LOGIN}?redirectTo=${encodeURIComponent(pathname)}`}
         className={buttonVariants({ variant: "muted", size: "default" })}
       >
         {compact && <LogIn data-icon="inline-start" />}
@@ -20,7 +21,7 @@ export default function AuthLinks({ compact = false }: { compact?: boolean }) {
 
       {!compact && (
         <Link
-          href="/auth/sign-up"
+          href={appRoutes.AUTH_SIGN_UP}
           className={buttonVariants({ variant: "default", size: "default" })}
         >
           Regístrate

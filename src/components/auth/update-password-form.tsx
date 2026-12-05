@@ -1,5 +1,6 @@
 "use client";
 
+import { appRoutes } from "@/lib/app-routes";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -94,7 +95,7 @@ export function UpdatePasswordForm() {
     try {
       await authClientService.updatePassword(password);
       // Update this route to redirect to an authenticated route. The user already has an active session.
-      router.push("/");
+      router.push(appRoutes.HOME);
     } catch (error) {
       setErrors(getUpdatePasswordFieldErrors(error));
     } finally {

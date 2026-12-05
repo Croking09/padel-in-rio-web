@@ -1,5 +1,6 @@
 "use client";
 
+import { appRoutes } from "@/lib/app-routes";
 import { useState } from "react";
 import { redirect } from "next/navigation";
 import { Input } from "@/components/ui/input";
@@ -50,7 +51,7 @@ export default function ResultsForm({
   );
 
   if (players.length !== 4) {
-    redirect("/liga/partidos");
+    redirect(appRoutes.LEAGUE_MATCHES);
   }
   const setPairings = getMatchSetCombos(players);
 
@@ -135,7 +136,7 @@ export default function ResultsForm({
 
     toast.success("Resultados registrados correctamente");
 
-    redirect("/liga/partidos");
+    redirect(appRoutes.LEAGUE_MATCHES);
   }
 
   function isPlayerAbsent(playerId: number) {

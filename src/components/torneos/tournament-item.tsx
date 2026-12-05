@@ -1,3 +1,4 @@
+import { appRoutes } from "@/lib/app-routes";
 import ToggleInscriptionsButton from "./admin/toggle-inscriptions-button";
 import DeleteTournamentButton from "./admin/delete-tournament-button";
 import Link from "next/link";
@@ -49,7 +50,7 @@ export default function TournamentItem({
         <div className="flex flex-col gap-2 w-full max-w-50 items-stretch">
           {tournamentStarted && (
             <Link
-              href={`/torneos/${tournament.id}/partidos`}
+              href={appRoutes.tournamentMatches(tournament.id)}
               className={buttonVariants({
                 variant: "default",
                 size: "default",
@@ -69,7 +70,7 @@ export default function TournamentItem({
               </Button>
             ) : (
               <Link
-                href={`/torneos/${tournament.id}/inscripcion`}
+                href={appRoutes.tournamentRegistration(tournament.id)}
                 className={buttonVariants({
                   variant: "default",
                   size: "default",
@@ -85,7 +86,7 @@ export default function TournamentItem({
               <ButtonGroup className="w-full">
                 <Link
                   data-slot="button"
-                  href={`/admin/torneos/${tournament.id}/inscripciones`}
+                  href={appRoutes.adminTournamentRegistrations(tournament.id)}
                   className={buttonVariants({
                     variant: "secondary",
                     size: "default",

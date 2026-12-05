@@ -1,3 +1,4 @@
+import { appRoutes } from "@/lib/app-routes";
 import { redirect } from "next/navigation";
 import Form from "@/components/torneos/inscripcion/form";
 import { Separator } from "@/components/ui/separator";
@@ -11,7 +12,7 @@ export default async function Page({
 }) {
   const { id } = await params;
   if (!id) {
-    redirect("/torneos");
+    redirect(appRoutes.TOURNAMENTS);
   }
 
   const tournamentId = Number(id);
@@ -24,7 +25,7 @@ export default async function Page({
     new Date(tournament.inscription_end_date) < new Date() ||
     tournament.manually_closed
   ) {
-    redirect("/torneos");
+    redirect(appRoutes.TOURNAMENTS);
   }
 
   return (

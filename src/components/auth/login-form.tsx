@@ -1,5 +1,6 @@
 "use client";
 
+import { appRoutes } from "@/lib/app-routes";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -107,7 +108,7 @@ export function LoginForm() {
 
   const redirectParam = searchParams.get("redirectTo");
   const redirectTo =
-    redirectParam && redirectParam.startsWith("/") ? redirectParam : "/";
+    redirectParam && redirectParam.startsWith("/") ? redirectParam : appRoutes.HOME;
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -187,7 +188,7 @@ export function LoginForm() {
                 <div className="flex items-center">
                   <FieldLabel htmlFor="password">Contraseña</FieldLabel>
                   <Link
-                    href="/auth/forgot-password"
+                    href={appRoutes.AUTH_FORGOT_PASSWORD}
                     className="ml-auto inline-block text-sm underline-offset-4 hover:underline text-muted-foreground"
                   >
                     ¿Olvidaste tu contraseña?
@@ -233,7 +234,7 @@ export function LoginForm() {
                 <FieldDescription className="text-center">
                   ¿No tienes cuenta?{" "}
                   <Link
-                    href="/auth/sign-up"
+                    href={appRoutes.AUTH_SIGN_UP}
                     className="underline underline-offset-4"
                   >
                     Regístrate

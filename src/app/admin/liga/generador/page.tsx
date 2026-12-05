@@ -1,3 +1,4 @@
+import { appRoutes } from "@/lib/app-routes";
 import ConfirmButton from "@/components/liga/admin/generador/confirm-button";
 import MonthSelector from "@/components/liga/month-selector";
 import { buttonVariants } from "@/components/ui/button";
@@ -128,7 +129,7 @@ export default async function Page({
 
         {isMonthConfirmed && (
           <Link
-            href={`/admin/liga/generador/matches-pdf?monthId=${currentMonthId}`}
+            href={`${appRoutes.ADMIN_MATCHES_PDF}?monthId=${currentMonthId}`}
             target="_blank"
             className={buttonVariants({ variant: "default", size: "default" })}
           >

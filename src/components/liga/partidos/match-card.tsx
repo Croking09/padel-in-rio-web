@@ -1,3 +1,4 @@
+import { appRoutes } from "@/lib/app-routes";
 import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -29,7 +30,7 @@ export default function MatchCard({
 
       <div className="flex gap-4">
         <Link
-          href={`/liga/partidos/${match.id}/resultados`}
+          href={appRoutes.leagueMatchResults(match.id)}
           className={buttonVariants({ variant: "default", size: "default" })}
         >
           Ver resultados
@@ -37,7 +38,7 @@ export default function MatchCard({
 
         {showAdminControls && (
           <Link
-            href={`/admin/liga/partidos/${match.id}/resultados`}
+            href={appRoutes.adminLeagueMatchResults(match.id)}
             className={buttonVariants({
               variant: hasResults ? "success" : "muted",
               size: "default",

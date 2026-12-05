@@ -1,5 +1,6 @@
 "use client";
 
+import { appRoutes } from "@/lib/app-routes";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { format } from "date-fns";
@@ -131,7 +132,7 @@ export default function CreateTournamentForm() {
 
       toast.success("Torneo creado correctamente");
       resetForm();
-      router.push("/torneos");
+      router.push(appRoutes.TOURNAMENTS);
     } finally {
       setIsSubmitting(false);
     }

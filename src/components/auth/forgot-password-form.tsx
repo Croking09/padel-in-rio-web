@@ -1,5 +1,6 @@
 "use client";
 
+import { appRoutes } from "@/lib/app-routes";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -138,7 +139,7 @@ export function ForgotPasswordForm() {
               <div className="mt-4 text-center text-sm">
                 ¿Ya tienes cuenta?{" "}
                 <Link
-                  href="/auth/login"
+                  href={appRoutes.AUTH_LOGIN}
                   className="underline underline-offset-4"
                 >
                   Inicia Sesión

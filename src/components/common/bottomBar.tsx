@@ -1,5 +1,6 @@
 "use client";
 
+import { appRoutes } from "@/lib/app-routes";
 import { useEffect, useRef, useState, Suspense } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -8,34 +9,34 @@ import { cn } from "@/lib/utils";
 
 const tabs = [
   {
-    href: "/",
+    href: appRoutes.HOME,
     label: "Inicio",
     icon: Home,
-    match: ["/"],
+    match: [appRoutes.HOME],
   },
   {
-    href: "/torneos",
+    href: appRoutes.TOURNAMENTS,
     label: "Torneos",
     icon: Trophy,
-    match: ["/torneos", "/admin/torneos"],
+    match: [appRoutes.TOURNAMENTS, appRoutes.ADMIN_TOURNAMENTS],
   },
   {
-    href: "/liga/ascensor",
+    href: appRoutes.LEAGUE_LADDER,
     label: "Liga",
     icon: Award,
-    match: ["/liga", "/admin/liga"],
+    match: [appRoutes.LEAGUE, appRoutes.ADMIN_LEAGUE],
   },
   {
-    href: "/asociacion",
+    href: appRoutes.ASSOCIATION,
     label: "Asociación",
     icon: Users,
-    match: ["/asociacion", "/admin/asociacion"],
+    match: [appRoutes.ASSOCIATION, appRoutes.ADMIN_ASSOCIATION],
   },
   {
-    href: "/equipo",
+    href: appRoutes.TEAM,
     label: "Equipo",
     icon: Shield,
-    match: ["/equipo", "/admin/equipo"],
+    match: [appRoutes.TEAM, appRoutes.ADMIN_TEAM],
   },
 ];
 

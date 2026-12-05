@@ -1,3 +1,4 @@
+import { appRoutes } from "@/lib/app-routes";
 import { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -7,19 +8,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(),
     },
     {
-      url: "https://www.padelinrio.com/liga",
+      url: `https://www.padelinrio.com${appRoutes.LEAGUE}`,
       lastModified: new Date(),
     },
     {
-      url: "https://www.padelinrio.com/torneos",
+      url: `https://www.padelinrio.com${appRoutes.TOURNAMENTS}`,
       lastModified: new Date(),
     },
     {
-      url: "https://www.padelinrio.com/asociacion",
+      url: `https://www.padelinrio.com${appRoutes.ASSOCIATION}`,
       lastModified: new Date(),
     },
     {
-      url: "https://www.padelinrio.com/equipo",
+      url: `https://www.padelinrio.com${appRoutes.TEAM}`,
       lastModified: new Date(),
     },
   ];

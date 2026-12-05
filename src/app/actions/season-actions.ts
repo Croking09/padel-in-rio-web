@@ -1,5 +1,6 @@
 "use server";
 
+import { appRoutes } from "@/lib/app-routes";
 import { CreateSeasonInput } from "@/lib/types/season";
 import { seasonService } from "@/server/services/season-service";
 import { cacheLife, cacheTag, revalidatePath, updateTag } from "next/cache";
@@ -43,6 +44,6 @@ export async function setActiveSeasonId(seasonId: number) {
     path: "/",
   });
 
-  revalidatePath("/liga", "layout");
-  revalidatePath("/admin/liga", "layout");
+  revalidatePath(appRoutes.LEAGUE, "layout");
+  revalidatePath(appRoutes.ADMIN_LEAGUE, "layout");
 }

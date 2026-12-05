@@ -1,3 +1,4 @@
+import { appRoutes } from "@/lib/app-routes";
 import Link from "next/link";
 
 export default function NavBar({ className }: { className?: string }) {
@@ -5,16 +6,16 @@ export default function NavBar({ className }: { className?: string }) {
     <nav className={`hidden lg:block ${className}`}>
       <ul className="flex gap-8 font-bold text-xl items-center [&_a]:inline-block [&_a]:transition-all [&_a]:duration-300 [&_a]:hover:-translate-y-1 [&_a]:hover:text-primary">
         <li>
-          <Link href="/torneos">TORNEOS</Link>
+          <Link href={appRoutes.TOURNAMENTS}>TORNEOS</Link>
         </li>
         <li>
-          <Link href="/liga/ascensor">LIGA</Link>
+          <Link href={appRoutes.LEAGUE_LADDER}>LIGA</Link>
         </li>
         <li>
-          <Link href="/asociacion">ASOCIACION</Link>
+          <Link href={appRoutes.ASSOCIATION}>ASOCIACION</Link>
         </li>
         <li>
-          <Link href="/equipo">EQUIPO</Link>
+          <Link href={appRoutes.TEAM}>EQUIPO</Link>
         </li>
       </ul>
     </nav>

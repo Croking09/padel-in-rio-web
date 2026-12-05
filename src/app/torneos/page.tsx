@@ -1,3 +1,4 @@
+import { appRoutes } from "@/lib/app-routes";
 import TournamentList from "@/components/torneos/tournament-list";
 import { isAdmin } from "@/lib/auth/permissions";
 import Link from "next/link";
@@ -30,7 +31,7 @@ export default async function Page() {
         <h1 className="text-4xl font-bold text-center">Nuestros Torneos</h1>
         {showAdminControls ? (
           <Link
-            href="/admin/torneos/create-torneo"
+            href={appRoutes.ADMIN_CREATE_TOURNAMENT}
             className={buttonVariants({
               variant: "default",
               size: "default",

@@ -1,3 +1,4 @@
+import { appRoutes } from "@/lib/app-routes";
 import { buttonVariants } from "@/components/ui/button";
 import Link from "next/link";
 import { House } from "lucide-react";
@@ -19,7 +20,7 @@ export default function NotFound() {
           aquí.
         </h2>
         <Link
-          href="/"
+          href={appRoutes.HOME}
           className={buttonVariants({ variant: "default", size: "default" })}
         >
           <House /> Volver al inicio

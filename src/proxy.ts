@@ -1,3 +1,4 @@
+import { appRoutes } from "@/lib/app-routes";
 import { NextResponse, type NextRequest } from "next/server";
 import { updateSession } from "@/lib/supabase/proxy";
 import {
@@ -19,7 +20,7 @@ export async function proxy(request: NextRequest) {
   if (isAdminPath(pathname)) {
     if (!isAdmin(user)) {
       const url = request.nextUrl.clone();
-      url.pathname = "/";
+      url.pathname = appRoutes.HOME;
       return NextResponse.redirect(url);
     }
     return supabaseResponse;
@@ -27,7 +28,7 @@ export async function proxy(request: NextRequest) {
 
   if (isProtectedPath(pathname) && !user) {
     const url = request.nextUrl.clone();
-    url.pathname = "/auth/login";
+    url.pathname = appRoutes.AUTH_LOGIN;
     url.searchParams.set("redirectTo", pathname);
     return NextResponse.redirect(url);
   }

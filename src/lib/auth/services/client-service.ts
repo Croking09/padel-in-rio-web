@@ -1,3 +1,4 @@
+import { appRoutes } from "@/lib/app-routes";
 import { PasswordsDontMatchError } from "@/lib/auth/auth-flows-error";
 import { createClient } from "@/lib/supabase/client";
 
@@ -22,7 +23,7 @@ export const authClientService = {
     const { error } = await supabase.auth.signInWithOAuth({
       provider: "google",
       options: {
-        redirectTo: `${window.location.origin}/auth/callback?redirectTo=${encodeURIComponent(
+        redirectTo: `${window.location.origin}${appRoutes.AUTH_CALLBACK}?redirectTo=${encodeURIComponent(
           redirectTo,
         )}`,
       },
@@ -44,7 +45,7 @@ export const authClientService = {
       email,
       password,
       options: {
-        emailRedirectTo: `${window.location.origin}/`,
+        emailRedirectTo: `${window.location.origin}${appRoutes.HOME}`,
       },
     });
     if (error) throw error;
@@ -55,7 +56,7 @@ export const authClientService = {
     const { error } = await supabase.auth.signInWithOAuth({
       provider: "google",
       options: {
-        redirectTo: `${window.location.origin}/auth/callback`,
+        redirectTo: `${window.location.origin}${appRoutes.AUTH_CALLBACK}`,
       },
     });
     if (error) throw error;
@@ -65,7 +66,7 @@ export const authClientService = {
     const supabase = createClient();
     // The url which will be included in the email. This URL needs to be configured in your redirect URLs in the Supabase dashboard at https://supabase.com/dashboard/project/_/auth/url-configuration
     const { error } = await supabase.auth.resetPasswordForEmail(email, {
-      redirectTo: `${window.location.origin}/auth/update-password`,
+      redirectTo: `${window.location.origin}${appRoutes.AUTH_UPDATE_PASSWORD}`,
     });
     if (error) throw error;
   },

@@ -1,3 +1,4 @@
+import { appRoutes } from "@/lib/app-routes";
 import { getTournamentById } from "@/app/actions/tournament-actions";
 import { getMatchesByTournament } from "@/app/actions/tournament-match-actions";
 import CreateMatch from "@/components/torneos/matches/create-match";
@@ -26,7 +27,7 @@ export default async function Page({
   const tournament = await getTournamentById(id);
 
   if (!tournament) {
-    redirect("/torneos");
+    redirect(appRoutes.TOURNAMENTS);
   }
 
   const matches = await getMatchesByTournament(id);

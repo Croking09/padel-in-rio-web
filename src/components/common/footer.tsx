@@ -1,3 +1,4 @@
+import { appRoutes } from "@/lib/app-routes";
 import Socials from "./socials";
 import { Logo } from "@/components/icons";
 import { Separator } from "@/components/ui/separator";
@@ -15,7 +16,7 @@ export default function Footer() {
       <Separator className="md:hidden" />
 
       <div className="text-muted-foreground text-sm self-end">
-        <Link href="/politica-de-cookies" className="hover:underline">
+        <Link href={appRoutes.COOKIE_POLICY} className="hover:underline">
           Política de Cookies
         </Link>
       </div>

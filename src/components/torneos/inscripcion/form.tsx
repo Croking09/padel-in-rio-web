@@ -1,5 +1,6 @@
 "use client";
 
+import { appRoutes } from "@/lib/app-routes";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { registerToTournament } from "@/app/actions/inscription-actions";
@@ -78,7 +79,7 @@ export default function InscriptionForm({
 
       toast.success("Inscripción realizada correctamente");
       resetForm();
-      router.push("/torneos");
+      router.push(appRoutes.TOURNAMENTS);
     } finally {
       setIsSubmitting(false);
     }

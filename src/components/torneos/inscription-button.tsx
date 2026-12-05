@@ -1,5 +1,6 @@
 "use client";
 
+import { appRoutes } from "@/lib/app-routes";
 import { buttonVariants, Button } from "@/components/ui/button";
 import Link from "next/link";
 import { UserRoundPen } from "lucide-react";
@@ -30,7 +31,7 @@ export default function InscriptionButton({
     </Button>
   ) : (
     <Link
-      href={`/torneos/${tournamentId}/inscripcion`}
+      href={appRoutes.tournamentRegistration(tournamentId)}
       className={buttonVariants({ variant: "default", size: "default" })}
     >
       <UserRoundPen />

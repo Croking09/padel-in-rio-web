@@ -1,5 +1,6 @@
 "use client";
 
+import { appRoutes } from "@/lib/app-routes";
 import { useState, useEffect } from "react";
 import { createClient } from "@/lib/supabase/client";
 
@@ -61,7 +62,7 @@ export default function Page() {
       return;
     }
 
-    window.location.href = "/";
+    window.location.href = appRoutes.HOME;
   };
 
   const resend = async () => {
