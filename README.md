@@ -20,9 +20,8 @@ Web application for the **Pádel in Río** association, built with Next.js and S
 
 ## ✅ Prerequisites
 
-- 🟢 **Node.js** v22.20 or higher
-- 📦 **npm** v11.7 or higher
-- ⚙️ **Supabase CLI** ([installation guide](https://supabase.com/docs/guides/cli)) — optional, only needed if you want to run Supabase locally instead of using a remote development project
+- 🟢 **Node.js** 26 LTS (26.x)
+- 🐳 **Docker** — required for local Supabase development. The Supabase CLI is installed with `npm ci`.
 - 🗄️ A Supabase account with a project already created
 - 🤖 A Telegram bot created via [@BotFather](https://t.me/BotFather)
 
@@ -79,12 +78,12 @@ Web application for the **Pádel in Río** association, built with Next.js and S
 ## 🚀 Local Development
 
 > [!IMPORTANT]
-> Every time the local database is reset (`supabase db reset`), the auth schema **deletes all data**, including user accounts. After each reset, create at least one admin account using the SQL snippets available in `/supabase/snippets`.
+> Running `npm run db:reset` deletes local database data, including user accounts. After each reset, create at least one admin account using the SQL snippets in `/supabase/snippets`.
 
 1. **(Optional) Start Supabase locally**, if you'd rather not use a remote project:
 
    ```bash
-   supabase start
+   npm run supabase:start
    ```
 
    This usually exposes Supabase Studio at `http://localhost:54323`.
@@ -101,11 +100,13 @@ Web application for the **Pádel in Río** association, built with Next.js and S
 
 ```
 padel-in-rio-web/
-├── app/               # Routes and pages (Next.js App Router)
-├── components/        # Reusable UI components
-├── lib/               # Utilities
 ├── public/            # Static assets
-├── server/            # DB connection and services
+├── src/
+│   ├── app/           # Routes, pages, and root layout components
+│   ├── features/      # Feature components, services, and types
+│   ├── lib/           # Shared utilities and integrations
+│   ├── shared/        # Reusable components, icons, and UI primitives
+│   └── proxy.ts       # Session refresh and route access
 └── supabase/          # Migrations, seeds, and local configuration
 ```
 
@@ -118,6 +119,7 @@ padel-in-rio-web/
 | `npm run start` | ▶️ Serves the production build generated with `build`. |
 | `npm run lint` | 🧹 Runs the linter over the codebase. |
 | `npm run typecheck` | ✅ Runs type checking. |
-| `npm run update-types` | 🔄 Updates `/lib/database.types.ts` based on the DB schema. |
+| `npm run supabase:start` | 🐳 Starts the local Supabase stack. |
+| `npm run update-types` | 🔄 Updates `src/lib/database.types.ts` based on the DB schema. |
 | `npm run db:reset` | ♻️ Resets the DB to the migrations and updates types. |
 | `npm run tunnel` | 🌐 Starts the HTTPS tunnel and configures the Telegram webhook. |
