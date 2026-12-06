@@ -9,7 +9,7 @@ import type {
   TournamentMatchInsert,
   TournamentMatchRow,
   TournamentMatchUpdate,
-} from "@/lib/types/tournament-match";
+} from "@/features/tournaments/types/tournament-match";
 import { endOfDay, isAfter, isBefore, startOfDay } from "date-fns";
 
 export const tournamentMatchService = {

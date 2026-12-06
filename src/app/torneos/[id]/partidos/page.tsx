@@ -1,15 +1,15 @@
 import { appRoutes } from "@/lib/app-routes";
 import { getTournamentById } from "@/app/actions/tournament-actions";
 import { getMatchesByTournament } from "@/app/actions/tournament-match-actions";
-import CreateMatch from "@/components/torneos/matches/create-match";
-import MatchList from "@/components/torneos/matches/match-list";
+import CreateMatch from "@/features/tournaments/components/matches/create-match";
+import MatchList from "@/features/tournaments/components/matches/match-list";
 import {
   Empty,
   EmptyHeader,
   EmptyMedia,
   EmptyTitle,
   EmptyDescription,
-} from "@/components/ui/empty";
+} from "@/shared/components/ui/empty";
 import { isAdmin } from "@/lib/auth/permissions";
 import { authServerService } from "@/features/auth/service/auth-server-service";
 import { Swords } from "lucide-react";

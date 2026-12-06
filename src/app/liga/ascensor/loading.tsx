@@ -1,5 +1,5 @@
-import CategoryTableSkeleton from "@/components/liga/ascensor/category-table-skeleton";
-import { Skeleton } from "@/components/ui/skeleton";
+import CategoryTableSkeleton from "@/features/league/components/ascensor/category-table-skeleton";
+import { Skeleton } from "@/shared/components/ui/skeleton";
 
 export default function Loading() {
   return (

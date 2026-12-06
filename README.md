@@ -21,7 +21,6 @@ Web application for the **Pádel in Río** association, built with Next.js and S
 ## ✅ Prerequisites
 
 - 🟢 **Node.js** 26 LTS (26.x)
-- 📦 **npm** v11.7 or higher
 - 🐳 **Docker** — required for local Supabase development. The Supabase CLI is installed with `npm ci`.
 - 🗄️ A Supabase account with a project already created
 - 🤖 A Telegram bot created via [@BotFather](https://t.me/BotFather)
@@ -103,10 +102,10 @@ Web application for the **Pádel in Río** association, built with Next.js and S
 padel-in-rio-web/
 ├── public/            # Static assets
 ├── src/
-│   ├── app/           # Routes and pages (Next.js App Router)
-│   ├── components/    # Reusable UI components
-│   ├── lib/           # Shared utilities, integrations, and types
-│   ├── features/      # Feature folders with domain services under service/
+│   ├── app/           # Routes, pages, and root layout components
+│   ├── features/      # Feature components, services, and types
+│   ├── lib/           # Shared utilities and integrations
+│   ├── shared/        # Reusable components, icons, and UI primitives
 │   └── proxy.ts       # Session refresh and route access
 └── supabase/          # Migrations, seeds, and local configuration
 ```

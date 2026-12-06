@@ -1,6 +1,6 @@
 import { cookies } from "next/headers";
 import { getAllSeasons } from "@/app/actions/season-actions";
-import { SeasonRow } from "@/lib/types/season";
+import { SeasonRow } from "@/features/league/types/season";
 
 export function resolveSeasonId(
   candidates: (string | undefined)[],

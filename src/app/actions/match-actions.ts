@@ -1,7 +1,7 @@
 "use server";
 
-import { MatchParticipantInsert } from "@/lib/types/match-participant";
-import { SetInsert } from "@/lib/types/set";
+import { MatchParticipantInsert } from "@/features/league/types/match-participant";
+import { SetInsert } from "@/features/league/types/set";
 import { matchService } from "@/features/league/service/match-service";
 import { cacheLife, cacheTag, updateTag } from "next/cache";
 

@@ -1,6 +1,6 @@
 "use server";
 
-import { CategoryClassification } from "@/lib/types/classification";
+import { CategoryClassification } from "@/features/league/types/classification";
 import { classificationService } from "@/features/league/service/classification-service";
 import { cacheLife, cacheTag, updateTag } from "next/cache";
 

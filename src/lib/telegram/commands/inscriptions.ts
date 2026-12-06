@@ -1,7 +1,7 @@
 import { getAllInscriptionsForOpenTournaments } from "@/app/actions/inscription-actions";
 import { requireAdmin, sendMessage } from "@/lib/telegram/utils";
-import { InscriptionRow } from "@/lib/types/inscription";
-import { TournamentRow } from "@/lib/types/tournament";
+import { InscriptionRow } from "@/features/tournaments/types/inscription";
+import { TournamentRow } from "@/features/tournaments/types/tournament";
 
 type OpenTournamentInscription = InscriptionRow & {
   tournament: Pick<

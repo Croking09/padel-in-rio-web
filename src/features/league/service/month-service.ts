@@ -2,7 +2,7 @@ import "server-only";
 
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
-import type { MonthRow } from "@/lib/types/month";
+import type { MonthRow } from "@/features/league/types/month";
 import { isPgError } from "@/lib/errors";
 
 export const monthService = {

@@ -1,4 +1,4 @@
-import { MonthRow } from "@/lib/types/month";
+import { MonthRow } from "@/features/league/types/month";
 import {
   getActiveSeason,
   ActiveSeasonParams,

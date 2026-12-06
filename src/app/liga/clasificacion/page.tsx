@@ -1,12 +1,12 @@
 import { getGeneralClassification } from "@/app/actions/classification-actions";
-import GeneralClassificationTable from "@/components/liga/clasificacion-general/general-table";
+import GeneralClassificationTable from "@/features/league/components/clasificacion-general/general-table";
 import {
   Empty,
   EmptyHeader,
   EmptyMedia,
   EmptyTitle,
   EmptyDescription,
-} from "@/components/ui/empty";
+} from "@/shared/components/ui/empty";
 import { getActiveSeason } from "@/lib/liga/resolve-season";
 import { SearchX } from "lucide-react";
 

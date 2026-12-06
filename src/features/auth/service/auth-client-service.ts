@@ -1,6 +1,6 @@
 import { appRoutes } from "@/lib/app-routes";
 import { PasswordsDontMatchError } from "@/lib/auth/auth-flows-error";
-import { createSupabaseBrowserClient } from "@/lib/supabase/client";
+import { createSupabaseBrowserClient } from "@/lib/supabase/browser";
 
 export const authClientService = {
   async logout() {

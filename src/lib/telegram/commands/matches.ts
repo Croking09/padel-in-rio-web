@@ -1,6 +1,6 @@
 import { getMatchesByMonth } from "@/app/actions/match-actions";
 import { sendMessage } from "../utils";
-import { Match } from "@/lib/types/match";
+import { Match } from "@/features/league/types/match";
 import { getMonthByDate, getMonthsBySeason } from "@/app/actions/month-actions";
 import { getAllSeasons } from "@/app/actions/season-actions";
 import { resolveSeasonId } from "@/lib/liga/resolve-season";

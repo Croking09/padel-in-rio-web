@@ -1,5 +1,5 @@
 import { appRoutes } from "@/lib/app-routes";
-import { buttonVariants } from "@/components/ui/button";
+import { buttonVariants } from "@/shared/components/ui/button";
 import Link from "next/link";
 import { House } from "lucide-react";
 

@@ -5,7 +5,7 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { TELEGRAM_ADMINS, sendMessage } from "@/lib/telegram/utils";
 import { newInscriptionMessage } from "@/lib/telegram/commands/inscriptions";
 import { isPgError } from "@/lib/errors";
-import type { CreateInscriptionInput } from "@/lib/types/inscription";
+import type { CreateInscriptionInput } from "@/features/tournaments/types/inscription";
 import { authServerService } from "@/features/auth/service/auth-server-service";
 
 export const inscriptionService = {

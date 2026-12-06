@@ -1,11 +1,11 @@
-import Carousel from "@/components/home/carousel";
-import IconCard from "@/components/home/iconCard";
-import IconCardFromBD from "@/components/home/iconCardFromBD";
-import IconCardSkeleton from "@/components/home/iconCardSkeleton";
+import Carousel from "@/features/home/components/carousel";
+import IconCard from "@/features/home/components/iconCard";
+import IconCardFromBD from "@/features/home/components/iconCardFromBD";
+import IconCardSkeleton from "@/features/home/components/iconCardSkeleton";
 import { Suspense } from "react";
 import { UserRound, Trophy, Award, Dumbbell } from "lucide-react";
-import { Separator } from "@/components/ui/separator";
-import MapSection from "@/components/home/mapSection";
+import { Separator } from "@/shared/components/ui/separator";
+import MapSection from "@/features/home/components/mapSection";
 
 export default function Home() {
   return (

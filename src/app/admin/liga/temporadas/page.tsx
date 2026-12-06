@@ -1,6 +1,6 @@
 import { getAllSeasonsWithMonths } from "@/app/actions/season-actions";
-import CreateSeasonButton from "@/components/liga/admin/temporadas/create-season-button";
-import SeasonsClient from "@/components/liga/admin/temporadas/seasons-client";
+import CreateSeasonButton from "@/features/league/components/admin/temporadas/create-season-button";
+import SeasonsClient from "@/features/league/components/admin/temporadas/seasons-client";
 
 export default async function Page() {
   const seasons = await getAllSeasonsWithMonths();

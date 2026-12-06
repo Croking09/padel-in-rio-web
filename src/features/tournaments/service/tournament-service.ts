@@ -6,7 +6,7 @@ import type {
   TournamentRow,
   TournamentWithImage,
   CreateTournamentInput,
-} from "@/lib/types/tournament";
+} from "@/features/tournaments/types/tournament";
 import { isPgError } from "@/lib/errors";
 
 export const tournamentService = {
@@ -134,7 +134,10 @@ export const tournamentService = {
   async delete(id: number) {
     try {
       const supabase = await createSupabaseServerClient();
-      const { error } = await supabase.from("tournaments").delete().eq("id", id);
+      const { error } = await supabase
+        .from("tournaments")
+        .delete()
+        .eq("id", id);
       if (error) throw error;
     } catch (error) {
       if (

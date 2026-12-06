@@ -1,7 +1,7 @@
 "use server";
 
 import { appRoutes } from "@/lib/app-routes";
-import { CreateSeasonInput } from "@/lib/types/season";
+import { CreateSeasonInput } from "@/features/league/types/season";
 import { seasonService } from "@/features/league/service/season-service";
 import { cacheLife, cacheTag, revalidatePath, updateTag } from "next/cache";
 import { cookies } from "next/headers";

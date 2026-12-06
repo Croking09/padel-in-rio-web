@@ -1,6 +1,6 @@
 import Image from "next/image";
-import { buttonVariants } from "@/components/ui/button";
-import { Separator } from "@/components/ui/separator";
+import { buttonVariants } from "@/shared/components/ui/button";
+import { Separator } from "@/shared/components/ui/separator";
 import Link from "next/link";
 
 export default function Equipo() {

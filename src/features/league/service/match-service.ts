@@ -3,8 +3,8 @@ import "server-only";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { monthService } from "@/features/league/service/month-service";
-import type { SetInsert } from "@/lib/types/set";
-import type { MatchParticipantInsert } from "@/lib/types/match-participant";
+import type { SetInsert } from "@/features/league/types/set";
+import type { MatchParticipantInsert } from "@/features/league/types/match-participant";
 import { isPgError } from "@/lib/errors";
 
 const MATCHDAYS_PER_MONTH = 2;

@@ -3,7 +3,10 @@ import "server-only";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { isPgError } from "@/lib/errors";
-import type { CreateMemberInput, MemberUpdate } from "@/lib/types/member";
+import type {
+  CreateMemberInput,
+  MemberUpdate,
+} from "@/features/members/types/member";
 
 export const memberService = {
   async getCount(onlyActive?: boolean) {
@@ -65,7 +68,10 @@ export const memberService = {
   async update(id: number, data: MemberUpdate) {
     try {
       const supabase = await createSupabaseServerClient();
-      const { error } = await supabase.from("members").update(data).eq("id", id);
+      const { error } = await supabase
+        .from("members")
+        .update(data)
+        .eq("id", id);
       if (error) throw error;
       return { success: true as const };
     } catch (error) {

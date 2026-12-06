@@ -1,8 +1,13 @@
-import MonthSelector from "@/components/liga/month-selector";
-import MatchCard from "@/components/liga/partidos/match-card";
+import MonthSelector from "@/features/league/components/month-selector";
+import MatchCard from "@/features/league/components/partidos/match-card";
 import { isAdmin } from "@/lib/auth/permissions";
-import { Separator } from "@/components/ui/separator";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Separator } from "@/shared/components/ui/separator";
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+} from "@/shared/components/ui/card";
 import { CalendarX2 } from "lucide-react";
 import {
   Empty,
@@ -10,8 +15,8 @@ import {
   EmptyHeader,
   EmptyMedia,
   EmptyTitle,
-} from "@/components/ui/empty";
-import EmptyMonths from "@/components/liga/empty-months";
+} from "@/shared/components/ui/empty";
+import EmptyMonths from "@/features/league/components/empty-months";
 import { getActiveMonth } from "@/lib/liga/resolve-month";
 import { authServerService } from "@/features/auth/service/auth-server-service";
 import {

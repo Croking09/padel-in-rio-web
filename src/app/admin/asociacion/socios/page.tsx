@@ -1,7 +1,7 @@
 import { Suspense } from "react";
-import MemberTableSkeleton from "@/components/asociacion/admin/members-table/member-table-skeleton";
+import MemberTableSkeleton from "@/features/members/components/admin/members-table/member-table-skeleton";
 import { getAllMembers } from "@/app/actions/member-actions";
-import MembersTable from "@/components/asociacion/admin/members-table/members-table";
+import MembersTable from "@/features/members/components/admin/members-table/members-table";
 
 export default async function Page() {
   const members = await getAllMembers();

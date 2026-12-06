@@ -1,9 +1,9 @@
 import { appRoutes } from "@/lib/app-routes";
-import TournamentList from "@/components/torneos/tournament-list";
+import TournamentList from "@/features/tournaments/components/tournament-list";
 import { isAdmin } from "@/lib/auth/permissions";
 import Link from "next/link";
 import { PlusIcon } from "lucide-react";
-import { buttonVariants } from "@/components/ui/button";
+import { buttonVariants } from "@/shared/components/ui/button";
 import { getMyOpenTournamentsInscriptions } from "@/app/actions/inscription-actions";
 import { getTournaments } from "@/app/actions/tournament-actions";
 import { authServerService } from "@/features/auth/service/auth-server-service";

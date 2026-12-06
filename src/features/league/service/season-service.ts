@@ -2,7 +2,7 @@ import "server-only";
 
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
-import type { CreateSeasonInput } from "@/lib/types/season";
+import type { CreateSeasonInput } from "@/features/league/types/season";
 import { isPgError } from "@/lib/errors";
 
 export const seasonService = {

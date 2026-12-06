@@ -5,8 +5,11 @@ import { monthService } from "@/features/league/service/month-service";
 import { playerAssignmentService } from "@/features/league/service/player-assignment-service";
 import { isPgError } from "@/lib/errors";
 import { generateCategoryMatches } from "@/lib/liga/match";
-import type { GeneratedMatch, GenerateMatchesPayload } from "@/lib/types/match";
-import type { Player } from "@/lib/types/member";
+import type {
+  GeneratedMatch,
+  GenerateMatchesPayload,
+} from "@/features/league/types/match";
+import type { Player } from "@/features/members/types/member";
 export const matchGeneratorService = {
   async previewMonth(monthId: number) {
     const [month, categories, assignments] = await Promise.all([

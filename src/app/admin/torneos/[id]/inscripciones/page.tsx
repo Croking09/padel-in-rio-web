@@ -1,4 +1,4 @@
-import { Separator } from "@/components/ui/separator";
+import { Separator } from "@/shared/components/ui/separator";
 import {
   Table,
   TableBody,
@@ -6,8 +6,8 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table";
-import { Card } from "@/components/ui/card";
+} from "@/shared/components/ui/table";
+import { Card } from "@/shared/components/ui/card";
 import { getInscriptionsByTournament } from "@/app/actions/inscription-actions";
 import { getTournamentById } from "@/app/actions/tournament-actions";
 import { format, parseISO } from "date-fns";

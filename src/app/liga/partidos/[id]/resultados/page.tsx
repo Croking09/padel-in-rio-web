@@ -1,5 +1,5 @@
 import { getMatchResults } from "@/app/actions/match-actions";
-import ResultsView from "@/components/liga/partidos/resultados/results-view";
+import ResultsView from "@/features/league/components/partidos/resultados/results-view";
 
 export default async function Page({
   params,

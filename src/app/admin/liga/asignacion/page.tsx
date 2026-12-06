@@ -1,7 +1,7 @@
 import { getAssignmentData } from "@/app/actions/player-assignment-actions";
-import AssignmentBoard from "@/components/liga/admin/asignaciones/assignment-board";
-import EmptyMonths from "@/components/liga/empty-months";
-import MonthSelector from "@/components/liga/month-selector";
+import AssignmentBoard from "@/features/league/components/admin/asignaciones/assignment-board";
+import EmptyMonths from "@/features/league/components/empty-months";
+import MonthSelector from "@/features/league/components/month-selector";
 import { getActiveMonth } from "@/lib/liga/resolve-month";
 
 export default async function AssignmentPage({

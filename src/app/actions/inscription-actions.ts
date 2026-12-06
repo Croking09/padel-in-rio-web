@@ -2,7 +2,7 @@
 
 import { cacheLife, cacheTag, updateTag } from "next/cache";
 import { inscriptionService } from "@/features/tournaments/service/inscription-service";
-import type { CreateInscriptionInput } from "@/lib/types/inscription";
+import type { CreateInscriptionInput } from "@/features/tournaments/types/inscription";
 
 export async function registerToTournament(
   data: CreateInscriptionInput,

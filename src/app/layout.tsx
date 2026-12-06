@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import { JetBrains_Mono, Montserrat } from "next/font/google";
 import "./globals.css";
 
-import Header from "@/components/common/header";
-import BottomTabBar from "@/components/common/bottomBar";
-import Footer from "@/components/common/footer";
-import { Toaster } from "@/components/ui/sonner";
-import AuthListener from "@/components/auth/auth-listener";
-import { TooltipProvider } from "@/components/ui/tooltip";
+import Header from "@/app/_components/header";
+import BottomTabBar from "@/app/_components/bottomBar";
+import Footer from "@/app/_components/footer";
+import { Toaster } from "@/shared/components/ui/sonner";
+import AuthListener from "@/features/auth/components/auth-listener";
+import { TooltipProvider } from "@/shared/components/ui/tooltip";
 
 const defaultUrl = process.env.VERCEL_URL
   ? `https://${process.env.VERCEL_URL}`

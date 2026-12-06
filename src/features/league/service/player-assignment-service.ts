@@ -4,11 +4,11 @@ import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { monthService } from "@/features/league/service/month-service";
 import { memberService } from "@/features/members/service/member-service";
-import type { CategoryRow } from "@/lib/types/category";
+import type { CategoryRow } from "@/features/league/types/category";
 import type {
   AssignmentData,
   PlayerAssignmentWithPlayer,
-} from "@/lib/types/player-assignment";
+} from "@/features/league/types/player-assignment";
 import { isPgError } from "@/lib/errors";
 
 export const playerAssignmentService = {

@@ -4,7 +4,7 @@ import { helpCommand } from "@/lib/telegram/commands/help";
 import { inscriptionsCommand } from "@/lib/telegram/commands/inscriptions";
 import { pdfCommand } from "@/lib/telegram/commands/pdf";
 import { matchesCommand } from "@/lib/telegram/commands/matches";
-import { TelegramMessage } from "@/lib/types/telegram";
+import { TelegramMessage } from "@/lib/telegram/types";
 import { refreshCommand } from "@/lib/telegram/commands/refresh";
 
 const defaultAnswer =

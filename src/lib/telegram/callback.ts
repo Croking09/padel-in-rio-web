@@ -1,6 +1,6 @@
 import { helpCommand } from "@/lib/telegram/commands/help";
 import { TELEGRAM_API } from "./utils";
-import { TelegramCallbackQuery } from "@/lib/types/telegram";
+import { TelegramCallbackQuery } from "@/lib/telegram/types";
 
 export async function handleCallback(callback: TelegramCallbackQuery) {
   const chatId = callback.from.id;

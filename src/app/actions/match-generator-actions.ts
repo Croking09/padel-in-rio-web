@@ -1,6 +1,6 @@
 "use server";
 
-import { GeneratedMatch } from "@/lib/types/match";
+import { GeneratedMatch } from "@/features/league/types/match";
 import { matchGeneratorService } from "@/features/league/service/match-generator-service";
 import { updateTag } from "next/cache";
 

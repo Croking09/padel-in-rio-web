@@ -1,6 +1,6 @@
 import { handleCallback } from "@/lib/telegram/callback";
 import { handleMessage } from "@/lib/telegram/message";
-import { TelegramUpdate } from "@/lib/types/telegram";
+import { TelegramUpdate } from "@/lib/telegram/types";
 import { NextResponse } from "next/server";
 
 export async function handleTelegramUpdate(update: TelegramUpdate) {

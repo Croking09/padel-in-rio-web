@@ -1,6 +1,6 @@
-import { CategoryTable } from "@/components/liga/ascensor/category-table";
-import MonthSelector from "@/components/liga/month-selector";
-import BonusButton from "@/components/liga/ascensor/bonus-button";
+import { CategoryTable } from "@/features/league/components/ascensor/category-table";
+import MonthSelector from "@/features/league/components/month-selector";
+import BonusButton from "@/features/league/components/ascensor/bonus-button";
 import { isAdmin } from "@/lib/auth/permissions";
 import { getActiveMonth } from "@/lib/liga/resolve-month";
 import {
@@ -9,9 +9,9 @@ import {
   EmptyMedia,
   EmptyTitle,
   EmptyDescription,
-} from "@/components/ui/empty";
+} from "@/shared/components/ui/empty";
 import { SearchX } from "lucide-react";
-import EmptyMonths from "@/components/liga/empty-months";
+import EmptyMonths from "@/features/league/components/empty-months";
 import { authServerService } from "@/features/auth/service/auth-server-service";
 import {
   getAscensor,

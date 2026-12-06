@@ -7,7 +7,7 @@ import {
   EmptyDescription,
   EmptyMedia,
   EmptyTitle,
-} from "@/components/ui/empty";
+} from "@/shared/components/ui/empty";
 import { Scale } from "lucide-react";
 
 export default async function Page({

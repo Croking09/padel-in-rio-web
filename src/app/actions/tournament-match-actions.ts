@@ -3,7 +3,7 @@
 import {
   TournamentMatchInsert,
   TournamentMatchUpdate,
-} from "@/lib/types/tournament-match";
+} from "@/features/tournaments/types/tournament-match";
 import { tournamentMatchService } from "@/features/tournaments/service/tournament-match-service";
 import { cacheLife, cacheTag, updateTag } from "next/cache";
 

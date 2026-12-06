@@ -1,4 +1,4 @@
-import { SignUpForm } from "@/components/auth/sign-up-form";
+import { SignUpForm } from "@/features/auth/components/sign-up-form";
 import { Suspense } from "react";
 
 export default function Page() {

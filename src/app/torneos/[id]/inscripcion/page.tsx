@@ -1,7 +1,7 @@
 import { appRoutes } from "@/lib/app-routes";
 import { redirect } from "next/navigation";
-import Form from "@/components/torneos/inscripcion/form";
-import { Separator } from "@/components/ui/separator";
+import Form from "@/features/tournaments/components/inscripcion/form";
+import { Separator } from "@/shared/components/ui/separator";
 import { getTournamentById } from "@/app/actions/tournament-actions";
 import { format, parseISO } from "date-fns";
 

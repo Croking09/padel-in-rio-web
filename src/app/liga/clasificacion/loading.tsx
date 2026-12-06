@@ -1,4 +1,4 @@
-import GeneralClassificationTableSkeleton from "@/components/liga/clasificacion-general/general-table-skeleton";
+import GeneralClassificationTableSkeleton from "@/features/league/components/clasificacion-general/general-table-skeleton";
 
 export default function Loading() {
   return (

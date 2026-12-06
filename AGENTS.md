@@ -34,7 +34,7 @@ This application serves the Pádel in Río association in Riotorto. It manages m
 
 ## Environment and commands
 
-- Use Node.js 26 LTS (26.x) and npm 11.7 or later for local development. [Node.js release schedule](https://nodejs.org/en/about/previous-releases). GitHub Actions currently uses Node.js 26. Account for the version difference when investigating CI failures.
+- Use Node.js 26 LTS (26.x) for local development. [Node.js release schedule](https://nodejs.org/en/about/previous-releases). GitHub Actions currently uses Node.js 26. Account for the version difference when investigating CI failures.
 - Use `npm ci` to reproduce the dependency tree in `package-lock.json`. Use `npm install` to resolve dependency changes and review the lockfile alongside `package.json`.
 - `npm run dev` starts the development server on port 3000. `npm run build` creates a production build and `npm run start` serves it.
 - `npm run lint` runs ESLint 9 with a flat configuration, Next.js and TypeScript rules, and Prettier compatibility through `eslint-config-prettier`. `npm run typecheck` runs `tsc --noEmit`.
@@ -57,16 +57,20 @@ This application serves the Pádel in Río association in Riotorto. It manages m
 | `src/app/`                 | Public, authentication, and administration routes, plus HTTP handlers.                           |
 | `src/app/actions/`         | Server Functions grouped by domain. They delegate to services and coordinate cache invalidation. |
 | `src/features/<domain>/service/` | Server-only business rules, operation coordination, and direct Supabase queries, RPC calls, and Storage access. |
-| `src/components/`          | Domain components, shared components under `common/`, and UI primitives under `ui/`.             |
+| `src/features/<domain>/types/` | Types owned by each feature, including types reused by other domains. |
+| `src/features/<domain>/components/` | User interface components owned by each feature. |
+| `src/shared/components/` | Reusable components, brand icons, and shadcn UI primitives under `ui/`. |
+| `src/app/_components/` | Components used by the root layout. |
 | `src/lib/`                 | Authentication, Supabase clients, integrations, domain functions, and types.                     |
 | `public/`              | Static images, icons, documents, and other assets.                                               |
 | `supabase/`            | Local configuration, migrations, seed data, email templates, and SQL snippets.                   |
 
-- Use TypeScript 5.9 in strict mode and `.tsx` for JSX. Use `import type` for type-only imports and `@/` for imports across project areas. Reuse the types in `src/lib/types/` and the generated database types. Use `unknown` and narrow it when an input's shape is uncertain.
+- Use TypeScript 5.9 in strict mode and `.tsx` for JSX. Use `import type` for type-only imports and `@/` for imports across project areas. Reuse types from the owning feature or integration and the generated database types. Use `unknown` and narrow it when an input's shape is uncertain.
 - Keep all application code fully typed. Define explicit types for component props, exported function parameters and return values, and data that crosses API or database boundaries. Let TypeScript infer local types when the inference is precise. Avoid `any`, unchecked type assertions, and type-check suppressions. Validate external data at runtime before using it as a domain type.
 - Use `kebab-case` for new application files, `PascalCase` for components and types, and `camelCase` for functions and variables. Follow Next.js conventions for special filenames and preserve existing names unless the task calls for a rename.
 - Give functions descriptive names that contain a verb and convey what they do, such as `calculateStandings`, `findMemberById`, or `isRegistrationOpen`. Keep names required by framework conventions or existing public contracts, and name React components after what they render.
 - Follow the prevailing style in application code. Use two spaces, double quotes, semicolons, and trailing commas in multiline structures. Match the local formatting when editing generated shadcn primitives.
+- Format new and edited code with Prettier before handing off changes.
 - Reuse the existing `date-fns` utilities and verify time zone behavior when it affects seasons, matches, or registration deadlines.
 - Use the existing transactional RPCs where applicable for multi-record operations involving results, assignments, or match generation. Preserve action return contracts and domain error handling.
 
@@ -78,7 +82,7 @@ This application serves the Pádel in Río association in Riotorto. It manages m
 ## UI and integrations
 
 - **Tailwind CSS 4 and PostCSS.** Use the semantic tokens and CSS variables in `src/app/globals.css`, configured through `@theme inline`. The app imports `tw-animate-css` and shadcn styles. Montserrat and JetBrains Mono load through `next/font`.
-- **shadcn/ui.** Follow `components.json` (`base-vega`, TypeScript, and RSC). Reuse Base UI and Radix primitives from `src/components/ui/`, Class Variance Authority variants, and `cn()` from `src/lib/utils.ts` (clsx and tailwind-merge). Use Lucide for general icons and the existing brand icons in `src/components/icons/`.
+- **shadcn/ui.** Follow `components.json` (`base-vega`, TypeScript, and RSC). Reuse Base UI and Radix primitives from `src/shared/components/ui/`, Class Variance Authority variants, and `cn()` from `src/lib/utils.ts` (clsx and tailwind-merge). Use Lucide for general icons and the existing brand icons in `src/shared/components/icons/`.
 - **Controls and views.** Use Sonner for notifications, the existing input-otp and React DayPicker primitives for codes and dates, TanStack Table for the member table, Embla for carousels, and React DnD for the assignment board. Keep mouse and touch support on the board. The notification component uses `next-themes`.
 - **Accessibility and mobile.** Keep accessible labels, keyboard navigation, visible focus, and interaction states. Check navigation changes on mobile and desktop. Preserve installation assets and settings in `src/app/manifest.json`, `src/app/layout.tsx`, and `public/icons/`.
 - **Maps and documents.** Google Maps uses `@vis.gl/react-google-maps` and `NEXT_PUBLIC_GOOGLE_MAPS_KEY`. Markdown documents use `react-markdown`, `remark-gfm`, and `src/app/css/typeset.css`. Match PDFs render on the server with `@react-pdf/renderer` from `src/lib/pdf/`.

@@ -1,4 +1,4 @@
-import { InlineKeyboardButton } from "@/lib/types/telegram";
+import { InlineKeyboardButton } from "@/lib/telegram/types";
 
 const TOKEN = process.env.TELEGRAM_BOT_TOKEN!;
 export const TELEGRAM_API = `https://api.telegram.org/bot${TOKEN}`;

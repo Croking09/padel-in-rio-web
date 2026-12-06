@@ -1,7 +1,7 @@
 import { getMatchParticipants } from "@/app/actions/match-actions";
 import { getAllMembers } from "@/app/actions/member-actions";
-import ResultsForm from "@/components/liga/admin/resultados/results-form";
-import type { Player } from "@/lib/types/member";
+import ResultsForm from "@/features/league/components/admin/resultados/results-form";
+import type { Player } from "@/features/members/types/member";
 
 export default async function Page({
   params,

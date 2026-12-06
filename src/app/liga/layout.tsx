@@ -1,4 +1,4 @@
-import LigaNav from "@/components/liga/liga-nav";
+import LigaNav from "@/features/league/components/liga-nav";
 import { Suspense } from "react";
 
 export default function LigaLayout({

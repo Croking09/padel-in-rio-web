@@ -2,8 +2,8 @@ import "server-only";
 
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
-import type { CategoryClassification } from "@/lib/types/classification";
-import type { BonusInsert } from "@/lib/types/bonus";
+import type { CategoryClassification } from "@/features/league/types/classification";
+import type { BonusInsert } from "@/features/league/types/bonus";
 import { isPgError } from "@/lib/errors";
 
 async function hasBonusGiven(monthId: number): Promise<boolean> {

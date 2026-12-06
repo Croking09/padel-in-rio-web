@@ -1,8 +1,8 @@
 import { appRoutes } from "@/lib/app-routes";
-import ConfirmButton from "@/components/liga/admin/generador/confirm-button";
-import MonthSelector from "@/components/liga/month-selector";
-import { buttonVariants } from "@/components/ui/button";
-import EmptyMonths from "@/components/liga/empty-months";
+import ConfirmButton from "@/features/league/components/admin/generador/confirm-button";
+import MonthSelector from "@/features/league/components/month-selector";
+import { buttonVariants } from "@/shared/components/ui/button";
+import EmptyMonths from "@/features/league/components/empty-months";
 import Link from "next/link";
 import {
   Empty,
@@ -10,12 +10,12 @@ import {
   EmptyHeader,
   EmptyMedia,
   EmptyTitle,
-} from "@/components/ui/empty";
+} from "@/shared/components/ui/empty";
 import { Check, CircleAlert } from "lucide-react";
-import MatchdaysList from "@/components/liga/admin/generador/matchdays-list";
+import MatchdaysList from "@/features/league/components/admin/generador/matchdays-list";
 import { getActiveMonth } from "@/lib/liga/resolve-month";
 import { previewMonth } from "@/app/actions/match-generator-actions";
-import { CategoryMatches } from "@/lib/types/match";
+import { CategoryMatches } from "@/features/league/types/match";
 
 const MATCHDAYS_PER_MONTH = 2;
 

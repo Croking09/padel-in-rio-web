@@ -2,7 +2,10 @@
 
 import { cacheLife, cacheTag, updateTag } from "next/cache";
 import { memberService } from "@/features/members/service/member-service";
-import type { CreateMemberInput, MemberUpdate } from "@/lib/types/member";
+import type {
+  CreateMemberInput,
+  MemberUpdate,
+} from "@/features/members/types/member";
 
 export async function getMembersCount(onlyActive?: boolean) {
   "use cache";

@@ -1,4 +1,4 @@
-import CreateTorneoForm from "@/components/torneos/admin/create-torneo-form";
+import CreateTorneoForm from "@/features/tournaments/components/admin/create-torneo-form";
 
 export default function Page() {
   return (

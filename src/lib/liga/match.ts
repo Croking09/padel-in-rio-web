@@ -1,6 +1,6 @@
-import { CategoryRow } from "@/lib/types/category";
-import { GeneratedMatch } from "@/lib/types/match";
-import { Player } from "@/lib/types/member";
+import { CategoryRow } from "@/features/league/types/category";
+import { GeneratedMatch } from "@/features/league/types/match";
+import { Player } from "@/features/members/types/member";
 
 export function getMatchSetCombos(players: Player[]) {
   if (players.length !== 4) return [];
