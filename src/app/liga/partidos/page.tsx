@@ -1,6 +1,7 @@
 import MonthSelector from "@/features/league/components/month-selector";
-import MatchCard from "@/features/league/components/partidos/match-card";
-import { isAdmin } from "@/lib/auth/permissions";
+import MatchCard, {
+  getAdminMatchResults,
+} from "@/features/league/components/partidos/match-card";
 import { Separator } from "@/shared/components/ui/separator";
 import {
   Card,
@@ -18,28 +19,20 @@ import {
 } from "@/shared/components/ui/empty";
 import EmptyMonths from "@/features/league/components/empty-months";
 import { getActiveMonth } from "@/lib/liga/resolve-month";
-import { authServerService } from "@/features/auth/service/auth-server-service";
-import {
-  getMatchesByMonth,
-  getMatchesWithResults,
-} from "@/app/actions/match-actions";
+import { getMatchesByMonth } from "@/app/actions/match-actions";
 
 export default async function Page({
   searchParams,
 }: {
   searchParams: Promise<{ monthId?: string; seasonId?: string }>;
 }) {
-  const [{ months, confirmedMonths, currentMonthId }, user] = await Promise.all(
-    [getActiveMonth(searchParams), authServerService.getCurrentUser()],
-  );
-
-  const showAdminControls = isAdmin(user);
+  const { months, confirmedMonths, currentMonthId } =
+    await getActiveMonth(searchParams);
 
   const matches = currentMonthId ? await getMatchesByMonth(currentMonthId) : [];
-  const matchIds = matches.map((match) => match.id);
-
-  const resultIds = await getMatchesWithResults(matchIds);
-  const matchesWithResults = new Set(resultIds);
+  const adminResults = getAdminMatchResults(
+    confirmedMonths.length > 0 ? matches.map((match) => match.id) : [],
+  );
 
   const groupedMatches = Object.groupBy(matches, (match) =>
     String(match.matchday),
@@ -125,8 +118,7 @@ export default async function Page({
                                 <MatchCard
                                   key={match.id}
                                   match={match}
-                                  hasResults={matchesWithResults.has(match.id)}
-                                  showAdminControls={showAdminControls}
+                                  adminResults={adminResults}
                                 />
                               ))}
                             </CardContent>

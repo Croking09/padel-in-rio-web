@@ -10,18 +10,19 @@ import {
   PaginationNext,
   PaginationPrevious,
 } from "@/shared/components/ui/pagination";
-import { TournamentWithImage } from "@/features/tournaments/types/tournament";
+import type {
+  TournamentViewer,
+  TournamentWithImage,
+} from "@/features/tournaments/types/tournament";
 
 const PAGE_SIZE = 4;
 
 export default function TournamentList({
   tournaments,
-  registeredTournamentIds,
-  showAdminControls,
+  viewer,
 }: {
   tournaments: TournamentWithImage[];
-  registeredTournamentIds: Set<number>;
-  showAdminControls: boolean;
+  viewer: Promise<TournamentViewer>;
 }) {
   const [page, setPage] = useState(1);
 
@@ -43,8 +44,7 @@ export default function TournamentList({
           <TournamentItem
             key={tournament.id}
             tournament={tournament}
-            showAdminControls={showAdminControls}
-            isRegistered={registeredTournamentIds.has(tournament.id)}
+            viewer={viewer}
           />
         ))}
       </ul>

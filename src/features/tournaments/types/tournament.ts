@@ -10,4 +10,11 @@ export type TournamentUpdate =
 
 export type TournamentWithImage = TournamentRow & { imageUrl: string | null };
 
+export type TournamentViewer = {
+  now: number;
+  today: string;
+  showAdminControls: boolean;
+  registeredTournamentIds: Set<number>;
+};
+
 export type CreateTournamentInput = Omit<TournamentInsert, "manually_closed">;

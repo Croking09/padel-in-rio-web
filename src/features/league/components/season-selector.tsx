@@ -1,7 +1,7 @@
 "use client";
 
 import { useSearchParams, useRouter } from "next/navigation";
-import { useTransition } from "react";
+import { useOptimistic, useTransition } from "react";
 import {
   Select,
   SelectContent,
@@ -12,6 +12,7 @@ import {
 } from "@/shared/components/ui/select";
 import { SeasonRow } from "@/features/league/types/season";
 import { setActiveSeasonId } from "@/app/actions/season-actions";
+import { toast } from "sonner";
 
 export default function SeasonSelector({
   seasons,
@@ -22,25 +23,30 @@ export default function SeasonSelector({
 }) {
   const searchParams = useSearchParams();
   const router = useRouter();
-  const [, startTransition] = useTransition();
-
-  if (!seasons || seasons.length === 0) return null;
-
   const seasonIdFromUrl = searchParams.get("seasonId");
-  const activeSeasonId = seasonIdFromUrl
-    ? Number(seasonIdFromUrl)
-    : currentSeasonId;
+  const activeSeasonId =
+    seasons.find((season) => season.id === Number(seasonIdFromUrl))?.id ??
+    currentSeasonId;
+  const [selectedSeasonId, setSelectedSeasonId] = useOptimistic(activeSeasonId);
+  const [isPending, startTransition] = useTransition();
+
+  if (seasons.length === 0) return null;
 
   const handleChange = (seasonId: number | null) => {
-    if (seasonId === null) return;
+    if (seasonId === null || seasonId === selectedSeasonId) return;
 
     const params = new URLSearchParams(searchParams);
     params.set("seasonId", String(seasonId));
     params.delete("monthId");
 
     startTransition(async () => {
-      await setActiveSeasonId(seasonId);
-      router.push(`?${params.toString()}`);
+      setSelectedSeasonId(seasonId);
+      router.push(`?${params.toString()}`, { scroll: false });
+      try {
+        await setActiveSeasonId(seasonId);
+      } catch {
+        toast.error("Could not save your preferred season.");
+      }
     });
   };
 
@@ -50,10 +56,10 @@ export default function SeasonSelector({
         label: `Temporada ${t.name}`,
         value: t.id,
       }))}
-      value={activeSeasonId}
+      value={selectedSeasonId}
       onValueChange={handleChange}
     >
-      <SelectTrigger>
+      <SelectTrigger aria-busy={isPending} disabled={isPending}>
         <SelectValue placeholder="Selecciona una temporada" />
       </SelectTrigger>
       <SelectContent alignItemWithTrigger={false}>

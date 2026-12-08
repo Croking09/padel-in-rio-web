@@ -3,6 +3,7 @@
 import { appRoutes } from "@/lib/app-routes";
 import { useEffect, useRef, useState, Suspense } from "react";
 import Link from "next/link";
+import NavigationFeedback from "@/shared/components/navigation-feedback";
 import { usePathname } from "next/navigation";
 import { Trophy, Award, Users, Shield, Home } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -118,7 +119,7 @@ function BottomTabBarContent() {
               <Link
                 href={href}
                 className={cn(
-                  "flex flex-col items-center justify-center gap-2 rounded-full p-2 text-xs font-medium transition-all duration-300",
+                  "relative flex flex-col items-center justify-center gap-2 rounded-full p-2 text-xs font-medium transition-all duration-300",
                   isActive
                     ? "bg-primary text-primary-foreground"
                     : "text-muted-foreground hover:text-foreground",
@@ -126,6 +127,7 @@ function BottomTabBarContent() {
               >
                 <Icon className="size-5" />
                 <span>{label}</span>
+                <NavigationFeedback className="absolute right-2 top-2" />
               </Link>
             </li>
           );
