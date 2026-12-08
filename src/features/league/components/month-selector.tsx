@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter, useSearchParams } from "next/navigation";
+import { useOptimistic, useTransition } from "react";
 
 import {
   Select,
@@ -22,6 +23,10 @@ export default function MonthSelector({
 }) {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const [selectedMonth, setSelectedMonth] = useOptimistic(
+    currentMonthId ? String(currentMonthId) : null,
+  );
+  const [isPending, startTransition] = useTransition();
 
   const items = months.map((m) => ({
     value: String(m.id),
@@ -29,21 +34,20 @@ export default function MonthSelector({
   }));
 
   const handleChange = (value: string | null) => {
-    if (!value) return;
+    if (!value || value === selectedMonth) return;
 
     const params = new URLSearchParams(searchParams);
     params.set("monthId", value);
 
-    router.push(`?${params.toString()}`);
+    startTransition(() => {
+      setSelectedMonth(value);
+      router.push(`?${params.toString()}`, { scroll: false });
+    });
   };
 
   return (
-    <Select
-      items={items}
-      value={currentMonthId ? String(currentMonthId) : null}
-      onValueChange={handleChange}
-    >
-      <SelectTrigger>
+    <Select items={items} value={selectedMonth} onValueChange={handleChange}>
+      <SelectTrigger aria-busy={isPending} disabled={isPending}>
         <SelectValue placeholder="Selecciona un mes" />
       </SelectTrigger>
 

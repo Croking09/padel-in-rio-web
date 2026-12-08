@@ -1,20 +1,16 @@
-import { getCookiePolicy } from "@/app/actions/document-actions";
-import ReactMarkdown from "react-markdown";
-import remarkGfm from "remark-gfm";
+import { Suspense } from "react";
+import CookiePolicyContent from "@/features/documents/components/cookie-policy-content";
+import CookiePolicySkeleton from "@/features/documents/components/cookie-policy-skeleton";
 
-export default async function Page() {
-  const cookiePolicy = await getCookiePolicy();
-
+export default function Page() {
   return (
     <>
       <h1 className="text-4xl font-bold text-center pt-8 px-8">
         Política de Cookies
       </h1>
-      <article className="typeset typeset-docs mx-auto max-w-4xl px-4 py-8">
-        <ReactMarkdown remarkPlugins={[remarkGfm]}>
-          {cookiePolicy}
-        </ReactMarkdown>
-      </article>
+      <Suspense fallback={<CookiePolicySkeleton />}>
+        <CookiePolicyContent />
+      </Suspense>
     </>
   );
 }

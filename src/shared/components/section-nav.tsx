@@ -1,63 +1,49 @@
-import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { Suspense, type ReactNode } from "react";
 import Link from "next/link";
 import { buttonVariants } from "@/shared/components/ui/button";
 import { isAdmin } from "@/lib/auth/permissions";
+import { authServerService } from "@/features/auth/service/auth-server-service";
+import NavigationFeedback from "@/shared/components/navigation-feedback";
 
-export default async function SectionNav({
+type SectionLink = { href: string; label: string };
+
+function SectionLinks({ links }: { links: SectionLink[] }) {
+  return links.map(({ href, label }) => (
+    <li key={href}>
+      <Link
+        href={href}
+        className={buttonVariants({ variant: "ghost", size: "xs" })}
+      >
+        {label}
+        <NavigationFeedback />
+      </Link>
+    </li>
+  ));
+}
+
+async function AdminSectionLinks({ links }: { links: SectionLink[] }) {
+  const user = await authServerService.getCurrentUser();
+  return isAdmin(user) ? <SectionLinks links={links} /> : null;
+}
+
+export default function SectionNav({
   adminLinks,
   publicLinks,
   children,
 }: {
-  adminLinks: { href: string; label: string }[];
-  publicLinks: { href: string; label: string }[];
-  children?: React.ReactNode;
+  adminLinks: SectionLink[];
+  publicLinks: SectionLink[];
+  children?: ReactNode;
 }) {
-  const supabase = await createSupabaseServerClient();
-
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-
-  const showAdminLinks = isAdmin(user);
-
-  if (!showAdminLinks && publicLinks.length === 0) {
-    return null;
-  }
-
-  if (adminLinks.length === 0 && publicLinks.length === 0) {
-    return null;
-  }
-
   return (
-    <nav className="p-2 bg-muted flex flex-col md:flex-row md:items-center justify-between gap-2 md:gap-4">
+    <nav className="p-2 bg-muted flex flex-col md:flex-row md:items-center justify-between gap-2 md:gap-4 has-[ul:empty]:hidden">
       <ul className="flex gap-2 overflow-x-scroll md:overflow-x-auto [&>li]:py-1">
-        {showAdminLinks &&
-          adminLinks.map((link) => (
-            <li key={link.href}>
-              <Link
-                href={link.href}
-                className={buttonVariants({
-                  variant: "ghost",
-                  size: "xs",
-                })}
-              >
-                {link.label}
-              </Link>
-            </li>
-          ))}
-        {publicLinks.map((link) => (
-          <li key={link.href}>
-            <Link
-              href={link.href}
-              className={buttonVariants({
-                variant: "ghost",
-                size: "xs",
-              })}
-            >
-              {link.label}
-            </Link>
-          </li>
-        ))}
+        <SectionLinks links={publicLinks} />
+        {adminLinks.length > 0 && (
+          <Suspense fallback={null}>
+            <AdminSectionLinks links={adminLinks} />
+          </Suspense>
+        )}
       </ul>
 
       {children}

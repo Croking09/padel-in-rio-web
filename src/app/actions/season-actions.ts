@@ -1,9 +1,8 @@
 "use server";
 
-import { appRoutes } from "@/lib/app-routes";
 import { CreateSeasonInput } from "@/features/league/types/season";
 import { seasonService } from "@/features/league/service/season-service";
-import { cacheLife, cacheTag, revalidatePath, updateTag } from "next/cache";
+import { cacheLife, cacheTag, updateTag } from "next/cache";
 import { cookies } from "next/headers";
 
 export async function getSeasonsCount() {
@@ -38,12 +37,13 @@ export async function createSeason(data: CreateSeasonInput) {
 }
 
 export async function setActiveSeasonId(seasonId: number) {
+  if (!Number.isSafeInteger(seasonId) || seasonId <= 0) {
+    throw new Error("Invalid season ID.");
+  }
+
   const cookieStore = await cookies();
 
   cookieStore.set("seasonId", String(seasonId), {
     path: "/",
   });
-
-  revalidatePath(appRoutes.LEAGUE, "layout");
-  revalidatePath(appRoutes.ADMIN_LEAGUE, "layout");
 }

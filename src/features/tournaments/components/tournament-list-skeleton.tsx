@@ -1,14 +1,8 @@
 import { Skeleton } from "@/shared/components/ui/skeleton";
 
-export default function Loading() {
+export default function TournamentListSkeleton() {
   return (
     <>
-      <div className="flex flex-col items-center gap-4 px-8 pt-8 md:grid md:grid-cols-3">
-        <div className="hidden md:block" />
-        <h1 className="text-4xl font-bold text-center">Nuestros Torneos</h1>
-        <div className="hidden md:block" />
-      </div>
-
       <ul className="grid grid-cols-1 gap-16 p-8 md:grid-cols-2 md:gap-8">
         {Array.from({ length: 4 }).map((_, index) => (
           <li

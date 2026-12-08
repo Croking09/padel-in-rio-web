@@ -1,7 +1,6 @@
 import { CategoryTable } from "@/features/league/components/ascensor/category-table";
 import MonthSelector from "@/features/league/components/month-selector";
-import BonusButton from "@/features/league/components/ascensor/bonus-button";
-import { isAdmin } from "@/lib/auth/permissions";
+import MonthlyBonusControls from "@/features/league/components/ascensor/monthly-bonus-controls";
 import { getActiveMonth } from "@/lib/liga/resolve-month";
 import {
   Empty,
@@ -12,29 +11,19 @@ import {
 } from "@/shared/components/ui/empty";
 import { SearchX } from "lucide-react";
 import EmptyMonths from "@/features/league/components/empty-months";
-import { authServerService } from "@/features/auth/service/auth-server-service";
-import {
-  getAscensor,
-  hasBonusGiven,
-} from "@/app/actions/classification-actions";
+import { getAscensor } from "@/app/actions/classification-actions";
+import { Suspense } from "react";
 
 export default async function Page({
   searchParams,
 }: {
   searchParams: Promise<{ monthId?: string; seasonId?: string }>;
 }) {
-  const [{ months, confirmedMonths, currentMonthId }, user] = await Promise.all(
-    [getActiveMonth(searchParams), authServerService.getCurrentUser()],
-  );
-
-  const showAdminControls = isAdmin(user);
-
-  const [bonusExists, classificationData] = currentMonthId
-    ? await Promise.all([
-        hasBonusGiven(currentMonthId),
-        getAscensor(currentMonthId),
-      ])
-    : [false, []];
+  const { months, confirmedMonths, currentMonthId } =
+    await getActiveMonth(searchParams);
+  const classificationData = currentMonthId
+    ? await getAscensor(currentMonthId)
+    : [];
 
   const selectedMonth = months.find((m) => m.id === currentMonthId);
   const showFifthCategory = selectedMonth?.has_fifth_category ?? false;
@@ -58,18 +47,14 @@ export default async function Page({
 
         {months.length > 0 ? (
           <div className="flex flex-row items-center gap-4 justify-self-end">
-            {showAdminControls &&
-              currentMonthId &&
-              (bonusExists ? (
-                <span className="text-muted-foreground">
-                  (Ya se ha aplicado el bonus)
-                </span>
-              ) : (
-                <BonusButton
+            {currentMonthId && (
+              <Suspense fallback={null}>
+                <MonthlyBonusControls
                   classification={filtered}
-                  month_id={currentMonthId}
+                  monthId={currentMonthId}
                 />
-              ))}
+              </Suspense>
+            )}
             <MonthSelector months={months} currentMonthId={currentMonthId} />
           </div>
         ) : (

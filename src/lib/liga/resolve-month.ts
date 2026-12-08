@@ -5,6 +5,7 @@ import {
   ActiveSeasonResult,
 } from "@/lib/liga/resolve-season";
 import { getMonthsBySeason } from "@/app/actions/month-actions";
+import { io } from "next/cache";
 
 function getCurrentMonthId(months: MonthRow[]) {
   if (!months.length) return undefined;
@@ -26,6 +27,13 @@ interface ResolveActiveMonthResult {
   currentMonthId: number | undefined;
 }
 
+function findRequestedMonthId(
+  months: MonthRow[],
+  monthId: string | undefined,
+): number | undefined {
+  return months.find((month) => month.id === Number(monthId))?.id;
+}
+
 export function resolveActiveMonth(
   months: MonthRow[],
   params: Pick<ActiveMonthParams, "monthId">,
@@ -33,7 +41,7 @@ export function resolveActiveMonth(
   const confirmedMonths = months.filter((m) => m.status === "confirmed");
 
   const currentMonthId =
-    (params.monthId ? Number(params.monthId) : undefined) ??
+    findRequestedMonthId(months, params.monthId) ??
     getCurrentMonthId(confirmedMonths) ??
     confirmedMonths.at(-1)?.id;
 
@@ -51,6 +59,13 @@ export async function getActiveMonth(
   const params = await searchParams;
   const { seasonId, seasons } = await getActiveSeason(params);
   const months = await getMonthsBySeason(seasonId);
+
+  if (
+    findRequestedMonthId(months, params.monthId) === undefined &&
+    months.some((month) => month.status === "confirmed")
+  ) {
+    await io();
+  }
 
   const monthResult = resolveActiveMonth(months, params);
 
