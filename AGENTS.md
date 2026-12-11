@@ -40,6 +40,13 @@ This application serves the Pádel in Río association in Riotorto. It manages m
 - `npm run lint` runs ESLint 9 with a flat configuration, Next.js and TypeScript rules, and Prettier compatibility through `eslint-config-prettier`. `npm run typecheck` runs `tsc --noEmit`.
 - Follow `README.md` to configure `.env.local` with development credentials. Keep credentials and local environment files out of Git.
 
+## Repository skills
+
+Repository skills are installed under `.agents/skills/`. Read the relevant `SKILL.md` before applying a skill.
+
+- [shadcn](.agents/skills/shadcn/SKILL.md) for shadcn/ui components and conventions.
+- [Supabase](.agents/skills/supabase/SKILL.md) for Supabase development and configuration.
+
 ## Next.js 16 and React 19
 
 - Before editing code, read the relevant guide under `node_modules/next/dist/docs/app/`. Check `getting-started/project-structure.md`, `server-and-client-components.md`, `mutating-data.md`, `route-handlers.md`, `proxy.md`, `caching.md`, or `revalidating.md` as applicable. Check the lockfile and installed packages for exact versions.
@@ -70,7 +77,7 @@ This application serves the Pádel in Río association in Riotorto. It manages m
 - Use `kebab-case` for new application files, `PascalCase` for components and types, and `camelCase` for functions and variables. Follow Next.js conventions for special filenames and preserve existing names unless the task calls for a rename.
 - Give functions descriptive names that contain a verb and convey what they do, such as `calculateStandings`, `findMemberById`, or `isRegistrationOpen`. Keep names required by framework conventions or existing public contracts, and name React components after what they render.
 - Follow the prevailing style in application code. Use two spaces, double quotes, semicolons, and trailing commas in multiline structures. Match the local formatting when editing generated shadcn primitives.
-- Format new and edited code with Prettier before handing off changes.
+- Always format all new and edited code with Prettier before handing off changes.
 - Reuse the existing `date-fns` utilities and verify time zone behavior when it affects seasons, matches, or registration deadlines.
 - Use the existing transactional RPCs where applicable for multi-record operations involving results, assignments, or match generation. Preserve action return contracts and domain error handling.
 
