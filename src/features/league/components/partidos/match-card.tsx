@@ -8,6 +8,7 @@ import { Suspense } from "react";
 import { authServerService } from "@/features/auth/service/auth-server-service";
 import { isAdmin } from "@/lib/auth/permissions";
 import { getMatchesWithResults } from "@/app/actions/match-actions";
+import MatchResultsDialog from "./resultados/match-results-dialog";
 
 export async function getAdminMatchResults(
   matchIds: number[],
@@ -65,13 +66,8 @@ export default function MatchCard({
 
       <Separator />
 
-      <div className="flex gap-4">
-        <Link
-          href={appRoutes.leagueMatchResults(match.id)}
-          className={buttonVariants({ variant: "default", size: "default" })}
-        >
-          Ver resultados
-        </Link>
+      <div className="flex flex-wrap gap-4">
+        <MatchResultsDialog matchId={match.id} />
 
         <Suspense fallback={null}>
           <AdminMatchLink matchId={match.id} adminResults={adminResults} />

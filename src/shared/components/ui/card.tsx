@@ -19,8 +19,7 @@ function Card({
         "group/card flex flex-col gap-(--card-spacing) overflow-hidden rounded-xl py-(--card-spacing) text-sm text-card-foreground shadow-xs ring-1 ring-foreground/10 [--card-spacing:--spacing(6)] has-[>img:first-child]:pt-0 data-[size=sm]:[--card-spacing:--spacing(4)] *:[img:first-child]:rounded-t-xl *:[img:last-child]:rounded-b-xl",
         {
           solid: "bg-card",
-          overlay:
-            "glass-panel [--glass-base:var(--card)] [--glass-opacity:86%]",
+          overlay: "glass-panel",
           inset: "bg-secondary",
         }[surface],
         className,

@@ -1,39 +1,27 @@
 import { ClipboardX } from "lucide-react";
-import {
-  Empty,
-  EmptyDescription,
-  EmptyHeader,
-  EmptyMedia,
-  EmptyTitle,
-} from "@/shared/components/ui/empty";
+import type { ReactElement } from "react";
+import { EmptyState } from "@/shared/components/empty-state";
 import SetCard from "@/features/league/components/partidos/set-card";
-import { SetWithParticipation } from "@/features/league/types/set";
+import type { SetWithParticipation } from "@/features/league/types/set";
 
 export default function ResultsView({
   sets,
 }: {
   sets: SetWithParticipation[];
-}) {
+}): ReactElement {
   if (!sets.length) {
     return (
-      <div className="max-w-5xl mx-auto">
-        <Empty className="border-2 border-dashed">
-          <EmptyHeader>
-            <EmptyMedia variant="icon">
-              <ClipboardX />
-            </EmptyMedia>
-            <EmptyTitle>No hay resultados para este partido</EmptyTitle>
-            <EmptyDescription>
-              Cuando se registren los resultados, aparecerán aquí.
-            </EmptyDescription>
-          </EmptyHeader>
-        </Empty>
-      </div>
+      <EmptyState
+        variant="compact"
+        icon={ClipboardX}
+        title="No hay resultados para este partido"
+        description="Cuando se registren los resultados, aparecerán aquí."
+      />
     );
   }
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto pb-8 px-8 lg:px-0">
+    <div className="grid grid-cols-1 gap-4 wrap-anywhere md:grid-cols-3">
       {sets.map((set) => (
         <SetCard
           key={set.order}

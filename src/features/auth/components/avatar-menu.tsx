@@ -15,26 +15,21 @@ import {
   DropdownMenuTrigger,
 } from "@/shared/components/ui/dropdown-menu";
 import { authClientService } from "@/features/auth/service/auth-client-service";
-import { User } from "@supabase/supabase-js";
+import Image from "next/image";
+import type { ReactElement } from "react";
 import { toast } from "sonner";
 
-function getInitials(user: {
+type AvatarMenuProps = {
   email?: string;
-  user_metadata?: { full_name?: string };
-}) {
-  const fullName = user.user_metadata?.full_name;
+  photoUrl?: string;
+  fallbackUrl: string;
+};
 
-  if (fullName) {
-    const parts = fullName.trim().split(/\s+/);
-    const first = parts[0]?.[0] ?? "";
-    const last = parts.length > 1 ? parts[1][0] : "";
-    return (first + last).toUpperCase();
-  }
-
-  return user.email?.slice(0, 2).toUpperCase() ?? "?";
-}
-
-export function AvatarMenu({ user }: { user: User }) {
+export function AvatarMenu({
+  email,
+  photoUrl,
+  fallbackUrl,
+}: AvatarMenuProps): ReactElement {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
@@ -46,15 +41,29 @@ export function AvatarMenu({ user }: { user: User }) {
             className="rounded-full"
           >
             <Avatar>
-              <AvatarImage src={user.user_metadata.avatar_url} />
-              <AvatarFallback>{getInitials(user)}</AvatarFallback>
+              {photoUrl && (
+                <AvatarImage
+                  src={photoUrl}
+                  referrerPolicy="no-referrer"
+                  alt=""
+                />
+              )}
+              <AvatarFallback className="overflow-hidden">
+                <Image
+                  src={fallbackUrl}
+                  width={32}
+                  height={32}
+                  alt=""
+                  unoptimized
+                />
+              </AvatarFallback>
             </Avatar>
           </Button>
         }
       />
       <DropdownMenuContent className="w-fit">
         <DropdownMenuGroup>
-          <DropdownMenuItem>{user.email}</DropdownMenuItem>
+          <DropdownMenuItem>{email}</DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuGroup>

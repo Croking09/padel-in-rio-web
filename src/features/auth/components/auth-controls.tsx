@@ -1,9 +1,16 @@
 import { AvatarMenu } from "./avatar-menu";
 import AuthLinks from "./auth-links";
 import { authServerService } from "@/features/auth/service/auth-server-service";
+import { getAccountAvatar } from "@/features/auth/service/account-avatar";
+import type { ReactElement } from "react";
 
-export async function AuthControls({ compact = false }: { compact?: boolean }) {
+export async function AuthControls({
+  compact = false,
+}: {
+  compact?: boolean;
+}): Promise<ReactElement> {
   const user = await authServerService.getCurrentUser();
 
-  return user ? <AvatarMenu user={user} /> : <AuthLinks compact={compact} />;
+  if (!user) return <AuthLinks compact={compact} />;
+  return <AvatarMenu email={user.email} {...getAccountAvatar(user)} />;
 }
