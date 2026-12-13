@@ -88,6 +88,8 @@ Repository skills are installed under `.agents/skills/`. Read the relevant `SKIL
 
 ## UI and integrations
 
+- **Empty states.** Use `EmptyState` from `src/shared/components/empty-state.tsx` in the content area below the heading and controls. Use the default layout for empty collections, `compact` inside cards and tables, and `filtered` when a filter hides all results. Keep filters and creation actions available. Let the feature own the condition, icon, message, and optional action. Use native component slots for controls such as comboboxes. Keep loading, errors, and success messages separate.
+
 - **Tailwind CSS 4 and PostCSS.** Use the semantic tokens and CSS variables in `src/app/globals.css`, configured through `@theme inline`. Use the single Pádel in Río palette regardless of system appearance. Remove system-dependent theme variants when adding components. Inter (body and headings) and JetBrains Mono (code) load through `next/font` in `src/app/layout.tsx`.
 - **Animations.** Use Tailwind's built-in utilities for pulse and spin and `tw-animate-css` as the only animation utility package. See the [utility catalog and examples](https://github.com/Wombosvideo/tw-animate-css#usage) or the installed version in `node_modules/tw-animate-css/README.md`. Use `data-open:animate-in` and `data-closed:animate-out` for Base UI transitions. Respect reduced motion preferences.
 - **shadcn/ui.** Follow `components.json` (`base-vega`, TypeScript, and RSC). Reuse Base UI primitives from `src/shared/components/ui/`, Class Variance Authority variants, and `cn()` from `src/lib/utils.ts` (clsx and tailwind-merge). Use Lucide for general icons and the existing brand icons in `src/shared/components/icons/`.

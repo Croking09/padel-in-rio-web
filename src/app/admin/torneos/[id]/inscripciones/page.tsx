@@ -1,4 +1,6 @@
-import { Empty, EmptyHeader, EmptyTitle } from "@/shared/components/ui/empty";
+import { ContentError } from "@/shared/components/content-error";
+import { EmptyState } from "@/shared/components/empty-state";
+import { ClipboardList } from "lucide-react";
 import { Separator } from "@/shared/components/ui/separator";
 import {
   Table,
@@ -27,14 +29,18 @@ export default async function Page({
   ]);
 
   if (!tournament) {
-    return <p className="p-8 text-center">Torneo no encontrado.</p>;
+    return (
+      <div className="p-8">
+        <ContentError message="Torneo no encontrado." />
+      </div>
+    );
   }
 
   if (!result.success) {
     return (
-      <p className="p-8 text-center">
-        Se ha producido un error obteniendo las inscripciones
-      </p>
+      <div className="p-8">
+        <ContentError message="Se ha producido un error obteniendo las inscripciones" />
+      </div>
     );
   }
 
@@ -93,11 +99,10 @@ export default async function Page({
         </h2>
 
         {!inscriptions?.length ? (
-          <Empty className="bg-card m-4 border border-dashed">
-            <EmptyHeader>
-              <EmptyTitle>No hay inscripciones todavía.</EmptyTitle>
-            </EmptyHeader>
-          </Empty>
+          <EmptyState
+            icon={ClipboardList}
+            title="No hay inscripciones todavía."
+          />
         ) : (
           <div className="bg-card overflow-hidden rounded-lg border">
             <Table>

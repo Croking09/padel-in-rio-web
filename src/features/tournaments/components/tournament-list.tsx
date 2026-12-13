@@ -1,6 +1,7 @@
 "use client";
 
-import { Empty, EmptyHeader, EmptyTitle } from "@/shared/components/ui/empty";
+import { EmptyState } from "@/shared/components/empty-state";
+import { Trophy } from "lucide-react";
 import { useMemo, useState } from "react";
 import TournamentItem from "@/features/tournaments/components/tournament-item";
 import {
@@ -25,10 +26,11 @@ export default function TournamentList({
   tournaments: TournamentWithImage[];
   viewer: Promise<TournamentViewer>;
 }) {
-  const [page, setPage] = useState(1);
+  const [requestedPage, setPage] = useState(1);
 
   const totalPages = Math.ceil(tournaments.length / PAGE_SIZE);
 
+  const page = Math.min(requestedPage, Math.max(totalPages, 1));
   const currentTournaments = useMemo(() => {
     const start = (page - 1) * PAGE_SIZE;
     return tournaments.slice(start, start + PAGE_SIZE);
@@ -36,11 +38,9 @@ export default function TournamentList({
 
   if (tournaments.length === 0) {
     return (
-      <Empty className="bg-card m-4 border border-dashed">
-        <EmptyHeader>
-          <EmptyTitle>No hay torneos.</EmptyTitle>
-        </EmptyHeader>
-      </Empty>
+      <div className="px-4 py-8 md:px-8 lg:px-24">
+        <EmptyState icon={Trophy} title="No hay torneos." />
+      </div>
     );
   }
 

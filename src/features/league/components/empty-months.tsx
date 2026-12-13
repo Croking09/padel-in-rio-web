@@ -1,24 +1,13 @@
-import {
-  Empty,
-  EmptyHeader,
-  EmptyMedia,
-  EmptyTitle,
-  EmptyDescription,
-} from "@/shared/components/ui/empty";
+import type { ReactElement } from "react";
+import { EmptyState } from "@/shared/components/empty-state";
 import { CalendarX } from "lucide-react";
 
-export default function EmptyMonths() {
+export default function EmptyMonths(): ReactElement {
   return (
-    <Empty className="bg-card border border-dashed">
-      <EmptyHeader>
-        <EmptyMedia variant="icon">
-          <CalendarX />
-        </EmptyMedia>
-        <EmptyTitle>No hay meses para mostrar</EmptyTitle>
-        <EmptyDescription>
-          Todavía no se ha confirmado ningún mes de esta temporada.
-        </EmptyDescription>
-      </EmptyHeader>
-    </Empty>
+    <EmptyState
+      icon={CalendarX}
+      title="No hay meses para mostrar"
+      description="Todavía no se ha confirmado ningún mes de esta temporada."
+    />
   );
 }

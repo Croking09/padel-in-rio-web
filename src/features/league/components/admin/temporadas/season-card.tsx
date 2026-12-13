@@ -1,3 +1,5 @@
+import { EmptyState } from "@/shared/components/empty-state";
+import { CalendarX } from "lucide-react";
 import type { ReactElement } from "react";
 
 import {
@@ -24,13 +26,15 @@ export default function SeasonCard({
         <SeasonCardHeader season={season} />
 
         <CollapsibleContent className="pt-8">
-          <CardContent className="border-t pt-8">
+          <CardContent className="border-t">
             {sortedMonths.length === 0 ? (
-              <p className="text-muted-foreground text-center">
-                Sin meses asignados
-              </p>
+              <EmptyState
+                variant="compact"
+                icon={CalendarX}
+                title="Sin meses asignados"
+              />
             ) : (
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-2 pt-8">
                 {sortedMonths.map((month) => (
                   <MonthPill key={month.id} month={month} />
                 ))}

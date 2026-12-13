@@ -3,20 +3,20 @@ import GeneratorSkeleton from "@/features/league/components/admin/generator/gene
 import type { MonthRow } from "@/features/league/types/month";
 import { Suspense, type ReactElement } from "react";
 import Link from "next/link";
-import { Check } from "lucide-react";
+import { CalendarX, Check, Users, Layers } from "lucide-react";
 import { matchGeneratorService } from "@/features/league/service/match-generator-service";
 import Generator from "@/features/league/components/admin/generator/generator";
-import EmptyMonths from "@/features/league/components/empty-months";
 import MonthSelector from "@/features/league/components/month-selector";
 import { getActiveMonth } from "@/lib/liga/resolve-month";
 import { appRoutes } from "@/lib/app-routes";
 import { buttonVariants } from "@/shared/components/ui/button";
+import { EmptyState } from "@/shared/components/empty-state";
 import {
-  Empty,
-  EmptyHeader,
-  EmptyMedia,
-  EmptyTitle,
-} from "@/shared/components/ui/empty";
+  Card,
+  CardHeader,
+  CardTitle,
+  CardContent,
+} from "@/shared/components/ui/card";
 
 const title = "Generador de partidos";
 export const metadata: Metadata = { title };
@@ -29,6 +29,24 @@ async function DraftGenerator({
   firstMatchday: number;
 }): Promise<ReactElement> {
   const roster = await matchGeneratorService.getRoster();
+  if (!roster.categories.length) {
+    return <EmptyState icon={Layers} title="No categories available" />;
+  }
+
+  if (!roster.players.length) {
+    return (
+      <EmptyState
+        icon={Users}
+        title="No players available"
+        action={
+          <Link className={buttonVariants()} href={appRoutes.ADMIN_MEMBERS}>
+            Manage members
+          </Link>
+        }
+      />
+    );
+  }
+
   return (
     <Generator
       monthId={month.id}
@@ -61,19 +79,35 @@ export default async function GeneratorPage({
           </div>
         )}
       </header>
-      {!month ? (
-        <EmptyMonths />
-      ) : month.status === "confirmed" ? (
-        <Empty className="border-success/30 bg-success/10">
-          <EmptyHeader>
-            <EmptyMedia
-              variant="icon"
-              className="bg-success text-primary-foreground"
-            >
-              <Check />
-            </EmptyMedia>
-            <EmptyTitle>Partidos ya generados</EmptyTitle>
-          </EmptyHeader>
+      <GeneratorContent month={month} firstMatchday={index * 2 + 1} />
+    </div>
+  );
+}
+
+function GeneratorContent({
+  month,
+  firstMatchday,
+}: {
+  month: MonthRow | undefined;
+  firstMatchday: number;
+}): ReactElement {
+  if (!month) {
+    return (
+      <EmptyState
+        icon={CalendarX}
+        title="No months scheduled for this season"
+      />
+    );
+  }
+
+  if (month.status === "confirmed") {
+    return (
+      <Card className="border border-success/30 bg-success/10 text-center">
+        <CardHeader className="justify-items-center">
+          <Check className="text-success" aria-hidden="true" />
+          <CardTitle>Partidos ya generados</CardTitle>
+        </CardHeader>
+        <CardContent>
           <Link
             className={buttonVariants()}
             href={appRoutes.ADMIN_MATCHES_PDF + "?monthId=" + month.id}
@@ -81,12 +115,14 @@ export default async function GeneratorPage({
           >
             Descargar PDF
           </Link>
-        </Empty>
-      ) : (
-        <Suspense key={month.id} fallback={<GeneratorSkeleton />}>
-          <DraftGenerator month={month} firstMatchday={index * 2 + 1} />
-        </Suspense>
-      )}
-    </div>
+        </CardContent>
+      </Card>
+    );
+  }
+
+  return (
+    <Suspense key={month.id} fallback={<GeneratorSkeleton />}>
+      <DraftGenerator month={month} firstMatchday={firstMatchday} />
+    </Suspense>
   );
 }

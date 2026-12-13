@@ -1,4 +1,5 @@
-import { Users, X } from "lucide-react";
+import { EmptyState } from "@/shared/components/empty-state";
+import { SearchX, Users, X } from "lucide-react";
 import type { ReactElement } from "react";
 import type { Player } from "@/features/members/types/member";
 import { Badge } from "@/shared/components/ui/badge";
@@ -53,7 +54,13 @@ export default function PlayerCombobox({
             aria-label="Buscar jugadores"
             placeholder="Buscar por nombre"
           />
-          <ComboboxEmpty>No se encontraron jugadores.</ComboboxEmpty>
+          <ComboboxEmpty>
+            <EmptyState
+              variant="compact"
+              icon={SearchX}
+              title="No se encontraron jugadores."
+            />
+          </ComboboxEmpty>
           <ComboboxList className="max-h-[min(19.75rem,calc(var(--available-height)_-_2.25rem))]">
             {(player: Player) => (
               <ComboboxItem key={player.id} value={player}>

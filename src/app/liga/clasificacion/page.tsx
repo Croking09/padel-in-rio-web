@@ -1,13 +1,7 @@
 import { getGeneralClassification } from "@/app/actions/classification-actions";
 import GeneralClassificationTable from "@/features/league/components/clasificacion-general/general-table";
 import StandingsLegend from "@/features/league/components/standings-legend";
-import {
-  Empty,
-  EmptyHeader,
-  EmptyMedia,
-  EmptyTitle,
-  EmptyDescription,
-} from "@/shared/components/ui/empty";
+import { EmptyState } from "@/shared/components/empty-state";
 import { getActiveSeason } from "@/lib/liga/resolve-season";
 import { SearchX } from "lucide-react";
 
@@ -28,25 +22,21 @@ export default async function Page({
           </h1>
           {data.length > 0 && <StandingsLegend />}
         </div>
-        <p className="text-muted-foreground">
-          <span className="text-destructive">*</span> Solo se muestran jugadores
-          que hayan jugado por lo menos un partido.
-        </p>
+        {data.length > 0 && (
+          <p className="text-muted-foreground">
+            <span className="text-destructive">*</span> Solo se muestran
+            jugadores que hayan jugado por lo menos un partido.
+          </p>
+        )}
       </div>
 
       <div className="flex justify-center pb-8 px-4 md:px-8 lg:px-24">
         {!data.length ? (
-          <Empty className="bg-card border border-dashed">
-            <EmptyHeader>
-              <EmptyMedia variant="icon">
-                <SearchX />
-              </EmptyMedia>
-              <EmptyTitle>Sin datos</EmptyTitle>
-              <EmptyDescription>
-                No se encontraron datos para la temporada seleccionada.
-              </EmptyDescription>
-            </EmptyHeader>
-          </Empty>
+          <EmptyState
+            icon={SearchX}
+            title="Sin datos"
+            description="No se encontraron datos para la temporada seleccionada."
+          />
         ) : (
           <GeneralClassificationTable data={data} />
         )}

@@ -1,13 +1,7 @@
 import type { ReactElement } from "react";
 
 import { CalendarDays } from "lucide-react";
-import {
-  Empty,
-  EmptyDescription,
-  EmptyHeader,
-  EmptyMedia,
-  EmptyTitle,
-} from "@/shared/components/ui/empty";
+import { EmptyState } from "@/shared/components/empty-state";
 import type { SeasonWithMonths } from "@/features/league/types/season";
 import SeasonCard from "./season-card";
 
@@ -18,19 +12,11 @@ export default function SeasonList({
 }): ReactElement {
   if (seasons.length === 0) {
     return (
-      <Empty className="bg-card border border-dashed">
-        <EmptyHeader>
-          <EmptyMedia>
-            <CalendarDays />
-          </EmptyMedia>
-
-          <EmptyTitle>No hay temporadas</EmptyTitle>
-
-          <EmptyDescription>
-            Crea la primera temporada para comenzar la liga.
-          </EmptyDescription>
-        </EmptyHeader>
-      </Empty>
+      <EmptyState
+        icon={CalendarDays}
+        title="No hay temporadas"
+        description="Crea la primera temporada para comenzar la liga."
+      />
     );
   }
 
