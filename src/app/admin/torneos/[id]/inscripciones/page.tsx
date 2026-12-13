@@ -1,3 +1,6 @@
+import { ContentError } from "@/shared/components/content-error";
+import { EmptyState } from "@/shared/components/empty-state";
+import { ClipboardList } from "lucide-react";
 import { Separator } from "@/shared/components/ui/separator";
 import {
   Table,
@@ -26,14 +29,18 @@ export default async function Page({
   ]);
 
   if (!tournament) {
-    return <p className="p-8 text-center">Torneo no encontrado.</p>;
+    return (
+      <div className="p-8">
+        <ContentError message="Torneo no encontrado." />
+      </div>
+    );
   }
 
   if (!result.success) {
     return (
-      <p className="p-8 text-center">
-        Se ha producido un error obteniendo las inscripciones
-      </p>
+      <div className="p-8">
+        <ContentError message="Se ha producido un error obteniendo las inscripciones" />
+      </div>
     );
   }
 
@@ -51,21 +58,21 @@ export default async function Page({
         )}
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-          <Card className="rounded-lg border p-4">
+          <Card className="gap-2 p-4">
             <p className="text-sm font-medium text-muted-foreground">Inicio</p>
             <p className="font-semibold">
               {format(parseISO(tournament.start_date), "dd/MM/yyyy")}
             </p>
           </Card>
 
-          <Card className="rounded-lg border p-4">
+          <Card className="gap-2 p-4">
             <p className="text-sm font-medium text-muted-foreground">Fin</p>
             <p className="font-semibold">
               {format(parseISO(tournament.end_date), "dd/MM/yyyy")}
             </p>
           </Card>
 
-          <Card className="rounded-lg border p-4">
+          <Card className="gap-2 p-4">
             <p className="text-sm font-medium text-muted-foreground">
               Cierre de inscripciones
             </p>
@@ -92,9 +99,12 @@ export default async function Page({
         </h2>
 
         {!inscriptions?.length ? (
-          <p className="text-muted-foreground">No hay inscripciones todavía.</p>
+          <EmptyState
+            icon={ClipboardList}
+            title="No hay inscripciones todavía."
+          />
         ) : (
-          <div className="overflow-hidden rounded-lg">
+          <div className="bg-card overflow-hidden rounded-lg border">
             <Table>
               <TableHeader>
                 <TableRow className="*:font-bold">

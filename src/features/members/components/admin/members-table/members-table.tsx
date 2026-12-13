@@ -1,5 +1,7 @@
 "use client";
 
+import { EmptyState } from "@/shared/components/empty-state";
+import { Users } from "lucide-react";
 import DataTable from "@/shared/components/ui/data-table";
 import CreateMember from "@/features/members/components/admin/create-member";
 import type { MemberRow } from "@/features/members/types/member";
@@ -17,6 +19,9 @@ export default function MembersTable({
       className={className}
       columns={columns}
       data={members}
+      emptyState={
+        <EmptyState variant="compact" icon={Users} title="No members yet" />
+      }
       searchPlaceholder="Buscar socio..."
       globalFilterFn={(member: MemberRow, search) => {
         const fullName = member.full_name?.toLowerCase() ?? "";

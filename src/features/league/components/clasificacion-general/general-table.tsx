@@ -14,7 +14,7 @@ type Props = {
 
 export default function GeneralClassificationTable({ data }: Props) {
   return (
-    <div className="rounded-xl overflow-hidden border md:w-xl">
+    <div className="bg-card rounded-xl overflow-hidden border md:w-xl">
       <Table>
         <TableHeader>
           <TableRow>

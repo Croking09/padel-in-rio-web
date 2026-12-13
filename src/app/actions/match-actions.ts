@@ -1,7 +1,10 @@
 "use server";
 
 import { MatchParticipantInsert } from "@/features/league/types/match-participant";
-import { SetInsert } from "@/features/league/types/set";
+import type {
+  SetInsert,
+  SetWithParticipation,
+} from "@/features/league/types/set";
 import { matchService } from "@/features/league/service/match-service";
 import { cacheLife, cacheTag, updateTag } from "next/cache";
 
@@ -20,8 +23,13 @@ export async function getMatchesWithResults(matchIds: number[]) {
   return matchService.getMatchesWithResults(matchIds);
 }
 
-export async function getMatchResults(matchId: number) {
+export async function getMatchResults(
+  matchId: number,
+): Promise<SetWithParticipation[]> {
   "use cache";
+  if (!Number.isSafeInteger(matchId) || matchId < 1) {
+    throw new Error("Invalid match ID.");
+  }
   cacheLife("days");
   cacheTag("match-results", "members");
   return matchService.getMatchResults(matchId);

@@ -1,14 +1,9 @@
 import { CategoryTable } from "@/features/league/components/ascensor/category-table";
 import MonthSelector from "@/features/league/components/month-selector";
+import StandingsLegend from "@/features/league/components/standings-legend";
 import MonthlyBonusControls from "@/features/league/components/ascensor/monthly-bonus-controls";
 import { getActiveMonth } from "@/lib/liga/resolve-month";
-import {
-  Empty,
-  EmptyHeader,
-  EmptyMedia,
-  EmptyTitle,
-  EmptyDescription,
-} from "@/shared/components/ui/empty";
+import { EmptyState } from "@/shared/components/empty-state";
 import { SearchX } from "lucide-react";
 import EmptyMonths from "@/features/league/components/empty-months";
 import { getAscensor } from "@/app/actions/classification-actions";
@@ -32,22 +27,34 @@ export default async function Page({
     ? classificationData
     : classificationData.filter((cat) => cat.category.order !== 5);
 
-  const hasData = classificationData.some(
-    (cat) => cat.classification.length > 0,
-  );
+  const hasData = filtered.some((cat) => cat.classification.length > 0);
+
+  let emptyState = null;
+  if (!confirmedMonths.length) {
+    emptyState = <EmptyMonths />;
+  } else if (!currentMonthId || !hasData) {
+    emptyState = (
+      <EmptyState
+        icon={SearchX}
+        title="Sin datos para este mes"
+        description="No se encontraron resultados para el mes seleccionado."
+      />
+    );
+  }
 
   return (
     <>
       <div className="flex flex-col md:grid md:grid-cols-3 items-center py-8 md:px-8 lg:px-24">
         <div />
 
-        <h1 className="text-4xl font-bold text-center pb-4 md:pb-0">
-          Ascensor
-        </h1>
+        <div className="flex items-center justify-center gap-1 pb-4 md:pb-0">
+          <h1 className="text-4xl font-bold">Ascensor</h1>
+          {!emptyState && <StandingsLegend />}
+        </div>
 
         {months.length > 0 ? (
           <div className="flex flex-row items-center gap-4 justify-self-end">
-            {currentMonthId && (
+            {!emptyState && currentMonthId && (
               <Suspense fallback={null}>
                 <MonthlyBonusControls
                   classification={filtered}
@@ -63,21 +70,7 @@ export default async function Page({
       </div>
 
       <div className="px-4 md:px-8 lg:px-24 pb-8">
-        {confirmedMonths.length === 0 ? (
-          <EmptyMonths />
-        ) : !currentMonthId || !hasData ? (
-          <Empty className="border-2 border-dashed">
-            <EmptyHeader>
-              <EmptyMedia variant="icon">
-                <SearchX />
-              </EmptyMedia>
-              <EmptyTitle>Sin datos para este mes</EmptyTitle>
-              <EmptyDescription>
-                No se encontraron resultados para el mes seleccionado.
-              </EmptyDescription>
-            </EmptyHeader>
-          </Empty>
-        ) : (
+        {emptyState ?? (
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
             {filtered.map((cat, idx) => (
               <CategoryTable

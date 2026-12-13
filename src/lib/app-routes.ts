@@ -67,9 +67,6 @@ export const appRoutes = {
   adminTournamentRegistrations(tournamentId: number): string {
     return `${appRoutes.ADMIN_TOURNAMENTS}/${tournamentId}/${segments.TOURNAMENT_REGISTRATIONS}`;
   },
-  leagueMatchResults(matchId: number): string {
-    return `${appRoutes.LEAGUE_MATCHES}/${matchId}/${segments.MATCH_RESULTS}`;
-  },
   adminLeagueMatchResults(matchId: number): string {
     return `${appRoutes.ADMIN_LEAGUE}/${segments.MATCHES}/${matchId}/${segments.MATCH_RESULTS}`;
   },

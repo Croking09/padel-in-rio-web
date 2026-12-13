@@ -27,7 +27,12 @@ import { Input } from "@/shared/components/ui/input";
 import { MemberRow } from "@/features/members/types/member";
 import { editMember, toggleActiveMember } from "@/app/actions/member-actions";
 import { toast } from "sonner";
-import { Field, FieldContent, FieldLabel } from "@/shared/components/ui/field";
+import {
+  FieldGroup,
+  Field,
+  FieldContent,
+  FieldLabel,
+} from "@/shared/components/ui/field";
 
 export function MemberActions({ member }: { member: MemberRow }) {
   const [open, setOpen] = useState(false);
@@ -85,8 +90,13 @@ export function MemberActions({ member }: { member: MemberRow }) {
       <Dialog open={open} onOpenChange={handleOpenChange}>
         <DialogTrigger
           render={
-            <Button variant="secondary" size="icon" className="rounded-full">
-              <Pencil className="h-4 w-4" />
+            <Button
+              aria-label={"Edit " + member.full_name}
+              variant="secondary"
+              size="icon"
+              className="rounded-full"
+            >
+              <Pencil />
             </Button>
           }
         ></DialogTrigger>
@@ -98,45 +108,47 @@ export function MemberActions({ member }: { member: MemberRow }) {
             </DialogDescription>
           </DialogHeader>
 
-          <form onSubmit={handleSubmit} className="space-y-4 py-2">
-            <Field>
-              <FieldLabel htmlFor="full_name">
-                Nombre completo <span className="text-destructive">*</span>
-              </FieldLabel>
-              <FieldContent>
-                <Input
-                  id="full_name"
-                  required
-                  value={fullName}
-                  onChange={(e) => setFullName(e.target.value)}
-                />
-              </FieldContent>
-            </Field>
+          <form onSubmit={handleSubmit} className="py-2">
+            <FieldGroup className="gap-4">
+              <Field>
+                <FieldLabel htmlFor="full_name">
+                  Nombre completo <span className="text-destructive">*</span>
+                </FieldLabel>
+                <FieldContent>
+                  <Input
+                    id="full_name"
+                    required
+                    value={fullName}
+                    onChange={(e) => setFullName(e.target.value)}
+                  />
+                </FieldContent>
+              </Field>
 
-            <Field>
-              <FieldLabel htmlFor="nickname">Apodo</FieldLabel>
-              <FieldContent>
-                <Input
-                  id="nickname"
-                  value={nickname}
-                  onChange={(e) => setNickname(e.target.value)}
-                />
-              </FieldContent>
-            </Field>
+              <Field>
+                <FieldLabel htmlFor="nickname">Apodo</FieldLabel>
+                <FieldContent>
+                  <Input
+                    id="nickname"
+                    value={nickname}
+                    onChange={(e) => setNickname(e.target.value)}
+                  />
+                </FieldContent>
+              </Field>
 
-            <DialogFooter>
-              <Button
-                type="button"
-                variant="outline"
-                onClick={() => handleOpenChange(false)}
-              >
-                Cancelar
-              </Button>
+              <DialogFooter>
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={() => handleOpenChange(false)}
+                >
+                  Cancelar
+                </Button>
 
-              <Button type="submit" disabled={isSaving}>
-                {isSaving ? "Guardando..." : "Guardar"}
-              </Button>
-            </DialogFooter>
+                <Button type="submit" disabled={isSaving}>
+                  {isSaving ? "Guardando..." : "Guardar"}
+                </Button>
+              </DialogFooter>
+            </FieldGroup>
           </form>
         </DialogContent>
       </Dialog>
@@ -145,15 +157,15 @@ export function MemberActions({ member }: { member: MemberRow }) {
         <AlertDialogTrigger
           render={
             <Button
+              aria-label={
+                (member.is_active ? "Deactivate " : "Activate ") +
+                member.full_name
+              }
               variant={member.is_active ? "destructive" : "secondary"}
               size="icon"
               className="rounded-full"
             >
-              {member.is_active ? (
-                <EyeOffIcon className="h-4 w-4" />
-              ) : (
-                <EyeIcon className="h-4 w-4" />
-              )}
+              {member.is_active ? <EyeOffIcon /> : <EyeIcon />}
             </Button>
           }
         />

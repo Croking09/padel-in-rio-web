@@ -10,7 +10,7 @@ import {
 
 export default function Page(): ReactElement {
   return (
-    <div className="flex w-full min-h-[80dvh] items-center justify-center">
+    <div className="flex w-full min-h-[80dvh] items-center justify-center px-4 py-8">
       <div className="w-full max-w-sm">
         <div className="flex flex-col gap-6">
           <Card>

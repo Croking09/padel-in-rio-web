@@ -11,22 +11,26 @@ interface LocationCardProps {
 
 export default function LocationCard({ onClose }: LocationCardProps) {
   return (
-    <Card className="relative w-80 bg-card/90 backdrop-blur-sm">
+    <Card
+      surface="overlay"
+      className="relative w-full [--glass-opacity:74%] sm:w-80"
+    >
       {onClose && (
         <Button
-          size="icon"
+          size="icon-sm"
+          aria-label="Close location details"
           variant="ghost"
           onClick={onClose}
-          className="absolute top-2 right-2 h-8 w-8 rounded-full text-muted-foreground hover:text-foreground"
+          className="absolute top-2 right-2 rounded-full"
         >
-          <X className="w-4 h-4" />
+          <X />
         </Button>
       )}
 
       <CardContent className="flex flex-col gap-4">
         <div>
           <h2 className="text-xl font-bold">La Central</h2>
-          <p className="flex items-start gap-2 mt-2 text-sm text-muted-foreground">
+          <p className="flex items-start gap-2 mt-2 text-sm">
             <MapPin className="w-4 h-4 shrink-0" />
             <span>{CLUB_ADDRESS}</span>
           </p>

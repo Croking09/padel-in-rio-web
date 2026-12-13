@@ -25,7 +25,7 @@ import { useState } from "react";
 import { AuthError, isAuthApiError } from "@supabase/supabase-js";
 import { Google } from "@/shared/components/icons";
 import { authClientService } from "@/features/auth/service/auth-client-service";
-import { Eye, EyeOff } from "lucide-react";
+import { PasswordInput } from "./password-input";
 
 type FieldErrors = {
   root?: string;
@@ -194,30 +194,15 @@ export function LoginForm() {
                   </Link>
                 </div>
 
-                <div className="relative">
-                  <Input
-                    id="password"
-                    type={showPassword ? "text" : "password"}
-                    required
-                    aria-invalid={!!errors.password}
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    className="pr-10"
-                  />
-
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    size="icon"
-                    className="absolute top-1/2 right-1 h-8 w-8 -translate-y-1/2"
-                    onClick={() => setShowPassword((v) => !v)}
-                    aria-label={
-                      showPassword ? "Ocultar contraseña" : "Mostrar contraseña"
-                    }
-                  >
-                    {showPassword ? <Eye /> : <EyeOff />}
-                  </Button>
-                </div>
+                <PasswordInput
+                  id="password"
+                  required
+                  aria-invalid={!!errors.password}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  visible={showPassword}
+                  onToggle={() => setShowPassword((v) => !v)}
+                />
 
                 {errors.password && <FieldError>{errors.password}</FieldError>}
               </Field>

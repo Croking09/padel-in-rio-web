@@ -117,6 +117,7 @@ export default function ResultForm({
 
                 <div className="mx-auto flex items-center gap-2">
                   <Input
+                    aria-label={"Set " + (index + 1) + ", team 1 score"}
                     type="number"
                     min={0}
                     max={99}
@@ -128,6 +129,7 @@ export default function ResultForm({
                   <span className="text-muted-foreground">-</span>
 
                   <Input
+                    aria-label={"Set " + (index + 1) + ", team 2 score"}
                     type="number"
                     min={0}
                     max={99}
@@ -143,6 +145,7 @@ export default function ResultForm({
                       type="button"
                       variant="destructive"
                       size="icon"
+                      aria-label={"Remove set " + (index + 1)}
                       onClick={() => removeSet(index)}
                       disabled={isPending}
                     >

@@ -3,7 +3,10 @@ import "server-only";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { monthService } from "@/features/league/service/month-service";
-import type { SetInsert } from "@/features/league/types/set";
+import type {
+  SetInsert,
+  SetWithParticipation,
+} from "@/features/league/types/set";
 import type { MatchParticipantInsert } from "@/features/league/types/match-participant";
 import { isPgError } from "@/lib/errors";
 
@@ -68,13 +71,12 @@ export const matchService = {
     return data.map((set) => set.match_id);
   },
 
-  async getMatchResults(matchId: number) {
-    try {
-      const supabase = createSupabaseAdminClient();
-      const setsRequest = supabase
-        .from("sets")
-        .select(
-          `
+  async getMatchResults(matchId: number): Promise<SetWithParticipation[]> {
+    const supabase = createSupabaseAdminClient();
+    const setsRequest = supabase
+      .from("sets")
+      .select(
+        `
             id,
             order,
             pair1_score,
@@ -100,50 +102,45 @@ export const matchService = {
               nickname
             )
           `,
-        )
-        .eq("match_id", matchId)
-        .order("order");
-      const participantsRequest = supabase
-        .from("match_participants")
-        .select("player_id, substitute_id")
-        .eq("match_id", matchId);
-      const [
-        { data: sets, error: setsError },
-        { data: participation, error: participationError },
-      ] = await Promise.all([setsRequest, participantsRequest]);
-      if (setsError) throw setsError;
-      if (participationError) throw participationError;
+      )
+      .eq("match_id", matchId)
+      .order("order");
+    const participantsRequest = supabase
+      .from("match_participants")
+      .select("player_id, substitute_id")
+      .eq("match_id", matchId);
+    const [
+      { data: sets, error: setsError },
+      { data: participation, error: participationError },
+    ] = await Promise.all([setsRequest, participantsRequest]);
+    if (setsError) throw setsError;
+    if (participationError) throw participationError;
 
-      const absentPlayers = new Set(
-        participation
-          .filter((p) => p.substitute_id !== null)
-          .map((p) => p.player_id),
-      );
+    const absentPlayers = new Set(
+      participation
+        .filter((p) => p.substitute_id !== null)
+        .map((p) => p.player_id),
+    );
 
-      const results = sets.map((set) => ({
-        ...set,
-        player1: {
-          ...set.player1,
-          isAbsent: absentPlayers.has(set.player1.id),
-        },
-        player2: {
-          ...set.player2,
-          isAbsent: absentPlayers.has(set.player2.id),
-        },
-        player3: {
-          ...set.player3,
-          isAbsent: absentPlayers.has(set.player3.id),
-        },
-        player4: {
-          ...set.player4,
-          isAbsent: absentPlayers.has(set.player4.id),
-        },
-      }));
-
-      return results;
-    } catch {
-      return [];
-    }
+    return sets.map((set) => ({
+      ...set,
+      player1: {
+        ...set.player1,
+        isAbsent: absentPlayers.has(set.player1.id),
+      },
+      player2: {
+        ...set.player2,
+        isAbsent: absentPlayers.has(set.player2.id),
+      },
+      player3: {
+        ...set.player3,
+        isAbsent: absentPlayers.has(set.player3.id),
+      },
+      player4: {
+        ...set.player4,
+        isAbsent: absentPlayers.has(set.player4.id),
+      },
+    }));
   },
 
   async getParticipantsByMatch(matchId: number) {

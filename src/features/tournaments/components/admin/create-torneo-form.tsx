@@ -1,5 +1,6 @@
 "use client";
 
+import { Badge } from "@/shared/components/ui/badge";
 import { appRoutes } from "@/lib/app-routes";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
@@ -7,7 +8,6 @@ import { format } from "date-fns";
 import { toast } from "sonner";
 import {
   Upload,
-  ImageIcon,
   Calendar,
   CalendarCheck,
   Tags,
@@ -41,7 +41,6 @@ export default function CreateTournamentForm() {
   const [newCategory, setNewCategory] = useState("");
 
   const [imageFile, setImageFile] = useState<File | null>(null);
-  const [fileName, setFileName] = useState("");
 
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -69,7 +68,6 @@ export default function CreateTournamentForm() {
     setCategories([]);
     setNewCategory("");
 
-    setFileName("");
     setImageFile(null);
   };
 
@@ -141,7 +139,7 @@ export default function CreateTournamentForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="flex flex-col gap-4 mb-8 items-center max-w-2xl mx-auto px-4"
+      className="flex flex-col gap-4 mb-8 items-center content-section max-w-2xl mx-auto w-[calc(100%-2rem)]"
     >
       <FieldGroup className="w-full">
         <div className="flex flex-col md:flex-row w-full gap-4 md:items-start">
@@ -166,27 +164,15 @@ export default function CreateTournamentForm() {
               Cartel
             </FieldLabel>
 
-            <label
-              htmlFor="image"
-              className="bg-popover min-w-0 cursor-pointer flex items-center justify-center gap-2 rounded-lg border px-4 py-2 text-sm h-9"
-            >
-              <ImageIcon className="w-4 h-4 shrink-0" />
-              <span className="truncate">
-                {fileName || "Seleccionar imagen"}
-              </span>
-            </label>
-
             <Input
               id="image"
               name="image"
               type="file"
               accept="image/*"
-              className="hidden"
               disabled={isSubmitting}
               onChange={(e) => {
                 const file = e.target.files?.[0] || null;
                 setImageFile(file);
-                setFileName(file?.name || "");
               }}
             />
           </Field>
@@ -242,21 +228,24 @@ export default function CreateTournamentForm() {
           {categories.length > 0 && (
             <div className="flex flex-wrap gap-2 pt-2">
               {categories.map((cat, index) => (
-                <div
+                <Badge
                   key={index}
-                  className="bg-secondary px-3 py-1 rounded-full text-sm flex items-center gap-2"
+                  variant="secondary"
+                  className="h-auto max-w-full gap-1 pr-1"
                 >
-                  {cat}
-                  <button
+                  <span className="truncate">{cat}</span>
+                  <Button
+                    variant="ghost"
+                    size="icon-sm"
+                    aria-label={"Remove category " + cat}
                     data-testid={`remove-category-${index}`}
                     type="button"
                     onClick={() => handleRemoveCategory(index)}
-                    className="cursor-pointer"
                     disabled={isSubmitting}
                   >
-                    <X className="w-4 h-4" />
-                  </button>
-                </div>
+                    <X />
+                  </Button>
+                </Badge>
               ))}
             </div>
           )}

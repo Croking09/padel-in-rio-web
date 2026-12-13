@@ -10,13 +10,7 @@ import {
   CardTitle,
 } from "@/shared/components/ui/card";
 import { CalendarX2 } from "lucide-react";
-import {
-  Empty,
-  EmptyDescription,
-  EmptyHeader,
-  EmptyMedia,
-  EmptyTitle,
-} from "@/shared/components/ui/empty";
+import { EmptyState } from "@/shared/components/empty-state";
 import EmptyMonths from "@/features/league/components/empty-months";
 import { getActiveMonth } from "@/lib/liga/resolve-month";
 import { getMatchesByMonth } from "@/app/actions/match-actions";
@@ -38,6 +32,19 @@ export default async function Page({
     String(match.matchday),
   );
 
+  let emptyState = null;
+  if (!confirmedMonths.length) {
+    emptyState = <EmptyMonths />;
+  } else if (matches.length === 0) {
+    emptyState = (
+      <EmptyState
+        icon={CalendarX2}
+        title="No se encontraron partidos"
+        description="No hay partidos programados para el mes seleccionado."
+      />
+    );
+  }
+
   return (
     <>
       <div className="flex flex-col md:grid md:grid-cols-3 items-center py-8 md:px-8 lg:px-24">
@@ -57,21 +64,7 @@ export default async function Page({
       </div>
 
       <div className="px-4 md:px-8 lg:px-24 pb-8">
-        {confirmedMonths.length === 0 ? (
-          <EmptyMonths />
-        ) : matches.length === 0 ? (
-          <Empty className="border-2 border-dashed">
-            <EmptyHeader>
-              <EmptyMedia variant="icon">
-                <CalendarX2 />
-              </EmptyMedia>
-              <EmptyTitle>No se encontraron partidos</EmptyTitle>
-              <EmptyDescription>
-                No hay partidos programados para el mes seleccionado.
-              </EmptyDescription>
-            </EmptyHeader>
-          </Empty>
-        ) : (
+        {emptyState ?? (
           <div className="space-y-8">
             {Object.entries(groupedMatches)
               .sort(

@@ -7,11 +7,11 @@ export default function TournamentListSkeleton() {
         {Array.from({ length: 4 }).map((_, index) => (
           <li
             key={index}
-            className="flex flex-col gap-4 overflow-hidden lg:flex-row"
+            className="bg-card flex min-w-0 flex-col overflow-hidden rounded-xl border xl:flex-row"
           >
-            <Skeleton className="h-130 w-full shrink-0 md:h-90 md:w-70" />
+            <Skeleton className="w-full aspect-[3/4] xl:w-2/5 xl:self-start" />
 
-            <div className="flex w-full flex-col lg:p-4">
+            <div className="flex min-w-0 flex-1 flex-col p-5 wrap-anywhere">
               <Skeleton className="mb-3 h-8 w-3/5" />
               <Skeleton className="mb-2 h-4 w-2/5" />
 

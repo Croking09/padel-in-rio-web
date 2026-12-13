@@ -21,7 +21,7 @@ export default function CategoryCard({
 
       <CardContent className="space-y-4 p-4 gap-4">
         {matches.map((match, idx) => (
-          <Card key={idx} className="bg-secondary p-4">
+          <Card surface="inset" key={idx} className="p-4">
             <div className="grid grid-cols-2 gap-4">
               {match.players.map((player) => (
                 <p key={player.id} className="truncate text-sm font-semibold">

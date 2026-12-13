@@ -3,7 +3,7 @@ import { Card, CardContent } from "@/shared/components/ui/card";
 
 export default function IconCardSkeleton() {
   return (
-    <Card className="aspect-square md:h-36 overflow-hidden">
+    <Card surface="inset" className="aspect-square md:h-36 overflow-hidden">
       <CardContent className="flex h-full flex-col items-center justify-center gap-4 p-0">
         <Skeleton className="size-14 shrink-0 rounded-full" />
 

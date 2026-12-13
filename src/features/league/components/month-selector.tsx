@@ -6,6 +6,7 @@ import { useOptimistic, useTransition } from "react";
 import {
   Select,
   SelectContent,
+  SelectGroup,
   SelectItem,
   SelectTrigger,
   SelectValue,
@@ -48,16 +49,22 @@ export default function MonthSelector({
 
   return (
     <Select items={items} value={selectedMonth} onValueChange={handleChange}>
-      <SelectTrigger aria-busy={isPending} disabled={isPending}>
+      <SelectTrigger
+        aria-label="Month"
+        aria-busy={isPending}
+        disabled={isPending}
+      >
         <SelectValue placeholder="Selecciona un mes" />
       </SelectTrigger>
 
       <SelectContent alignItemWithTrigger={false}>
-        {items.map((item) => (
-          <SelectItem key={item.value} value={item.value}>
-            {item.label}
-          </SelectItem>
-        ))}
+        <SelectGroup>
+          {items.map((item) => (
+            <SelectItem key={item.value} value={item.value}>
+              {item.label}
+            </SelectItem>
+          ))}
+        </SelectGroup>
       </SelectContent>
     </Select>
   );
