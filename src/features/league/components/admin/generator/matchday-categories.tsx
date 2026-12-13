@@ -1,4 +1,4 @@
-import { CategoryMatches } from "@/features/league/types/match";
+import type { CategoryMatches } from "@/features/league/types/match";
 import CategoryCard from "./category-card";
 
 export default function MatchdayCategories({

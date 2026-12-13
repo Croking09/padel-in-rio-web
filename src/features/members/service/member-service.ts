@@ -6,37 +6,26 @@ import { isPgError } from "@/lib/errors";
 import type {
   CreateMemberInput,
   MemberUpdate,
+  MemberRow,
 } from "@/features/members/types/member";
 
 export const memberService = {
-  async getCount(onlyActive?: boolean) {
+  async getActiveCount(): Promise<number | null> {
     const supabase = createSupabaseAdminClient();
-
-    let query = supabase
+    const { count, error } = await supabase
       .from("members")
-      .select("*", { count: "exact", head: true });
-
-    if (onlyActive !== undefined) {
-      query = query.eq("is_active", onlyActive);
-    }
-
-    const { count, error } = await query;
+      .select("id", { count: "exact", head: true })
+      .eq("is_active", true);
     if (error) throw error;
     return count;
   },
 
-  async getAll(onlyActive?: boolean) {
+  async getAll(scope: "active" | "all" = "active"): Promise<MemberRow[]> {
     const supabase = createSupabaseAdminClient();
-    let query = supabase
-      .from("members")
-      .select("*")
-      .order("full_name", { ascending: true });
-
-    if (onlyActive !== undefined) {
-      query = query.eq("is_active", onlyActive);
-    }
-
-    const { data, error } = await query;
+    const query = supabase.from("members").select("*").order("full_name");
+    const { data, error } = await (scope === "all"
+      ? query
+      : query.eq("is_active", true));
     if (error) throw error;
     return data;
   },

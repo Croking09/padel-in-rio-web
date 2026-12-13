@@ -13,14 +13,10 @@ export const matchService = {
   async getMatchesByMonth(monthId: number) {
     try {
       const month = await monthService.getById(monthId);
-      const months = await monthService.getBySeason(month.season_id);
-
-      const monthIndex = months.findIndex((m) => m.id === monthId);
-      const matchdayOffset =
-        monthIndex >= 0 ? monthIndex * MATCHDAYS_PER_MONTH : 0;
+      const monthsRequest = monthService.getBySeason(month.season_id);
 
       const supabase = createSupabaseAdminClient();
-      const { data: matchdays, error } = await supabase
+      const daysRequest = supabase
         .from("matchdays")
         .select(
           `
@@ -38,7 +34,13 @@ export const matchService = {
         .eq("month_id", monthId)
         .order("order");
 
+      const [months, { data: matchdays, error }] = await Promise.all([
+        monthsRequest,
+        daysRequest,
+      ]);
       if (error) throw error;
+      const monthIndex = months.findIndex((m) => m.id === monthId);
+      const matchdayOffset = Math.max(monthIndex, 0) * MATCHDAYS_PER_MONTH;
 
       return matchdays.flatMap((matchday) =>
         matchday.matches.map((match) => ({
@@ -59,7 +61,7 @@ export const matchService = {
     const supabase = createSupabaseAdminClient();
     const { data, error } = await supabase
       .from("sets")
-      .select("*")
+      .select("match_id")
       .in("match_id", matchIds);
 
     if (error) throw error;
@@ -69,7 +71,7 @@ export const matchService = {
   async getMatchResults(matchId: number) {
     try {
       const supabase = createSupabaseAdminClient();
-      const { data: sets, error: setsError } = await supabase
+      const setsRequest = supabase
         .from("sets")
         .select(
           `
@@ -101,11 +103,15 @@ export const matchService = {
         )
         .eq("match_id", matchId)
         .order("order");
-      if (setsError) throw setsError;
-      const { data: participation, error: participationError } = await supabase
+      const participantsRequest = supabase
         .from("match_participants")
-        .select("*")
+        .select("player_id, substitute_id")
         .eq("match_id", matchId);
+      const [
+        { data: sets, error: setsError },
+        { data: participation, error: participationError },
+      ] = await Promise.all([setsRequest, participantsRequest]);
+      if (setsError) throw setsError;
       if (participationError) throw participationError;
 
       const absentPlayers = new Set(

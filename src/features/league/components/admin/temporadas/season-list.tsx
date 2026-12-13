@@ -1,4 +1,4 @@
-"use client";
+import type { ReactElement } from "react";
 
 import { CalendarDays } from "lucide-react";
 import {
@@ -8,14 +8,14 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from "@/shared/components/ui/empty";
-import { SeasonWithMonths } from "@/features/league/types/season";
+import type { SeasonWithMonths } from "@/features/league/types/season";
 import SeasonCard from "./season-card";
 
-export default function SeasonsClient({
+export default function SeasonList({
   seasons,
 }: {
   seasons: SeasonWithMonths[];
-}) {
+}): ReactElement {
   if (seasons.length === 0) {
     return (
       <Empty className="border-2 border-dashed">

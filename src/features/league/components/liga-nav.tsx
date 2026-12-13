@@ -15,7 +15,6 @@ export default function LigaNav() {
     <SectionNav
       adminLinks={[
         { href: appRoutes.ADMIN_SEASONS, label: "Temporadas" },
-        { href: appRoutes.ADMIN_ASSIGNMENTS, label: "Asignación" },
         { href: appRoutes.ADMIN_MATCH_GENERATOR, label: "Generador" },
       ]}
       publicLinks={[

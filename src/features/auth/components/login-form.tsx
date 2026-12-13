@@ -1,5 +1,6 @@
 "use client";
 
+import { getRedirectPath } from "@/lib/auth/redirect-path";
 import { appRoutes } from "@/lib/app-routes";
 import { Button } from "@/shared/components/ui/button";
 import {
@@ -106,11 +107,7 @@ export function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
 
-  const redirectParam = searchParams.get("redirectTo");
-  const redirectTo =
-    redirectParam && redirectParam.startsWith("/")
-      ? redirectParam
-      : appRoutes.HOME;
+  const redirectTo = getRedirectPath(searchParams.get("redirectTo"));
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();

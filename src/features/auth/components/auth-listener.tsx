@@ -2,12 +2,18 @@
 
 import { useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
+import type { AuthChangeEvent } from "@supabase/supabase-js";
 import { createSupabaseBrowserClient } from "@/lib/supabase/browser";
+
+const refreshEvents: readonly AuthChangeEvent[] = [
+  "SIGNED_IN",
+  "SIGNED_OUT",
+  "USER_UPDATED",
+];
 
 export default function AuthListener() {
   const router = useRouter();
-  const lastUserId = useRef<string | null>(null);
-  const initialized = useRef(false);
+  const lastUserId = useRef<string | null | undefined>(undefined);
 
   useEffect(() => {
     const supabase = createSupabaseBrowserClient();
@@ -15,26 +21,15 @@ export default function AuthListener() {
     const {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((event, session) => {
-      if (!initialized.current) {
-        initialized.current = true;
-        lastUserId.current = session?.user?.id ?? null;
-
-        if (lastUserId.current) {
-          router.refresh();
-        }
-        return;
-      }
-
       const currentUserId = session?.user?.id ?? null;
-
-      if (currentUserId === lastUserId.current) return;
+      const previousUserId = lastUserId.current;
       lastUserId.current = currentUserId;
 
-      if (
-        event === "SIGNED_IN" ||
-        event === "SIGNED_OUT" ||
-        event === "USER_UPDATED"
-      ) {
+      // Refreshing on mount turns a 404 response into a full reload loop.
+      if (previousUserId === undefined || previousUserId === currentUserId)
+        return;
+
+      if (refreshEvents.includes(event)) {
         router.refresh();
       }
     });

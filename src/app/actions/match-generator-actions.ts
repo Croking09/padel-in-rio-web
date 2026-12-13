@@ -1,19 +1,26 @@
 "use server";
 
-import { GeneratedMatch } from "@/features/league/types/match";
+import type { GenerateMatchesPayload } from "@/features/league/types/match";
 import { matchGeneratorService } from "@/features/league/service/match-generator-service";
 import { updateTag } from "next/cache";
 
-export async function previewMonth(monthId: number) {
-  return matchGeneratorService.previewMonth(monthId);
-}
-
-export async function confirmMonth(monthId: number, matches: GeneratedMatch[]) {
-  const result = await matchGeneratorService.confirmMonth(monthId, matches);
+export async function confirmMonth(
+  monthId: number,
+  matches: GenerateMatchesPayload[],
+  useFifthCategory: boolean,
+): Promise<{ success: true } | { success: false; error: string }> {
+  const result = await matchGeneratorService.confirmMonth(
+    monthId,
+    matches,
+    useFifthCategory,
+  );
 
   if (result.success) {
     updateTag("match-participants");
     updateTag("months");
+    updateTag("matches");
+    updateTag("classification");
+    updateTag("seasons");
   }
 
   return result;

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { JetBrains_Mono, Montserrat } from "next/font/google";
+import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
 import Header from "@/app/_components/header";
@@ -38,11 +38,13 @@ export const metadata: Metadata = {
   },
 };
 
-const montserrat = Montserrat({
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
 });
 
 const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-jetbrains-mono",
   subsets: ["latin"],
 });
 
@@ -52,11 +54,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="es"
-      suppressHydrationWarning
-      className={`${montserrat.className} ${jetbrainsMono.className}`}
-    >
+    <html lang="es" className={`${inter.variable} ${jetbrainsMono.variable}`}>
       <head>
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -80,9 +78,7 @@ export default function RootLayout({
         />
         <meta name="apple-mobile-web-app-title" content="Pádel in Río" />
       </head>
-      <body
-        className={`${montserrat.className} antialiased min-h-dvh flex flex-col`}
-      >
+      <body className="antialiased min-h-dvh flex flex-col">
         <TooltipProvider>
           <AuthListener />
           <Toaster richColors position="top-right" />

@@ -1,12 +1,15 @@
+import { notFound } from "next/navigation";
 import { getMatchResults } from "@/app/actions/match-actions";
 import ResultsView from "@/features/league/components/partidos/resultados/results-view";
 
 export default async function Page({
   params,
 }: {
-  params: Promise<{ id: number }>;
+  params: Promise<{ id: string }>;
 }) {
-  const { id } = await params;
+  const { id: rawId } = await params;
+  const id = Number(rawId);
+  if (!Number.isSafeInteger(id) || id < 1) notFound();
 
   const sets = await getMatchResults(id);
 

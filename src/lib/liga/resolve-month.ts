@@ -7,14 +7,20 @@ import {
 import { getMonthsBySeason } from "@/app/actions/month-actions";
 import { io } from "next/cache";
 
-function getCurrentMonthId(months: MonthRow[]) {
+type MonthPreference = "confirmed" | "calendar";
+
+function getMadridMonthId(months: MonthRow[]): number | undefined {
   if (!months.length) return undefined;
-
   const now = new Date();
-  const currentYear = now.getFullYear();
-  const currentMonth = now.getMonth() + 1;
+  const calendar = new Intl.DateTimeFormat("es-ES", {
+    timeZone: "Europe/Madrid",
+    month: "numeric",
+    year: "numeric",
+  }).formatToParts(now);
+  const year = Number(calendar.find((part) => part.type === "year")?.value);
+  const month = Number(calendar.find((part) => part.type === "month")?.value);
 
-  return months.find((m) => m.year === currentYear && m.month === currentMonth)
+  return months.find((entry) => entry.year === year && entry.month === month)
     ?.id;
 }
 
@@ -37,13 +43,17 @@ function findRequestedMonthId(
 export function resolveActiveMonth(
   months: MonthRow[],
   params: Pick<ActiveMonthParams, "monthId">,
+  preference: MonthPreference = "confirmed",
 ): ResolveActiveMonthResult {
   const confirmedMonths = months.filter((m) => m.status === "confirmed");
 
   const currentMonthId =
     findRequestedMonthId(months, params.monthId) ??
-    getCurrentMonthId(confirmedMonths) ??
-    confirmedMonths.at(-1)?.id;
+    (preference === "calendar"
+      ? getMadridMonthId(months)
+      : getMadridMonthId(confirmedMonths)) ??
+    confirmedMonths.at(-1)?.id ??
+    (preference === "calendar" ? months[0]?.id : undefined);
 
   return { confirmedMonths, currentMonthId };
 }
@@ -55,19 +65,24 @@ export interface ActiveMonthResult
 
 export async function getActiveMonth(
   searchParams: Promise<ActiveMonthParams> | ActiveMonthParams,
+  preference: MonthPreference = "confirmed",
 ): Promise<ActiveMonthResult> {
-  const params = await searchParams;
-  const { seasonId, seasons } = await getActiveSeason(params);
+  const [params, { seasonId, seasons }] = await Promise.all([
+    searchParams,
+    getActiveSeason(searchParams),
+  ]);
   const months = await getMonthsBySeason(seasonId);
 
+  const requestedId = findRequestedMonthId(months, params.monthId);
   if (
-    findRequestedMonthId(months, params.monthId) === undefined &&
-    months.some((month) => month.status === "confirmed")
+    requestedId === undefined &&
+    months.length > 0 &&
+    (preference === "calendar" ||
+      months.some((month) => month.status === "confirmed"))
   ) {
     await io();
   }
 
-  const monthResult = resolveActiveMonth(months, params);
-
+  const monthResult = resolveActiveMonth(months, params, preference);
   return { ...monthResult, months, seasonId, seasons };
 }

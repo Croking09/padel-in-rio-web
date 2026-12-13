@@ -1,10 +1,11 @@
 import "server-only";
 
+import { cache } from "react";
 import { io } from "next/cache";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 export const authServerService = {
-  async getCurrentUser() {
+  getCurrentUser: cache(async () => {
     // Supabase Auth reads the clock when checking session expiry.
     await io();
     const supabase = await createSupabaseServerClient();
@@ -15,5 +16,5 @@ export const authServerService = {
 
     if (error || !user) return null;
     return user;
-  },
+  }),
 };

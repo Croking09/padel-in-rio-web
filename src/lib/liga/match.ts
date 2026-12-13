@@ -1,6 +1,6 @@
-import { CategoryRow } from "@/features/league/types/category";
-import { GeneratedMatch } from "@/features/league/types/match";
-import { Player } from "@/features/members/types/member";
+import type { CategoryRow } from "@/features/league/types/category";
+import type { GeneratedMatch } from "@/features/league/types/match";
+import type { Player } from "@/features/members/types/member";
 
 export function getMatchSetCombos(players: Player[]) {
   if (players.length !== 4) return [];
@@ -14,67 +14,37 @@ export function getMatchSetCombos(players: Player[]) {
   ];
 }
 
-function chunk<T>(items: T[], size: number): T[][] {
-  const chunks: T[][] = [];
-  for (let i = 0; i < items.length; i += size) {
-    chunks.push(items.slice(i, i + size));
-  }
-  return chunks;
-}
-
-function generateFourPlayerCategoryMatches(
-  category: CategoryRow,
-  shuffled: Player[],
-): GeneratedMatch[] {
-  if (shuffled.length % 4 !== 0) {
-    throw new Error("El número de jugadores debe ser múltiplo de 4");
-  }
-
-  const matchday1 = chunk(shuffled, 4).map((players) => ({
-    category,
-    matchday: 1,
-    players,
-  }));
-
-  const half = shuffled.length / 2;
-  const rotated = [...shuffled.slice(half), ...shuffled.slice(0, half)];
-
-  const matchday2 = chunk(rotated, 4).map((players) => ({
-    category,
-    matchday: 2,
-    players,
-  }));
-
-  return [...matchday1, ...matchday2];
-}
-
-function generateEightPlayerCategoryMatches(
-  category: CategoryRow,
-  shuffled: Player[],
-): GeneratedMatch[] {
-  if (shuffled.length !== 8) {
-    throw new Error(
-      `La categoría "${category.name}" requiere exactamente 8 jugadores`,
-    );
-  }
-
-  const [p0, p1, p2, p3, p4, p5, p6, p7] = shuffled;
-
-  return [
-    { category, matchday: 1, players: [p0, p1, p2, p3] },
-    { category, matchday: 1, players: [p4, p5, p6, p7] },
-    { category, matchday: 2, players: [p0, p1, p4, p5] },
-    { category, matchday: 2, players: [p2, p3, p6, p7] },
-  ];
-}
-
 export function generateCategoryMatches(
   category: CategoryRow,
   players: Player[],
 ): GeneratedMatch[] {
-  const shuffled = [...players].sort(() => Math.random() - 0.5);
+  const matchSize = 4;
+  if (players.length % matchSize !== 0) {
+    throw new Error("El número de jugadores debe ser múltiplo de cuatro.");
+  }
 
-  return category.order === 4
-    ? generateFourPlayerCategoryMatches(category, shuffled)
-    : generateEightPlayerCategoryMatches(category, shuffled);
+  const shuffled = [...players];
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+
+  const matchCount = shuffled.length / matchSize;
+  const firstDay = Array.from({ length: matchCount }, (_, index) => ({
+    category,
+    matchday: 1,
+    players: shuffled.slice(index * matchSize, (index + 1) * matchSize),
+  }));
+
+  // Spread each group across as many different matches as possible.
+  const secondDay = firstDay.map((match, index) => ({
+    category,
+    matchday: 2,
+    players: match.players.map((_, slot) => {
+      const source = (index + slot) % matchCount;
+      return firstDay[source].players[slot];
+    }),
+  }));
+
+  return [...firstDay, ...secondDay];
 }

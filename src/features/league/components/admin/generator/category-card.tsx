@@ -4,7 +4,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/shared/components/ui/card";
-import { GeneratedMatch } from "@/features/league/types/match";
+import type { GeneratedMatch } from "@/features/league/types/match";
 
 export default function CategoryCard({
   category,
