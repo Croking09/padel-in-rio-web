@@ -1,7 +1,7 @@
+import { Skeleton } from "@/shared/components/ui/skeleton";
 import Carousel from "@/features/home/components/carousel";
 import IconCard from "@/features/home/components/iconCard";
 import IconCardFromBD from "@/features/home/components/iconCardFromBD";
-import IconCardSkeleton from "@/features/home/components/iconCardSkeleton";
 import { Suspense } from "react";
 import { UserRound, Trophy, Award, Dumbbell } from "lucide-react";
 import { Separator } from "@/shared/components/ui/separator";
@@ -11,23 +11,19 @@ export default function Home() {
   return (
     <>
       <section>
-        <Suspense>
+        <Suspense
+          fallback={<Skeleton className="h-120 w-full rounded-none md:h-130" />}
+        >
           <Carousel />
         </Suspense>
       </section>
 
       <section className="mx-auto grid grid-cols-1 w-[40%] gap-8 py-8 md:grid-cols-2 md:w-1/2 md:place-items-center xl:grid-cols-4">
-        <Suspense fallback={<IconCardSkeleton />}>
-          <IconCardFromBD type="socios" icon={<UserRound />} />
-        </Suspense>
+        <IconCardFromBD type="socios" icon={<UserRound />} />
 
-        <Suspense fallback={<IconCardSkeleton />}>
-          <IconCardFromBD type="torneos" icon={<Trophy />} />
-        </Suspense>
+        <IconCardFromBD type="torneos" icon={<Trophy />} />
 
-        <Suspense fallback={<IconCardSkeleton />}>
-          <IconCardFromBD type="ligas" icon={<Award />} />
-        </Suspense>
+        <IconCardFromBD type="ligas" icon={<Award />} />
 
         <IconCard title=">1000" subtitle="CLASES" icon={<Dumbbell />} />
       </section>

@@ -1,3 +1,4 @@
+import { Skeleton } from "@/shared/components/ui/skeleton";
 import { Suspense, type ReactElement } from "react";
 import { headers } from "next/headers";
 import Link from "next/link";
@@ -13,6 +14,33 @@ async function MaintenanceNotice(): Promise<ReactElement> {
     "message=" + (request.get("x-maintenance-message") ?? ""),
   ).get("message");
   return (
+    <>
+      <p className="text-balance wrap-anywhere whitespace-pre-line text-muted-foreground">
+        {message || (
+          <>
+            Estamos realizando mejoras en {showHome ? "esta sección" : "la web"}
+            .
+            <br />
+            Pronto volveremos a la pista.
+          </>
+        )}
+      </p>
+      <div className="flex flex-wrap justify-center gap-2">
+        <RetryButton />
+        {showHome && (
+          <Link
+            href={appRoutes.HOME}
+            className={buttonVariants({ variant: "default" })}
+          >
+            <House /> Volver al inicio
+          </Link>
+        )}
+      </div>
+    </>
+  );
+}
+export default function MaintenancePage(): ReactElement {
+  return (
     <div className="relative flex min-h-[75dvh] flex-col items-center justify-center overflow-hidden px-5 text-center">
       <span
         aria-hidden="true"
@@ -27,35 +55,20 @@ async function MaintenanceNotice(): Promise<ReactElement> {
         <h1 className="text-4xl font-bold tracking-tight">
           Pausa en el partido.
         </h1>
-        <p className="text-balance wrap-anywhere whitespace-pre-line text-muted-foreground">
-          {message || (
+        <Suspense
+          fallback={
             <>
-              Estamos realizando mejoras en{" "}
-              {showHome ? "esta sección" : "la web"}.
-              <br />
-              Pronto volveremos a la pista.
+              <div className="flex w-full flex-col items-center gap-2 py-1">
+                <Skeleton className="h-4 w-full" />
+                <Skeleton className="h-4 w-3/4" />
+              </div>
+              <Skeleton className="h-9 w-28" />
             </>
-          )}
-        </p>
-        <div className="flex flex-wrap justify-center gap-2">
-          <RetryButton />
-          {showHome && (
-            <Link
-              href={appRoutes.HOME}
-              className={buttonVariants({ variant: "default" })}
-            >
-              <House /> Volver al inicio
-            </Link>
-          )}
-        </div>
+          }
+        >
+          <MaintenanceNotice />
+        </Suspense>
       </div>
     </div>
-  );
-}
-export default function MaintenancePage(): ReactElement {
-  return (
-    <Suspense>
-      <MaintenanceNotice />
-    </Suspense>
   );
 }

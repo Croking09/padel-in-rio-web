@@ -1,4 +1,5 @@
-import { JSX } from "react";
+import IconCardSkeleton from "./iconCardSkeleton";
+import { Suspense, type JSX } from "react";
 import IconCard from "./iconCard";
 import type { IconCardProps, IconCardType } from "./types";
 import { getTournamentsCount } from "@/app/actions/tournament-actions";
@@ -21,7 +22,23 @@ const subtitlesByType: Record<IconCardType, string> = {
   ligas: "LIGAS",
 };
 
-export default async function IconCardFromBD({
+export default function IconCardFromBD(
+  props: IconCardFromBDProps,
+): JSX.Element {
+  return (
+    <Suspense
+      fallback={
+        <IconCardSkeleton
+          icon={props.icon}
+          subtitle={subtitlesByType[props.type]}
+        />
+      }
+    >
+      <LoadedIconCard {...props} />
+    </Suspense>
+  );
+}
+async function LoadedIconCard({
   type,
   icon,
 }: IconCardFromBDProps): Promise<JSX.Element> {

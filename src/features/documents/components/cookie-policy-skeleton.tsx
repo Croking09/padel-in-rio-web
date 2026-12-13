@@ -2,10 +2,10 @@ import { Skeleton } from "@/shared/components/ui/skeleton";
 
 export default function CookiePolicySkeleton() {
   return (
-    <div className="mx-auto max-w-4xl px-4 py-8 space-y-12">
+    <div className="mx-auto my-8 w-[calc(100%-2rem)] max-w-4xl space-y-12">
       {Array.from({ length: 5 }).map((_, i) => (
         <section key={i} className="space-y-4">
-          <Skeleton className="h-8 w-64" />
+          <Skeleton className="h-8 w-full max-w-64" />
 
           <div className="space-y-2">
             <Skeleton className="h-4 w-full" />

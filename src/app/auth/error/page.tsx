@@ -1,3 +1,4 @@
+import { Skeleton } from "@/shared/components/ui/skeleton";
 import {
   Card,
   CardContent,
@@ -44,7 +45,7 @@ export default function Page({
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <Suspense>
+              <Suspense fallback={<Skeleton className="h-5 w-4/5" />}>
                 <ErrorContent searchParams={searchParams} />
               </Suspense>
             </CardContent>

@@ -6,17 +6,12 @@ import type {
   GeneratedMatch,
   GeneratorData,
 } from "@/features/league/types/match";
-import Stepper from "@/shared/components/stepper";
+import { GeneratorSteps } from "./generator-steps";
 import { confirmMonth } from "@/app/actions/match-generator-actions";
 import { generateCategoryMatches } from "@/lib/liga/match";
 import { usePlayerAssignment } from "./use-player-assignment";
 import AssignmentStep from "./assignment-step";
 import PreviewStep from "./preview-step";
-
-const steps = [
-  { id: "assign", label: "Asignar jugadores" },
-  { id: "generate", label: "Generar partidos" },
-] as const;
 
 type GeneratorProps = {
   monthId: number;
@@ -69,12 +64,7 @@ export default function Generator({
 
   return (
     <div inert={pending} aria-busy={pending} className="flex flex-col gap-6">
-      <Stepper
-        aria-label="Pasos para generar partidos"
-        steps={steps}
-        currentStep={matches ? "generate" : "assign"}
-        className="mx-auto max-w-lg"
-      />
+      <GeneratorSteps preview={!!matches} />
       {matches ? (
         <PreviewStep
           matches={matches}

@@ -17,7 +17,7 @@ export default function IconCard({ title, subtitle, icon }: IconCardProps) {
         </div>
 
         <div className="flex flex-col items-center text-center leading-tight">
-          <span className="text-2xl font-bold">{title}</span>
+          <div className="text-2xl font-bold">{title}</div>
           <span className="text-xs font-medium uppercase tracking-wide">
             {subtitle}
           </span>

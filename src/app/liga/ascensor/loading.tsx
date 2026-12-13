@@ -7,12 +7,13 @@ export default function Loading() {
       <div className="flex flex-col md:grid md:grid-cols-3 items-center py-8 md:px-8 lg:px-24">
         <div />
 
-        <h1 className="text-4xl font-bold text-center pb-4 md:pb-0">
-          Ascensor
-        </h1>
+        <div className="flex items-center justify-center gap-1 pb-4 md:pb-0">
+          <h1 className="text-4xl font-bold">Ascensor</h1>
+          <Skeleton className="size-8 rounded-full" />
+        </div>
 
         <div className="justify-self-end">
-          <Skeleton className="h-10 w-44" />
+          <Skeleton className="h-9 w-36" />
         </div>
       </div>
 

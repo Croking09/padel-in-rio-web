@@ -1,9 +1,9 @@
-import { ReactElement, SVGProps } from "react";
+import type { ReactNode, ReactElement, SVGProps } from "react";
 
 export type IconCardType = "socios" | "torneos" | "ligas";
 
 export type IconCardProps = {
-  title: string;
+  title: ReactNode;
   subtitle: string;
   icon: ReactElement<SVGProps<SVGSVGElement>>;
 };
