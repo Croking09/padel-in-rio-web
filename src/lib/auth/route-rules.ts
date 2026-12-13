@@ -15,7 +15,8 @@ export function isBypassPath(pathname: string): boolean {
   }
   // PDFs públicos de la asociación
   return (
-    pathname.startsWith(`${appRoutes.ASSOCIATION}/`) && pathname.endsWith(".pdf")
+    pathname.startsWith(`${appRoutes.ASSOCIATION}/`) &&
+    pathname.endsWith(".pdf")
   );
 }
 

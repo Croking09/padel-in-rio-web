@@ -13,24 +13,26 @@ import {
 import { isAdmin } from "@/lib/auth/permissions";
 import { authServerService } from "@/features/auth/service/auth-server-service";
 import { Swords } from "lucide-react";
-import { redirect } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 
 export default async function Page({
   params,
 }: {
-  params: Promise<{ id: number }>;
+  params: Promise<{ id: string }>;
 }) {
-  const user = await authServerService.getCurrentUser();
+  const { id: rawId } = await params;
+  const id = Number(rawId);
+  if (!Number.isSafeInteger(id) || id < 1) notFound();
+  const [tournament, matches, user] = await Promise.all([
+    getTournamentById(id),
+    getMatchesByTournament(id),
+    authServerService.getCurrentUser(),
+  ]);
   const showAdminControls = isAdmin(user);
-
-  const { id } = await params;
-  const tournament = await getTournamentById(id);
 
   if (!tournament) {
     redirect(appRoutes.TOURNAMENTS);
   }
-
-  const matches = await getMatchesByTournament(id);
 
   return (
     <>

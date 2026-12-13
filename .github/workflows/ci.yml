@@ -9,3 +9,5 @@ jobs:
     uses: ./.github/workflows/lint.yml
   typecheck:
     uses: ./.github/workflows/typecheck.yml
+  prettier:
+    uses: ./.github/workflows/prettier.yml

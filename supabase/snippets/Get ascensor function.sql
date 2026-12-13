@@ -1,21 +1,9 @@
-CREATE OR REPLACE FUNCTION public.get_ascensor(
-  p_month_id integer
-)
-RETURNS TABLE (
-  category_id integer,
-  category_name text,
-  category_order integer,
-  player_id integer,
-  full_name text,
-  nickname text,
-  points integer,
-  diff integer,
-  games_for integer,
-  matches_played integer
-)
-LANGUAGE sql
-STABLE
-AS $$
+CREATE OR REPLACE FUNCTION public.get_ascensor(p_month_id integer)
+ RETURNS TABLE(category_id integer, category_name text, category_order integer, player_id integer, full_name text, nickname text, points integer, diff integer, games_for integer, matches_played integer)
+ LANGUAGE sql
+ STABLE
+ SET search_path = ''
+AS $function$
 WITH sets_base AS (
   SELECT
     s.*,
@@ -142,15 +130,16 @@ classification AS (
 ),
 
 players_in_categories AS (
-  SELECT
-    jcm.category_id AS category_id,
-    jcm.player_id AS player_id,
+  SELECT DISTINCT
+    m.category_id,
+    p.player_id,
     s.nickname,
     s.full_name
-  FROM public.player_category_assignments jcm
-  JOIN public.members s
-    ON s.id = jcm.player_id
-  WHERE jcm.month_id = p_month_id
+  FROM public.matchdays d
+  JOIN public.matches m ON m.matchday_id = d.id
+  JOIN public.match_participants p ON p.match_id = m.id
+  JOIN public.members s ON s.id = p.player_id
+  WHERE d.month_id = p_month_id
 )
 
 SELECT
@@ -175,4 +164,5 @@ ORDER BY
   points DESC,
   diff DESC,
   games_for DESC;
-$$;
+$function$
+;

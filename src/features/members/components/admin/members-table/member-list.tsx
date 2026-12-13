@@ -1,8 +1,8 @@
-import { getAllMembers } from "@/app/actions/member-actions";
+import { getMembers } from "@/app/actions/member-actions";
 import MembersTable from "./members-table";
 
 export default async function MemberList() {
-  const members = await getAllMembers();
+  const members = await getMembers("all");
 
   return (
     <div className="px-4">

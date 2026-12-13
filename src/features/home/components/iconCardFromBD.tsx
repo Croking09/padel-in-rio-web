@@ -2,7 +2,7 @@ import { JSX } from "react";
 import IconCard from "./iconCard";
 import type { IconCardProps, IconCardType } from "./types";
 import { getTournamentsCount } from "@/app/actions/tournament-actions";
-import { getMembersCount } from "@/app/actions/member-actions";
+import { getActiveMembersCount } from "@/app/actions/member-actions";
 import { getSeasonsCount } from "@/app/actions/season-actions";
 
 type IconCardFromBDProps = Omit<IconCardProps, "title" | "subtitle"> & {
@@ -10,7 +10,7 @@ type IconCardFromBDProps = Omit<IconCardProps, "title" | "subtitle"> & {
 };
 
 const actionsByType: Record<IconCardType, () => Promise<number | null>> = {
-  socios: () => getMembersCount(true),
+  socios: getActiveMembersCount,
   torneos: getTournamentsCount,
   ligas: getSeasonsCount,
 };

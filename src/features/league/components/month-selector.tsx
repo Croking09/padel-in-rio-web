@@ -12,7 +12,8 @@ import {
 } from "@/shared/components/ui/select";
 import { format } from "date-fns";
 import { es } from "date-fns/locale";
-import { MonthRow } from "@/features/league/types/month";
+import type { MonthRow } from "@/features/league/types/month";
+import { capitalize } from "@/lib/utils";
 
 export default function MonthSelector({
   months,
@@ -30,7 +31,7 @@ export default function MonthSelector({
 
   const items = months.map((m) => ({
     value: String(m.id),
-    label: `${format(new Date(2000, m.month - 1), "LLLL", { locale: es })} - ${m.year}`,
+    label: `${capitalize(format(new Date(2000, m.month - 1), "LLLL", { locale: es }))} - ${m.year}`,
   }));
 
   const handleChange = (value: string | null) => {

@@ -38,12 +38,12 @@ export default function SectionNav({
   return (
     <nav className="p-2 bg-muted flex flex-col md:flex-row md:items-center justify-between gap-2 md:gap-4 has-[ul:empty]:hidden">
       <ul className="flex gap-2 overflow-x-scroll md:overflow-x-auto [&>li]:py-1">
-        <SectionLinks links={publicLinks} />
         {adminLinks.length > 0 && (
           <Suspense fallback={null}>
             <AdminSectionLinks links={adminLinks} />
           </Suspense>
         )}
+        <SectionLinks links={publicLinks} />
       </ul>
 
       {children}

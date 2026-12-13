@@ -8,7 +8,7 @@ import { cacheLife, cacheTag, updateTag } from "next/cache";
 export async function getMatchesByMonth(monthId: number) {
   "use cache";
   cacheLife("days");
-  cacheTag("matches");
+  cacheTag("matches", "members");
   return matchService.getMatchesByMonth(monthId);
 }
 
@@ -23,14 +23,14 @@ export async function getMatchesWithResults(matchIds: number[]) {
 export async function getMatchResults(matchId: number) {
   "use cache";
   cacheLife("days");
-  cacheTag("match-results");
+  cacheTag("match-results", "members");
   return matchService.getMatchResults(matchId);
 }
 
 export async function getMatchParticipants(matchId: number) {
   "use cache";
   cacheLife("days");
-  cacheTag("match-participants");
+  cacheTag("match-participants", "members");
   return matchService.getParticipantsByMatch(matchId);
 }
 

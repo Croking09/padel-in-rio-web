@@ -1,4 +1,4 @@
-import { MonthStatus, MonthRow } from "@/features/league/types/month";
+import type { MonthStatus, MonthRow } from "@/features/league/types/month";
 import { capitalize } from "@/lib/utils";
 import { format } from "date-fns";
 import { es } from "date-fns/locale";
@@ -7,11 +7,8 @@ export const STATUS_CONFIG: Record<MonthStatus, { className: string }> = {
   draft: {
     className: "bg-muted text-muted-foreground border-border",
   },
-  locked: {
-    className: "bg-warning/30 text-warning border-warning",
-  },
   confirmed: {
-    className: "bg-success/30 text-success border-success",
+    className: "bg-success/15 text-success border-success",
   },
 };
 

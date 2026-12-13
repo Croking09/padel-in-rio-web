@@ -30,13 +30,13 @@ export async function giveMonthlyBonus(
 export async function getAscensor(monthId: number) {
   "use cache";
   cacheLife("days");
-  cacheTag("ascensor", "classification");
+  cacheTag("ascensor", "classification", "members");
   return classificationService.getAscensor(monthId);
 }
 
 export async function getGeneralClassification(seasonId: number) {
   "use cache";
   cacheLife("days");
-  cacheTag("general", "classification");
+  cacheTag("general", "classification", "members");
   return classificationService.getGeneralClassification(seasonId);
 }

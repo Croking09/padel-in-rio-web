@@ -5,20 +5,23 @@ import { memberService } from "@/features/members/service/member-service";
 import type {
   CreateMemberInput,
   MemberUpdate,
+  MemberRow,
 } from "@/features/members/types/member";
 
-export async function getMembersCount(onlyActive?: boolean) {
+export async function getActiveMembersCount(): Promise<number | null> {
   "use cache";
   cacheLife("days");
   cacheTag("members-count");
-  return memberService.getCount(onlyActive);
+  return memberService.getActiveCount();
 }
 
-export async function getAllMembers(onlyActive?: boolean) {
+export async function getMembers(
+  scope: "active" | "all" = "active",
+): Promise<MemberRow[]> {
   "use cache";
   cacheLife("days");
   cacheTag("members");
-  return memberService.getAll(onlyActive);
+  return memberService.getAll(scope);
 }
 
 export async function toggleActiveMember(id: number, active: boolean) {
@@ -32,7 +35,10 @@ export async function toggleActiveMember(id: number, active: boolean) {
 
 export async function editMember(id: number, data: MemberUpdate) {
   const result = await memberService.update(id, data);
-  if (result.success) updateTag("members");
+  if (result.success) {
+    updateTag("members");
+    if (data.is_active !== undefined) updateTag("members-count");
+  }
   return result;
 }
 

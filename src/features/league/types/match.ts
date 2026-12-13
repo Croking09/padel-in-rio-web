@@ -10,6 +10,12 @@ export type Match = Pick<MatchRow, "id"> & {
   players: Player[];
 };
 
+export type GeneratorData = {
+  categories: CategoryRow[];
+  players: Player[];
+  useFifthCategory: boolean;
+};
+
 export type GeneratedMatch = {
   category: CategoryRow;
   matchday: number;

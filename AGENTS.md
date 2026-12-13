@@ -40,6 +40,13 @@ This application serves the Pádel in Río association in Riotorto. It manages m
 - `npm run lint` runs ESLint 9 with a flat configuration, Next.js and TypeScript rules, and Prettier compatibility through `eslint-config-prettier`. `npm run typecheck` runs `tsc --noEmit`.
 - Follow `README.md` to configure `.env.local` with development credentials. Keep credentials and local environment files out of Git.
 
+## Repository skills
+
+Repository skills are installed under `.agents/skills/`. Read the relevant `SKILL.md` before applying a skill.
+
+- [shadcn](.agents/skills/shadcn/SKILL.md) for shadcn/ui components and conventions.
+- [Supabase](.agents/skills/supabase/SKILL.md) for Supabase development and configuration.
+
 ## Next.js 16 and React 19
 
 - Before editing code, read the relevant guide under `node_modules/next/dist/docs/app/`. Check `getting-started/project-structure.md`, `server-and-client-components.md`, `mutating-data.md`, `route-handlers.md`, `proxy.md`, `caching.md`, or `revalidating.md` as applicable. Check the lockfile and installed packages for exact versions.
@@ -70,7 +77,7 @@ This application serves the Pádel in Río association in Riotorto. It manages m
 - Use `kebab-case` for new application files, `PascalCase` for components and types, and `camelCase` for functions and variables. Follow Next.js conventions for special filenames and preserve existing names unless the task calls for a rename.
 - Give functions descriptive names that contain a verb and convey what they do, such as `calculateStandings`, `findMemberById`, or `isRegistrationOpen`. Keep names required by framework conventions or existing public contracts, and name React components after what they render.
 - Follow the prevailing style in application code. Use two spaces, double quotes, semicolons, and trailing commas in multiline structures. Match the local formatting when editing generated shadcn primitives.
-- Format new and edited code with Prettier before handing off changes.
+- Always format new and edited source files with `npx --yes prettier@3.6.2 --write <files>` before handing off changes. Run `npx --yes prettier@3.6.2 --check .` before committing to match CI. Fix formatting failures and repeat the check until it passes. Use `.prettierignore` to define the scope and keep the Prettier version in sync with CI.
 - Reuse the existing `date-fns` utilities and verify time zone behavior when it affects seasons, matches, or registration deadlines.
 - Use the existing transactional RPCs where applicable for multi-record operations involving results, assignments, or match generation. Preserve action return contracts and domain error handling.
 
@@ -81,9 +88,10 @@ This application serves the Pádel in Río association in Riotorto. It manages m
 
 ## UI and integrations
 
-- **Tailwind CSS 4 and PostCSS.** Use the semantic tokens and CSS variables in `src/app/globals.css`, configured through `@theme inline`. The app imports `tw-animate-css` and shadcn styles. Montserrat and JetBrains Mono load through `next/font`.
-- **shadcn/ui.** Follow `components.json` (`base-vega`, TypeScript, and RSC). Reuse Base UI and Radix primitives from `src/shared/components/ui/`, Class Variance Authority variants, and `cn()` from `src/lib/utils.ts` (clsx and tailwind-merge). Use Lucide for general icons and the existing brand icons in `src/shared/components/icons/`.
-- **Controls and views.** Use Sonner for notifications, the existing input-otp and React DayPicker primitives for codes and dates, TanStack Table for the member table, Embla for carousels, and React DnD for the assignment board. Keep mouse and touch support on the board. The notification component uses `next-themes`.
+- **Tailwind CSS 4 and PostCSS.** Use the semantic tokens and CSS variables in `src/app/globals.css`, configured through `@theme inline`. Use the single Pádel in Río palette regardless of system appearance. Remove system-dependent theme variants when adding components. Inter (body and headings) and JetBrains Mono (code) load through `next/font` in `src/app/layout.tsx`.
+- **Animations.** Use Tailwind's built-in utilities for pulse and spin and `tw-animate-css` as the only animation utility package. See the [utility catalog and examples](https://github.com/Wombosvideo/tw-animate-css#usage) or the installed version in `node_modules/tw-animate-css/README.md`. Use `data-open:animate-in` and `data-closed:animate-out` for Base UI transitions. Respect reduced motion preferences.
+- **shadcn/ui.** Follow `components.json` (`base-vega`, TypeScript, and RSC). Reuse Base UI primitives from `src/shared/components/ui/`, Class Variance Authority variants, and `cn()` from `src/lib/utils.ts` (clsx and tailwind-merge). Use Lucide for general icons and the existing brand icons in `src/shared/components/icons/`.
+- **Controls and views.** Use Sonner for notifications, the existing input-otp and React DayPicker primitives for codes and dates, TanStack Table for the member table, Embla for carousels, and React DnD for the assignment board. Keep mouse and touch support on the board. Sonner uses a fixed dark appearance matching the application palette.
 - **Accessibility and mobile.** Keep accessible labels, keyboard navigation, visible focus, and interaction states. Check navigation changes on mobile and desktop. Preserve installation assets and settings in `src/app/manifest.json`, `src/app/layout.tsx`, and `public/icons/`.
 - **Maps and documents.** Google Maps uses `@vis.gl/react-google-maps` and `NEXT_PUBLIC_GOOGLE_MAPS_KEY`. Markdown documents use `react-markdown`, `remark-gfm`, and `src/app/css/typeset.css`. Match PDFs render on the server with `@react-pdf/renderer` from `src/lib/pdf/`.
 - **Telegram.** The webhook in `src/app/telegram/route.ts` verifies the secret header and delegates to `src/lib/telegram/`. Preserve authorization checks for administrative commands. Keep `TELEGRAM_BOT_TOKEN`, `TELEGRAM_WEBHOOK_SECRET`, and `ADMIN_CHAT_IDS` on the server. `npm run tunnel` uses `cloudflared` and registers a webhook, replacing the bot's active webhook. Use a development bot for testing.
