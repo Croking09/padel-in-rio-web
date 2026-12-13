@@ -12,12 +12,7 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@/shared/components/ui/collapsible";
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-} from "@/shared/components/ui/card";
+import { Card, CardContent } from "@/shared/components/ui/card";
 import { Checkbox } from "@/shared/components/ui/checkbox";
 import {
   Select,
@@ -151,38 +146,26 @@ export default function ResultsForm({
   }
 
   return (
-    <div className="mx-auto pb-8 space-y-8 px-8">
-      <Card className="mx-auto max-w-5xl overflow-hidden py-0 gap-0">
+    <div className="mx-auto flex flex-col gap-8 pb-8 px-4 sm:px-8">
+      <Card className="mx-auto w-full max-w-5xl overflow-hidden py-0 gap-0">
         <Collapsible>
-          <CollapsibleTrigger
-            render={
-              <button
-                type="button"
-                className="group w-full text-left transition-colors"
-              >
-                <CardHeader className="flex flex-row items-center justify-between px-4 py-2">
-                  <CardTitle className="text-base font-semibold">
-                    Participación
-                  </CardTitle>
-
-                  <ChevronDown className="size-4 text-muted-foreground transition-transform group-data-[state=open]:rotate-180" />
-                </CardHeader>
-              </button>
-            }
-          />
+          <CollapsibleTrigger className="group flex w-full items-center justify-between rounded-md px-4 py-2 text-base font-semibold focus-visible:ring-2 focus-visible:ring-ring">
+            Participación{" "}
+            <ChevronDown className="size-4 text-muted-foreground motion-safe:transition-transform group-data-panel-open:rotate-180" />
+          </CollapsibleTrigger>
 
           <CollapsibleContent>
             <CardContent className="space-y-3 px-4 py-4">
               {players.map((player, playerIndex) => (
                 <div
                   key={player.id}
-                  className="flex items-center justify-between gap-4"
+                  className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between"
                 >
                   <span className="font-medium truncate">
                     {player.nickname || player.full_name}
                   </span>
 
-                  <div className="flex items-center gap-3">
+                  <div className="flex flex-wrap items-center gap-3">
                     <label className="flex items-center gap-2 text-sm whitespace-nowrap">
                       <Checkbox
                         checked={playerParticipation[playerIndex].attends}
@@ -212,7 +195,11 @@ export default function ResultsForm({
                           )
                         }
                       >
-                        <SelectTrigger size="sm" className="w-56">
+                        <SelectTrigger
+                          aria-label={"Substitute for " + player.full_name}
+                          size="sm"
+                          className="w-full sm:w-56"
+                        >
                           <SelectValue placeholder="Selecciona un sustituto">
                             {(() => {
                               const sustitutoId =
@@ -251,7 +238,7 @@ export default function ResultsForm({
         </Collapsible>
       </Card>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 w-full max-w-5xl mx-auto">
         {setPairings.map((pairing, index) => (
           <SetCard
             key={index}
@@ -273,6 +260,7 @@ export default function ResultsForm({
               ],
               score: (
                 <Input
+                  aria-label={"Set " + (index + 1) + ", team 1 score"}
                   type="text"
                   inputMode="numeric"
                   placeholder="0"
@@ -301,6 +289,7 @@ export default function ResultsForm({
               ],
               score: (
                 <Input
+                  aria-label={"Set " + (index + 1) + ", team 2 score"}
                   type="text"
                   inputMode="numeric"
                   placeholder="0"
@@ -316,7 +305,7 @@ export default function ResultsForm({
         ))}
       </div>
 
-      <Button onClick={handleSubmit} className="block mx-auto">
+      <Button onClick={handleSubmit} className="mx-auto">
         Guardar resultados
       </Button>
     </div>

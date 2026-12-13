@@ -9,7 +9,7 @@ import { CalendarX } from "lucide-react";
 
 export default function EmptyMonths() {
   return (
-    <Empty className="border-2 border-dashed">
+    <Empty className="bg-card border border-dashed">
       <EmptyHeader>
         <EmptyMedia variant="icon">
           <CalendarX />

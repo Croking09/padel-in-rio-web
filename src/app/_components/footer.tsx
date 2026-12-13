@@ -6,7 +6,7 @@ import Link from "next/link";
 
 export default function Footer() {
   return (
-    <footer className="bg-secondary p-8 grid gap-8 items-center text-center md:grid-cols-3 md:grid-rows-1">
+    <footer className="bg-secondary border-t p-8 grid gap-8 items-center text-center md:grid-cols-3 md:grid-rows-1">
       <Logo className="w-auto h-32 mx-auto md:justify-self-start md:ml-16" />
 
       <Separator className="md:hidden" />

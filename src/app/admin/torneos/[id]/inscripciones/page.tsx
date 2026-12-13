@@ -1,3 +1,4 @@
+import { Empty, EmptyHeader, EmptyTitle } from "@/shared/components/ui/empty";
 import { Separator } from "@/shared/components/ui/separator";
 import {
   Table,
@@ -51,21 +52,21 @@ export default async function Page({
         )}
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-          <Card className="rounded-lg border p-4">
+          <Card className="gap-2 p-4">
             <p className="text-sm font-medium text-muted-foreground">Inicio</p>
             <p className="font-semibold">
               {format(parseISO(tournament.start_date), "dd/MM/yyyy")}
             </p>
           </Card>
 
-          <Card className="rounded-lg border p-4">
+          <Card className="gap-2 p-4">
             <p className="text-sm font-medium text-muted-foreground">Fin</p>
             <p className="font-semibold">
               {format(parseISO(tournament.end_date), "dd/MM/yyyy")}
             </p>
           </Card>
 
-          <Card className="rounded-lg border p-4">
+          <Card className="gap-2 p-4">
             <p className="text-sm font-medium text-muted-foreground">
               Cierre de inscripciones
             </p>
@@ -92,9 +93,13 @@ export default async function Page({
         </h2>
 
         {!inscriptions?.length ? (
-          <p className="text-muted-foreground">No hay inscripciones todavía.</p>
+          <Empty className="bg-card m-4 border border-dashed">
+            <EmptyHeader>
+              <EmptyTitle>No hay inscripciones todavía.</EmptyTitle>
+            </EmptyHeader>
+          </Empty>
         ) : (
-          <div className="overflow-hidden rounded-lg">
+          <div className="bg-card overflow-hidden rounded-lg border">
             <Table>
               <TableHeader>
                 <TableRow className="*:font-bold">

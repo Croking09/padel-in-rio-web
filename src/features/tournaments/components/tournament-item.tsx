@@ -23,15 +23,15 @@ export default function TournamentItem({
   viewer: Promise<TournamentViewer>;
 }) {
   return (
-    <li className="flex flex-col lg:flex-row gap-4 overflow-hidden">
-      <div className="relative w-full h-130 md:h-90 md:w-100">
+    <li className="bg-card flex min-w-0 flex-col overflow-hidden rounded-xl border xl:flex-row">
+      <div className="relative w-full aspect-[3/4] xl:w-2/5 xl:self-start">
         <TournamentImage
           imageUrl={tournament.imageUrl}
           name={tournament.name}
         />
       </div>
 
-      <div className="flex flex-col lg:p-4 w-full">
+      <div className="flex min-w-0 flex-1 flex-col p-5 wrap-anywhere">
         <h2 className="text-2xl font-semibold">{tournament.name}</h2>
 
         <p className="text-sm text-muted-foreground">

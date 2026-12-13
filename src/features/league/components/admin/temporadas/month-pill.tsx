@@ -1,5 +1,6 @@
 import type { MonthStatus, MonthRow } from "@/features/league/types/month";
-import { capitalize } from "@/lib/utils";
+import { Badge } from "@/shared/components/ui/badge";
+import { capitalize, cn } from "@/lib/utils";
 import { format } from "date-fns";
 import { es } from "date-fns/locale";
 
@@ -16,7 +17,10 @@ export default function MonthPill({ month }: { month: MonthRow }) {
   const cfg = STATUS_CONFIG[month.status];
   return (
     <div
-      className={`flex items-center gap-2 rounded-lg border px-4 py-2 text-sm w-full md:w-fit ${cfg.className}`}
+      className={cn(
+        "flex items-center gap-2 rounded-lg border px-4 py-2 text-sm w-full md:w-fit",
+        cfg.className,
+      )}
     >
       <span className="font-medium">
         {capitalize(
@@ -24,11 +28,7 @@ export default function MonthPill({ month }: { month: MonthRow }) {
         )}{" "}
         {month.year}
       </span>
-      {month.has_fifth_category && (
-        <span className="text-xs rounded-full border border-current/20 px-2 py-1 font-semibold">
-          5ª
-        </span>
-      )}
+      {month.has_fifth_category && <Badge variant="outline">5ª</Badge>}
     </div>
   );
 }

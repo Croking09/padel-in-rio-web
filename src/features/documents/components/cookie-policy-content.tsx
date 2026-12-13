@@ -1,3 +1,4 @@
+import { Empty, EmptyHeader, EmptyTitle } from "@/shared/components/ui/empty";
 import { getCookiePolicy } from "@/app/actions/document-actions";
 import { io } from "next/cache";
 import ReactMarkdown from "react-markdown";
@@ -11,14 +12,18 @@ export default async function CookiePolicyContent() {
     policy = await getCookiePolicy();
   } catch {
     return (
-      <p className="mx-auto max-w-4xl px-4 py-8 text-center">
-        Este documento no está disponible. Prueba más tarde.
-      </p>
+      <Empty className="bg-card mx-auto my-8 w-[calc(100%-2rem)] max-w-4xl border border-dashed">
+        <EmptyHeader>
+          <EmptyTitle>
+            Este documento no está disponible. Prueba más tarde.
+          </EmptyTitle>
+        </EmptyHeader>
+      </Empty>
     );
   }
 
   return (
-    <article className="typeset typeset-docs mx-auto max-w-4xl px-4 py-8">
+    <article className="typeset typeset-docs content-section mx-auto my-8 w-[calc(100%-2rem)] max-w-4xl">
       <ReactMarkdown remarkPlugins={[remarkGfm]}>{policy}</ReactMarkdown>
     </article>
   );

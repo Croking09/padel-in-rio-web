@@ -10,7 +10,7 @@ import {
 
 export default function GeneralClassificationTableSkeleton() {
   return (
-    <div className="w-full md:w-xl rounded-xl overflow-hidden border">
+    <div className="w-full md:w-xl bg-card rounded-xl overflow-hidden border">
       <Table>
         <TableHeader>
           <TableRow>

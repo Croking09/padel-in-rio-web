@@ -1,5 +1,6 @@
 import { getGeneralClassification } from "@/app/actions/classification-actions";
 import GeneralClassificationTable from "@/features/league/components/clasificacion-general/general-table";
+import StandingsLegend from "@/features/league/components/standings-legend";
 import {
   Empty,
   EmptyHeader,
@@ -21,7 +22,12 @@ export default async function Page({
   return (
     <>
       <div className="flex flex-col items-center justify-center py-8 px-4 md:px-8 lg:px-24">
-        <h1 className="text-4xl font-bold">Clasificación General</h1>
+        <div className="flex items-center justify-center gap-1">
+          <h1 className="text-center text-3xl font-bold sm:text-4xl">
+            Clasificación General
+          </h1>
+          {data.length > 0 && <StandingsLegend />}
+        </div>
         <p className="text-muted-foreground">
           <span className="text-destructive">*</span> Solo se muestran jugadores
           que hayan jugado por lo menos un partido.
@@ -30,7 +36,7 @@ export default async function Page({
 
       <div className="flex justify-center pb-8 px-4 md:px-8 lg:px-24">
         {!data.length ? (
-          <Empty className="border-2 border-dashed">
+          <Empty className="bg-card border border-dashed">
             <EmptyHeader>
               <EmptyMedia variant="icon">
                 <SearchX />

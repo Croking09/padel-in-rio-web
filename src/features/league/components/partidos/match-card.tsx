@@ -52,7 +52,7 @@ export default function MatchCard({
   adminResults: Promise<Set<number> | null>;
 }) {
   return (
-    <Card className="bg-secondary p-4 gap-4">
+    <Card surface="inset" className="p-4 gap-4">
       <div className="grid grid-cols-2 gap-4">
         {match.players.map((player) => (
           <div key={player.id} className="flex flex-col">

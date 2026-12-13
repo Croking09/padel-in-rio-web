@@ -34,7 +34,7 @@ export default function Page({
   searchParams: Promise<{ error: string }>;
 }) {
   return (
-    <div className="flex min-h-[80dvh] w-full items-center justify-center">
+    <div className="flex min-h-[80dvh] w-full items-center justify-center px-4 py-8">
       <div className="w-full max-w-sm">
         <div className="flex flex-col gap-8">
           <Card>

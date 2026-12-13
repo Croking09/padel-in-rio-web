@@ -1,5 +1,6 @@
 "use client";
 
+import { Empty, EmptyHeader, EmptyTitle } from "@/shared/components/ui/empty";
 import { useMemo, useState } from "react";
 import TournamentItem from "@/features/tournaments/components/tournament-item";
 import {
@@ -34,7 +35,13 @@ export default function TournamentList({
   }, [page, tournaments]);
 
   if (tournaments.length === 0) {
-    return <p className="p-8 text-center">No hay torneos.</p>;
+    return (
+      <Empty className="bg-card m-4 border border-dashed">
+        <EmptyHeader>
+          <EmptyTitle>No hay torneos.</EmptyTitle>
+        </EmptyHeader>
+      </Empty>
+    );
   }
 
   return (

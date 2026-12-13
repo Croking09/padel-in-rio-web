@@ -39,7 +39,12 @@ export function AvatarMenu({ user }: { user: User }) {
     <DropdownMenu>
       <DropdownMenuTrigger
         render={
-          <Button variant="ghost" size="icon" className="rounded-full">
+          <Button
+            aria-label="Account menu"
+            variant="ghost"
+            size="icon"
+            className="rounded-full"
+          >
             <Avatar>
               <AvatarImage src={user.user_metadata.avatar_url} />
               <AvatarFallback>{getInitials(user)}</AvatarFallback>

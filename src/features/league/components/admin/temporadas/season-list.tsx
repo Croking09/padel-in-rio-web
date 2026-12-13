@@ -18,7 +18,7 @@ export default function SeasonList({
 }): ReactElement {
   if (seasons.length === 0) {
     return (
-      <Empty className="border-2 border-dashed">
+      <Empty className="bg-card border border-dashed">
         <EmptyHeader>
           <EmptyMedia>
             <CalendarDays />

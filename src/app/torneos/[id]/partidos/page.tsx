@@ -54,7 +54,7 @@ export default async function Page({
 
       <div className="mx-auto w-full px-4 pb-8 md:px-8 lg:px-24">
         {matches.length === 0 ? (
-          <Empty className="border-2 border-dashed">
+          <Empty className="bg-card border border-dashed">
             <EmptyHeader>
               <EmptyMedia variant="icon">
                 <Swords />

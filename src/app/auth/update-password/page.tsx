@@ -2,7 +2,7 @@ import { UpdatePasswordForm } from "@/features/auth/components/update-password-f
 
 export default function Page() {
   return (
-    <div className="flex w-full min-h-[80dvh] items-center justify-center">
+    <div className="flex w-full min-h-[80dvh] items-center justify-center px-4 py-8">
       <div className="w-full max-w-sm">
         <UpdatePasswordForm />
       </div>

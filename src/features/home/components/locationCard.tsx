@@ -11,15 +11,16 @@ interface LocationCardProps {
 
 export default function LocationCard({ onClose }: LocationCardProps) {
   return (
-    <Card className="relative w-80 bg-card/90 backdrop-blur-sm">
+    <Card surface="overlay" className="relative w-full sm:w-80">
       {onClose && (
         <Button
-          size="icon"
+          size="icon-sm"
+          aria-label="Close location details"
           variant="ghost"
           onClick={onClose}
-          className="absolute top-2 right-2 h-8 w-8 rounded-full text-muted-foreground hover:text-foreground"
+          className="absolute top-2 right-2 rounded-full"
         >
-          <X className="w-4 h-4" />
+          <X />
         </Button>
       )}
 

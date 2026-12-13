@@ -25,7 +25,7 @@ export default async function Page({
       </h1>
       <div className="max-w-4xl mx-auto pb-8 px-4">
         {!result.success ? (
-          <Empty className="border-2 border-dashed">
+          <Empty className="bg-card border border-dashed">
             <EmptyHeader>
               <EmptyMedia variant="icon">
                 <Scale />
@@ -38,7 +38,7 @@ export default async function Page({
             </EmptyHeader>
           </Empty>
         ) : (
-          <section className="typeset typeset-docs">
+          <section className="content-section typeset typeset-docs">
             <ReactMarkdown>{result.content}</ReactMarkdown>
           </section>
         )}

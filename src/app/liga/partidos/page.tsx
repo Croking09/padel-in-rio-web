@@ -60,7 +60,7 @@ export default async function Page({
         {confirmedMonths.length === 0 ? (
           <EmptyMonths />
         ) : matches.length === 0 ? (
-          <Empty className="border-2 border-dashed">
+          <Empty className="bg-card border border-dashed">
             <EmptyHeader>
               <EmptyMedia variant="icon">
                 <CalendarX2 />

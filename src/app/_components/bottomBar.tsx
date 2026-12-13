@@ -1,5 +1,6 @@
 "use client";
 
+import { Skeleton } from "@/shared/components/ui/skeleton";
 import { appRoutes } from "@/lib/app-routes";
 import { useEffect, useRef, useState, Suspense } from "react";
 import Link from "next/link";
@@ -106,7 +107,7 @@ function BottomTabBarContent() {
       <ul
         className={cn(
           "mx-auto flex max-w-sm items-center justify-around rounded-full",
-          "border bg-secondary/75 backdrop-blur-md px-2 py-2",
+          "border glass-navigation px-2 py-2",
         )}
       >
         {tabs.map(({ href, label, icon: Icon, match }) => {
@@ -141,7 +142,7 @@ export default function BottomTabBar() {
   return (
     <Suspense
       fallback={
-        <div className="fixed bottom-0 left-0 z-50 h-16 w-full animate-pulse border-t bg-card/70 backdrop-blur-sm md:hidden" />
+        <Skeleton className="fixed bottom-3 left-1/2 h-16 w-[calc(100%-2rem)] max-w-sm -translate-x-1/2 rounded-full md:hidden" />
       }
     >
       <BottomTabBarContent />
