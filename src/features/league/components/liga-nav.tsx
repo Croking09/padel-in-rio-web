@@ -27,7 +27,9 @@ export default function LigaNav() {
         { href: appRoutes.LEAGUE_RULES, label: "Reglamento" },
       ]}
     >
-      <Suspense fallback={<Skeleton className="h-8 w-40" />}>
+      <Suspense
+        fallback={<Skeleton className="h-9 w-40 max-w-full bg-background" />}
+      >
         <ActiveSeasonSelector />
       </Suspense>
     </SectionNav>

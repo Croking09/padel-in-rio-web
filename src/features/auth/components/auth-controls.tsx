@@ -1,4 +1,5 @@
 import { AvatarMenu } from "./avatar-menu";
+import { isAdmin } from "@/lib/auth/permissions";
 import AuthLinks from "./auth-links";
 import { authServerService } from "@/features/auth/service/auth-server-service";
 import { getAccountAvatar } from "@/features/auth/service/account-avatar";
@@ -12,5 +13,11 @@ export async function AuthControls({
   const user = await authServerService.getCurrentUser();
 
   if (!user) return <AuthLinks compact={compact} />;
-  return <AvatarMenu email={user.email} {...getAccountAvatar(user)} />;
+  return (
+    <AvatarMenu
+      admin={isAdmin(user)}
+      email={user.email}
+      {...getAccountAvatar(user)}
+    />
+  );
 }

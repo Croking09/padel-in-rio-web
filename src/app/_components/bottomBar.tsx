@@ -142,7 +142,22 @@ export default function BottomTabBar() {
   return (
     <Suspense
       fallback={
-        <Skeleton className="fixed bottom-3 left-1/2 h-16 w-[calc(100%-2rem)] max-w-sm -translate-x-1/2 rounded-full md:hidden" />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed bottom-0 left-0 z-50 w-full px-4 pb-[calc(2rem+env(safe-area-inset-bottom))] lg:hidden"
+        >
+          <div className="glass-navigation mx-auto flex max-w-sm rounded-full border p-2">
+            {tabs.map(({ href }) => (
+              <div
+                key={href}
+                className="flex flex-1 flex-col items-center gap-2 p-2"
+              >
+                <Skeleton className="size-5" />
+                <Skeleton className="h-4 w-full max-w-12" />
+              </div>
+            ))}
+          </div>
+        </div>
       }
     >
       <BottomTabBarContent />

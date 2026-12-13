@@ -132,6 +132,25 @@ export type Database = {
           },
         ];
       };
+      maintenance_routes: {
+        Row: {
+          enabled: boolean;
+          message: string;
+          path: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          enabled?: boolean;
+          message?: string;
+          path: string;
+        };
+        Update: {
+          enabled?: boolean;
+          message?: string;
+          path?: string;
+        };
+        Relationships: [];
+      };
       match_participants: {
         Row: {
           id: number;

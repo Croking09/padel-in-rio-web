@@ -6,8 +6,8 @@ export default function AuthControlsSkeleton({
   compact?: boolean;
 }) {
   return (
-    <div className="flex gap-2">
-      <Skeleton className="h-9 w-28 rounded-md" />
+    <div className="flex max-w-full gap-2">
+      <Skeleton className="h-9 w-32 max-w-full rounded-md" />
       {!compact && <Skeleton className="h-9 w-24 rounded-md" />}
     </div>
   );

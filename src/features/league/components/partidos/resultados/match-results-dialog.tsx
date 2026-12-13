@@ -11,7 +11,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/shared/components/ui/dialog";
-import { Skeleton } from "@/shared/components/ui/skeleton";
+import { SetCardSkeleton } from "../set-card-skeleton";
 import ResultsView from "./results-view";
 
 type ResultsState =
@@ -54,9 +54,9 @@ export default function MatchResultsDialog({
         >
           {results.status === "loading" && (
             <div className="grid gap-4 md:grid-cols-3">
-              <span className="sr-only">Loading match results</span>
+              <span className="sr-only">Cargando resultados del partido</span>
               {[1, 2, 3].map((set) => (
-                <Skeleton className="h-56" key={set} />
+                <SetCardSkeleton order={set} key={set} />
               ))}
             </div>
           )}
