@@ -30,6 +30,8 @@ const segments = {
 
 export const appRoutes = {
   HOME: "/",
+  MAINTENANCE: "/maintenance",
+  ADMIN_CONFIG: "/admin/config",
   COOKIE_POLICY: `/${segments.COOKIE_POLICY}`,
   ASSOCIATION: `/${segments.ASSOCIATION}`,
   TEAM: `/${segments.TEAM}`,

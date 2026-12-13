@@ -16,6 +16,14 @@ import { Separator } from "@/shared/components/ui/separator";
 import { AuthControls } from "@/features/auth/components/auth-controls";
 import { Suspense } from "react";
 import AuthControlsSkeleton from "@/features/auth/components/auth-controls-skeleton";
+import { listMaintenanceRoutes } from "@/features/maintenance/service/maintenance-service";
+import { AdminNotice } from "@/features/maintenance/components/admin-notice";
+import type { ReactElement } from "react";
+
+async function MaintenanceBanner(): Promise<ReactElement | null> {
+  const routes = await listMaintenanceRoutes();
+  return routes ? <AdminNotice routes={routes} /> : null;
+}
 
 export default function Header() {
   return (
@@ -62,6 +70,9 @@ export default function Header() {
           </Suspense>
         </div>
       </header>
+      <Suspense>
+        <MaintenanceBanner />
+      </Suspense>
     </>
   );
 }

@@ -16,16 +16,21 @@ import {
 } from "@/shared/components/ui/dropdown-menu";
 import { authClientService } from "@/features/auth/service/auth-client-service";
 import Image from "next/image";
+import Link from "next/link";
+import { Settings } from "lucide-react";
+import { appRoutes } from "@/lib/app-routes";
 import type { ReactElement } from "react";
 import { toast } from "sonner";
 
 type AvatarMenuProps = {
+  admin: boolean;
   email?: string;
   photoUrl?: string;
   fallbackUrl: string;
 };
 
 export function AvatarMenu({
+  admin,
   email,
   photoUrl,
   fallbackUrl,
@@ -35,7 +40,7 @@ export function AvatarMenu({
       <DropdownMenuTrigger
         render={
           <Button
-            aria-label="Account menu"
+            aria-label="Menú de usuario"
             variant="ghost"
             size="icon"
             className="rounded-full"
@@ -66,6 +71,14 @@ export function AvatarMenu({
           <DropdownMenuItem>{email}</DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
+        {admin && (
+          <>
+            <DropdownMenuItem render={<Link href={appRoutes.ADMIN_CONFIG} />}>
+              <Settings /> Configuración
+            </DropdownMenuItem>
+            <DropdownMenuSeparator />
+          </>
+        )}
         <DropdownMenuGroup>
           <DropdownMenuItem
             variant="destructive"

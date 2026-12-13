@@ -22,7 +22,7 @@ This application serves the Pádel in Río association in Riotorto. It manages m
 
 ## Language
 
-- Write all new and edited project content in English, including identifiers, comments, documentation, descriptions, user interface copy, error messages, emails, and Telegram bot messages.
+- Write all user-facing app copy in Spanish (Spain), including accessibility labels, notifications, and error messages. Keep identifiers, comments, technical documentation, emails, and Telegram bot messages in English.
 - Use English names for new routes. Preserve existing public URLs and other external contracts unless a migration is part of the task. Keep proper names such as Pádel in Río and Riotorto in their original form.
 
 ## Local work and repository ownership
