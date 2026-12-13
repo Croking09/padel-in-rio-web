@@ -77,7 +77,7 @@ Repository skills are installed under `.agents/skills/`. Read the relevant `SKIL
 - Use `kebab-case` for new application files, `PascalCase` for components and types, and `camelCase` for functions and variables. Follow Next.js conventions for special filenames and preserve existing names unless the task calls for a rename.
 - Give functions descriptive names that contain a verb and convey what they do, such as `calculateStandings`, `findMemberById`, or `isRegistrationOpen`. Keep names required by framework conventions or existing public contracts, and name React components after what they render.
 - Follow the prevailing style in application code. Use two spaces, double quotes, semicolons, and trailing commas in multiline structures. Match the local formatting when editing generated shadcn primitives.
-- Always format all new and edited code with Prettier before handing off changes.
+- Always format new and edited source files with `npx --yes prettier@3.6.2 --write <files>` before handing off changes. Run `npx --yes prettier@3.6.2 --check .` before committing to match CI. Fix formatting failures and repeat the check until it passes. Use `.prettierignore` to define the scope and keep the Prettier version in sync with CI.
 - Reuse the existing `date-fns` utilities and verify time zone behavior when it affects seasons, matches, or registration deadlines.
 - Use the existing transactional RPCs where applicable for multi-record operations involving results, assignments, or match generation. Preserve action return contracts and domain error handling.
 

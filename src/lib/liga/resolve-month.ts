@@ -59,7 +59,8 @@ export function resolveActiveMonth(
 }
 
 export interface ActiveMonthResult
-  extends ResolveActiveMonthResult, ActiveSeasonResult {
+  extends ResolveActiveMonthResult,
+    ActiveSeasonResult {
   months: MonthRow[];
 }
 
