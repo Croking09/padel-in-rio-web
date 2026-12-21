@@ -12,6 +12,7 @@ import { Skeleton } from "@/shared/components/ui/skeleton";
 
 async function MaintenanceSection(): Promise<ReactElement> {
   const routes = await listMaintenanceRoutes();
+
   return routes ? (
     <MaintenanceSettings routes={routes} />
   ) : (

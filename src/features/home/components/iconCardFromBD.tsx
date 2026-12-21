@@ -38,6 +38,7 @@ export default function IconCardFromBD(
     </Suspense>
   );
 }
+
 async function LoadedIconCard({
   type,
   icon,

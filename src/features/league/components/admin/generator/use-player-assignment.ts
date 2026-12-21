@@ -56,12 +56,15 @@ export function usePlayerAssignment(
       !canFit(groups[target].length, ids.length, flexible(target))
     )
       return;
+
     setAssignments((current) => {
       const next = new Map(current);
+
       for (const id of ids) {
         if (target === null) next.delete(id);
         else next.set(id, categories[target].id);
       }
+
       return next;
     });
     setSelected((current) =>

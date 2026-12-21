@@ -62,6 +62,7 @@ export default function ResultForm({
 
       if (!response.success) {
         toast.error(response.error);
+
         return;
       }
 

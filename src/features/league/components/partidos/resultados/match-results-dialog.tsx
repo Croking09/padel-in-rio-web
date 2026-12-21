@@ -27,7 +27,9 @@ export default function MatchResultsDialog({
 
   async function loadResults(): Promise<void> {
     if (results.status === "loading") return;
+
     setResults({ status: "loading" });
+
     try {
       const sets = await getMatchResults(matchId);
       setResults({ status: "ready", sets });

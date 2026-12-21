@@ -18,6 +18,7 @@ export async function getTournamentViewer(): Promise<TournamentViewer> {
       : [];
 
   const now = Date.now();
+
   return {
     now,
     today: tournamentDate.format(now),

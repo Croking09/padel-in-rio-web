@@ -13,6 +13,7 @@ function groupMatches(
   firstMatchday: number,
 ): Record<number, CategoryMatches[]> {
   const days: Record<number, CategoryMatches[]> = {};
+
   for (const match of matches) {
     const day = firstMatchday + match.matchday - 1;
     const categories = (days[day] ??= []);
@@ -22,6 +23,7 @@ function groupMatches(
     if (existing) existing.matches.push(match);
     else categories.push({ category: match.category, matches: [match] });
   }
+
   return days;
 }
 

@@ -33,6 +33,7 @@ export async function sendMessage(chat_id: number, text: string, extra?: any) {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body),
   });
+
   return res.json();
 }
 
@@ -69,6 +70,7 @@ const notAdminAnswer = "No tienes permiso para usar este comando";
 export async function requireAdmin(chatId: number): Promise<boolean> {
   if (!TELEGRAM_ADMINS.has(chatId)) {
     await sendMessage(chatId, notAdminAnswer);
+
     return false;
   }
 

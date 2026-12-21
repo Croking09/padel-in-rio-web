@@ -22,6 +22,7 @@ export function AuthFormSkeleton({
   const labels = login
     ? ["Email", "Contraseña"]
     : ["Email", "Contraseña", "Repite la contraseña"];
+
   return (
     <Card aria-busy="true">
       <CardHeader>

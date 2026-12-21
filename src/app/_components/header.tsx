@@ -22,6 +22,7 @@ import type { ReactElement } from "react";
 
 async function MaintenanceBanner(): Promise<ReactElement | null> {
   const routes = await listMaintenanceRoutes();
+
   return routes ? <AdminNotice routes={routes} /> : null;
 }
 

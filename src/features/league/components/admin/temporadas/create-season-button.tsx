@@ -28,11 +28,13 @@ function getNext12Months(startDate?: Date): { month: number; year: number }[] {
   const year = startDate.getFullYear();
 
   const result = [];
+
   for (let i = 0; i < 12; i++) {
     const m = ((month - 1 + i) % 12) + 1;
     const y = year + Math.floor((month - 1 + i) / 12);
     result.push({ month: m, year: y });
   }
+
   return result;
 }
 
@@ -60,6 +62,7 @@ export default function CreateSeasonButton() {
       } else {
         next.add(key);
       }
+
       return next;
     });
   };
@@ -97,6 +100,7 @@ export default function CreateSeasonButton() {
 
     if (!result.success) {
       toast.error(result.error);
+
       return;
     }
 
@@ -154,6 +158,7 @@ export default function CreateSeasonButton() {
               <div className="grid grid-cols-2 gap-x-4 gap-y-2 rounded-lg border border-border p-4">
                 {availableMonths.map((m) => {
                   const key = monthKey(m);
+
                   return (
                     <label
                       key={key}

@@ -12,7 +12,7 @@ import {
 import { CalendarX2 } from "lucide-react";
 import { EmptyState } from "@/shared/components/empty-state";
 import EmptyMonths from "@/features/league/components/empty-months";
-import { getActiveMonth } from "@/lib/liga/resolve-month";
+import { getActiveMonth } from "@/features/league/service/month-service";
 import { getMatchesByMonth } from "@/app/actions/match-actions";
 
 export default async function Page({

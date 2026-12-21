@@ -1,5 +1,7 @@
 import "server-only";
 
+import { cacheLife, cacheTag } from "next/cache";
+import type { Match } from "../types/match";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { monthService } from "@/features/league/service/month-service";
@@ -11,6 +13,16 @@ import type { MatchParticipantInsert } from "@/features/league/types/match-parti
 import { isPgError } from "@/lib/errors";
 
 const MATCHDAYS_PER_MONTH = 2;
+
+export async function getCachedMatchesByMonth(
+  monthId: number,
+): Promise<Match[]> {
+  "use cache";
+  cacheLife("days");
+  cacheTag("matches", "members");
+
+  return matchService.getMatchesByMonth(monthId);
+}
 
 export const matchService = {
   async getMatchesByMonth(monthId: number) {
@@ -42,6 +54,7 @@ export const matchService = {
         daysRequest,
       ]);
       if (error) throw error;
+
       const monthIndex = months.findIndex((m) => m.id === monthId);
       const matchdayOffset = Math.max(monthIndex, 0) * MATCHDAYS_PER_MONTH;
 
@@ -68,6 +81,7 @@ export const matchService = {
       .in("match_id", matchIds);
 
     if (error) throw error;
+
     return data.map((set) => set.match_id);
   },
 
@@ -158,6 +172,7 @@ export const matchService = {
       .eq("match_id", matchId);
 
     if (error) throw error;
+
     return data;
   },
 
@@ -182,6 +197,7 @@ export const matchService = {
           error: "No estás autorizado a registrar resultados.",
         };
       }
+
       return {
         success: false as const,
         error: "Error al registrar los resultados.",

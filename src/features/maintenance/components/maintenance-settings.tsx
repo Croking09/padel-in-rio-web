@@ -1,4 +1,5 @@
 "use client";
+
 import { useState, useTransition, type ReactElement } from "react";
 import { Pencil, Plus, Trash2, Wrench } from "lucide-react";
 import { toast } from "sonner";
@@ -37,14 +38,17 @@ export function MaintenanceSettings({
 }): ReactElement {
   const [editor, setEditor] = useState<Editor | null>(null);
   const [pending, startTransition] = useTransition();
+
   function submit(change: MaintenanceChange) {
     startTransition(async () => {
       try {
         const error = await updateMaintenance(change);
         if (error) {
           toast.error(error);
+
           return;
         }
+
         setEditor(null);
         toast.success("Configuración de mantenimiento actualizada.");
       } catch {
@@ -54,6 +58,7 @@ export function MaintenanceSettings({
       }
     });
   }
+
   return (
     <Card>
       <CardHeader>
@@ -151,8 +156,10 @@ export function MaintenanceSettings({
                 event.preventDefault();
                 if (editor.kind === "delete") {
                   submit({ kind: "delete", path: editor.route.path });
+
                   return;
                 }
+
                 const form = new FormData(event.currentTarget);
                 const path = String(form.get("path")).trim();
                 submit({

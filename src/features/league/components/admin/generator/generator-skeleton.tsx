@@ -8,6 +8,7 @@ import {
   CardAction,
 } from "@/shared/components/ui/card";
 import { capacity } from "./roster";
+
 export default function GeneratorSkeleton(): ReactElement {
   return (
     <div className="flex flex-col gap-6" aria-busy="true">

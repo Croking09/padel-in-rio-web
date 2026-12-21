@@ -3,7 +3,7 @@ import { appRoutes } from "@/lib/app-routes";
 import { NextResponse } from "next/server";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
-export async function GET(request: Request) {
+export async function GET(request: Request): Promise<NextResponse> {
   const { searchParams, origin } = new URL(request.url);
   const code = searchParams.get("code");
   const redirectTo = getRedirectPath(searchParams.get("redirectTo"));
@@ -18,6 +18,6 @@ export async function GET(request: Request) {
   }
 
   return NextResponse.redirect(
-    `${origin}${appRoutes.AUTH_LOGIN}?error=No se pudo completar el inicio de sesión`,
+    `${origin}${appRoutes.AUTH_LOGIN}?error=oauth&redirectTo=${encodeURIComponent(redirectTo)}`,
   );
 }

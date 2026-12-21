@@ -8,5 +8,6 @@ export function getRedirectPath(value: string | null): string {
     /[\r\n\t]/.test(value)
   )
     return appRoutes.HOME;
+
   return value;
 }

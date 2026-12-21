@@ -2,11 +2,12 @@ import { appRoutes } from "@/lib/app-routes";
 import { Suspense } from "react";
 import SectionNav from "@/shared/components/section-nav";
 import SeasonSelector from "@/features/league/components/season-selector";
-import { getActiveSeason } from "@/lib/liga/resolve-season";
+import { getActiveSeason } from "@/features/league/service/season-service";
 import { Skeleton } from "@/shared/components/ui/skeleton";
 
 async function ActiveSeasonSelector() {
   const { seasonId, seasons } = await getActiveSeason({});
+
   return <SeasonSelector seasons={seasons} currentSeasonId={seasonId} />;
 }
 

@@ -1,29 +1,17 @@
-# Check source code only. Keep directories traversable for nested files.
-*
-!*/
-!*.js
-!*.jsx
-!*.mjs
-!*.cjs
-!*.ts
-!*.tsx
-!*.mts
-!*.cts
-!*.css
-!*.html
+# Format application source only, including when invoked from the editor.
+/*
+!/src/
+/src/**
+!/src/**/
+!/src/**/*.js
+!/src/**/*.jsx
+!/src/**/*.mjs
+!/src/**/*.cjs
+!/src/**/*.ts
+!/src/**/*.tsx
+!/src/**/*.mts
+!/src/**/*.cts
+!/src/**/*.css
 
-# Installed skills, dependencies and tooling
-.agents/
-node_modules/
-.supabase/
-.vscode/
-.idea/
-
-# Generated files and build outputs
-next-env.d.ts
-.next/
-out/
-build/
-dist/
-coverage/
-.vercel/
+/src/lib/database.types.ts
+/src/shared/components/ui/

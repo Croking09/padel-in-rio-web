@@ -69,6 +69,7 @@ function BottomTabBarContent() {
 
       if (y < 0 || y > maxScroll) {
         ticking.current = false;
+
         return;
       }
 

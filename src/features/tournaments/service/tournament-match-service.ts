@@ -69,6 +69,7 @@ export const tournamentMatchService = {
       .order("scheduled_datetime");
 
     if (error) throw error;
+
     return data as TournamentMatchRow[];
   },
 

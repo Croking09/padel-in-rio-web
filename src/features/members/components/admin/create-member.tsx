@@ -26,6 +26,7 @@ export default function CreateMember() {
     e.preventDefault();
 
     if (isSubmitting) return;
+
     setIsSubmitting(true);
 
     try {
@@ -36,6 +37,7 @@ export default function CreateMember() {
 
       if (!result.success) {
         toast.error(result.error);
+
         return;
       }
 

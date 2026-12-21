@@ -21,6 +21,7 @@ export const matchGeneratorService = {
       memberService.getAll(),
     ]);
     if (error) throw error;
+
     return {
       categories,
       players: players.map(({ id, full_name, nickname }) => ({
@@ -83,6 +84,7 @@ export const matchGeneratorService = {
           error: "No estás autorizado a registrar partidos.",
         };
       }
+
       return {
         success: false as const,
         error: "Error al registrar los partidos.",

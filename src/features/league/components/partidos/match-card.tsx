@@ -32,6 +32,7 @@ async function AdminMatchLink({
   if (!resultIds) return null;
 
   const hasResults = resultIds.has(matchId);
+
   return (
     <Link
       href={appRoutes.adminLeagueMatchResults(matchId)}

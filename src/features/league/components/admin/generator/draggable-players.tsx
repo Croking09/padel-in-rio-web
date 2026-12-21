@@ -14,6 +14,7 @@ export function DraggablePlayers(item: PlayerDrag): ReactElement {
     }),
     [item],
   );
+
   return (
     <div
       ref={(node) => {

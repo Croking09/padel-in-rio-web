@@ -51,6 +51,7 @@ export default function AssignmentStep({
     noSpace,
     canConfirm,
   } = assignment;
+
   return (
     <DndProvider options={dragOptions}>
       <section

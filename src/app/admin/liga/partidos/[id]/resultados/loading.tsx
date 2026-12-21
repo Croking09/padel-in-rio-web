@@ -2,6 +2,7 @@ import type { ReactElement } from "react";
 import { Skeleton } from "@/shared/components/ui/skeleton";
 import { Card } from "@/shared/components/ui/card";
 import { SetCardSkeleton } from "@/features/league/components/partidos/set-card-skeleton";
+
 export default function Loading(): ReactElement {
   return (
     <>

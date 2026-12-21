@@ -25,6 +25,7 @@ export function CategoryTable({ data, isLast }: Props) {
   const sorted = [...data.classification].sort((a, b) => {
     if (b.points !== a.points) return b.points - a.points;
     if (b.diff !== a.diff) return b.diff - a.diff;
+
     return b.games_for - a.games_for;
   });
 

@@ -54,6 +54,20 @@ Web application for the **Pádel in Río** association, built with Next.js and S
 | `SUPABASE_SERVICE_KEY` | Service role key, with full access and no RLS restrictions. Should only be used on the server (API routes / server actions). |
 | `SUPABASE_AUTH_GOOGLE_CLIENT_ID` | Client ID of the Google OAuth app configured for social login. |
 | `SUPABASE_AUTH_GOOGLE_SECRET` | Client secret associated with the Client ID above. |
+| `AUTH_RECOVERY_SECRET` | Server-only signing key for password recovery. Generate a separate key per environment and share it across instances of that environment. |
+
+### Email verification and password recovery
+
+1. Generate a fresh secret with `node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"`. Set `AUTH_RECOVERY_SECRET` in the server environment before deploying. Never use a public prefix. Rotating this key invalidates pending password forms.
+2. In Supabase Auth, enable email confirmations and use six-digit email OTPs. The local project sets a one-hour expiry. The UI waits 60 seconds before offering a resend. Supabase enforces its own rate limits.
+3. Coordinate the deployment with the email template update. Use [confirmation.html](supabase/templates/confirmation.html) for **Confirm signup** and [recovery.html](supabase/templates/recovery.html) for **Reset password**. Both must include `{{ .Token }}`. If an email hook renders messages, update that renderer too. Local configuration does not update hosted templates. Ask users with an old recovery link to request a fresh code.
+4. Verify the production site URL and Google callback allowlist. Keep the existing OAuth callback at `/auth/callback`. OTP recovery needs no new redirect URL or database migration.
+
+Read the email on any device and enter the code in the app where you requested it.
+
+The recovery form requires a signed, HTTP-only cookie bound to the verified user and Supabase session for ten minutes. The server checks it again on submission and clears it after success. This gate applies to the app's recovery form. Supabase still enforces its own authenticated password update policy.
+
+After changing local email templates, restart the Supabase CLI stack with `npx supabase stop` followed by `npx supabase start`. Open [Mailpit](http://localhost:54324) to read local emails.
 
 ### 🗺️ Google Maps
 
@@ -118,8 +132,20 @@ padel-in-rio-web/
 | `npm run build` | 📦 Generates the production build. |
 | `npm run start` | ▶️ Serves the production build generated with `build`. |
 | `npm run lint` | 🧹 Runs the linter over the codebase. |
+| `npm run lint:fix` | Applies ESLint layout fixes under `src/`. |
+| `npm run format` | Applies ESLint layout fixes, then runs Prettier on application source. |
+| `npm run format:check` | Checks ESLint and Prettier under `src/` without writing files. |
 | `npm run typecheck` | ✅ Runs type checking. |
 | `npm run supabase:start` | 🐳 Starts the local Supabase stack. |
 | `npm run update-types` | 🔄 Updates `src/lib/database.types.ts` based on the DB schema. |
 | `npm run db:reset` | ♻️ Resets the DB to the migrations and updates types. |
-| `npm run tunnel` | 🌐 Starts the HTTPS tunnel and configures the Telegram webhook. |
+
+## Application formatting
+
+CI checks linting with ESLint, types with TypeScript and formatting with Prettier.
+
+Run `npm run format` to format the application and `npm run format:check` to verify it. Formatting covers JavaScript, TypeScript, JSX, TSX and CSS under `src/`. Generated database types and shadcn primitives in `src/shared/components/ui/` are excluded. Documentation, skills and tooling outside `src/` are also outside this scope. Run `npm run lint` for repository-wide linting.
+
+Place module directives such as `"use client";` or `"use server";` and the `import "server-only";` marker on the first line of their respective files. Leave one blank line below the header. ESLint flags misplaced headers for manual correction. It preserves import order and adds spacing after imports and between declarations. Use blank lines to separate logical steps within functions.
+
+In VS Code, install ESLint (`dbaeumer.vscode-eslint`) and Prettier (`esbenp.prettier-vscode`). The workspace enables Prettier on save for supported source languages and ESLint Stylistic fixes on explicit saves.

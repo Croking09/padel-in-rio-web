@@ -12,6 +12,7 @@ export function getAccountAvatar(user: User): {
 } {
   const photoUrl: unknown = user.user_metadata.avatar_url;
   const seed = user.email?.trim().toLowerCase() || user.id;
+
   return {
     photoUrl: typeof photoUrl === "string" ? photoUrl : undefined,
     fallbackUrl: new Avatar(gazeStyle, { seed }).toDataUri(),

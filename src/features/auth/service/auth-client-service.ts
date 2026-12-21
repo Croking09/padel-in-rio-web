@@ -1,15 +1,14 @@
 import { appRoutes } from "@/lib/app-routes";
-import { PasswordsDontMatchError } from "@/lib/auth/auth-flows-error";
 import { createSupabaseBrowserClient } from "@/lib/supabase/browser";
 
 export const authClientService = {
-  async logout() {
+  async logout(): Promise<void> {
     const supabase = createSupabaseBrowserClient();
-    const { error } = await supabase.auth.signOut();
+    const { error } = await supabase.auth.signOut({ scope: "local" });
     if (error) throw error;
   },
 
-  async loginWithEmail(email: string, password: string) {
+  async loginWithEmail(email: string, password: string): Promise<void> {
     const supabase = createSupabaseBrowserClient();
     const { error } = await supabase.auth.signInWithPassword({
       email,
@@ -18,7 +17,7 @@ export const authClientService = {
     if (error) throw error;
   },
 
-  async loginWithGoogle(redirectTo: string) {
+  async loginWithGoogle(redirectTo: string): Promise<void> {
     const supabase = createSupabaseBrowserClient();
     const { error } = await supabase.auth.signInWithOAuth({
       provider: "google",
@@ -31,17 +30,9 @@ export const authClientService = {
     if (error) throw error;
   },
 
-  async signUpWithEmail(
-    email: string,
-    password: string,
-    repeatPassword: string,
-  ) {
-    if (password !== repeatPassword) {
-      throw new PasswordsDontMatchError();
-    }
-
+  async signUpWithEmail(email: string, password: string): Promise<boolean> {
     const supabase = createSupabaseBrowserClient();
-    const { error } = await supabase.auth.signUp({
+    const { data, error } = await supabase.auth.signUp({
       email,
       password,
       options: {
@@ -49,31 +40,31 @@ export const authClientService = {
       },
     });
     if (error) throw error;
+
+    return !!data.session;
   },
 
-  async signUpWithGoogle() {
-    const supabase = createSupabaseBrowserClient();
-    const { error } = await supabase.auth.signInWithOAuth({
-      provider: "google",
-      options: {
-        redirectTo: `${window.location.origin}${appRoutes.AUTH_CALLBACK}`,
-      },
+  async resendSignup(email: string): Promise<void> {
+    const { error } = await createSupabaseBrowserClient().auth.resend({
+      type: "signup",
+      email,
     });
     if (error) throw error;
   },
 
-  async resetPassword(email: string) {
-    const supabase = createSupabaseBrowserClient();
-    // The url which will be included in the email. This URL needs to be configured in your redirect URLs in the Supabase dashboard at https://supabase.com/dashboard/project/_/auth/url-configuration
-    const { error } = await supabase.auth.resetPasswordForEmail(email, {
-      redirectTo: `${window.location.origin}${appRoutes.AUTH_UPDATE_PASSWORD}`,
+  async verifySignup(email: string, token: string): Promise<void> {
+    const { data, error } = await createSupabaseBrowserClient().auth.verifyOtp({
+      type: "email",
+      email,
+      token,
     });
     if (error) throw error;
+    if (!data.session) throw new Error("Missing session");
   },
 
-  async updatePassword(newPassword: string) {
-    const supabase = createSupabaseBrowserClient();
-    const { error } = await supabase.auth.updateUser({ password: newPassword });
-    if (error) throw error;
+  async resetPassword(email: string): Promise<void> {
+    const { error } =
+      await createSupabaseBrowserClient().auth.resetPasswordForEmail(email);
+    if (error && error.code !== "user_not_found") throw error;
   },
 };

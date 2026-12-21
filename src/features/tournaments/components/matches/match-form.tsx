@@ -125,6 +125,7 @@ export default function MatchForm({
 
       if (!result.success) {
         toast.error(result.error ?? "Ha ocurrido un error");
+
         return;
       }
 

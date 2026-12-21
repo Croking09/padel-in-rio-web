@@ -17,6 +17,7 @@ export const tournamentService = {
       .select("*", { count: "exact", head: true });
 
     if (error) throw error;
+
     return count;
   },
 
@@ -29,6 +30,7 @@ export const tournamentService = {
         .order("start_date", { ascending: false });
 
       if (error) throw error;
+
       return data.map((tournament) => ({
         ...tournament,
         imageUrl: tournament.img_path
@@ -51,6 +53,7 @@ export const tournamentService = {
         .single();
 
       if (error) throw error;
+
       return data;
     } catch {
       return null;
@@ -77,6 +80,7 @@ export const tournamentService = {
 
     if (!name || !start_date || !end_date || !inscription_end_date) {
       await rollbackImage();
+
       return { success: false as const, error: "Faltan campos obligatorios." };
     }
 
@@ -86,6 +90,7 @@ export const tournamentService = {
 
     if (inscriptionEnd >= start) {
       await rollbackImage();
+
       return {
         success: false as const,
         error:
@@ -95,6 +100,7 @@ export const tournamentService = {
 
     if (start >= end) {
       await rollbackImage();
+
       return {
         success: false as const,
         error: "La fecha de inicio debe ser anterior a la fecha de fin.",
@@ -122,6 +128,7 @@ export const tournamentService = {
           error: "No estás autorizado a crear torneos.",
         };
       }
+
       return {
         success: false as const,
         error: "Error al crear el torneo. Verifica los datos.",
@@ -151,6 +158,7 @@ export const tournamentService = {
           error: "No estás autorizado a eliminar el torneo.",
         };
       }
+
       return {
         success: false as const,
         error: "Hubo un error al eliminar el torneo.",

@@ -8,11 +8,13 @@ export default async function CookiePolicyContent() {
   await io();
 
   let policy: string | undefined;
+
   try {
     policy = await getCookiePolicy();
   } catch {
     policy = undefined;
   }
+
   if (!policy?.trim()) {
     return (
       <div className="mx-auto my-8 max-w-4xl px-4">

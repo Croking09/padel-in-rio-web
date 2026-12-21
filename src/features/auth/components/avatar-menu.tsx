@@ -82,9 +82,9 @@ export function AvatarMenu({
         <DropdownMenuGroup>
           <DropdownMenuItem
             variant="destructive"
-            onClick={() => {
+            onClick={async (): Promise<void> => {
               try {
-                authClientService.logout();
+                await authClientService.logout();
               } catch {
                 toast.error("Ha ocurrido un error al cerrar sesión.");
               }

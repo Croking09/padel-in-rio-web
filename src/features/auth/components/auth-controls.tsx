@@ -13,6 +13,7 @@ export async function AuthControls({
   const user = await authServerService.getCurrentUser();
 
   if (!user) return <AuthLinks compact={compact} />;
+
   return (
     <AvatarMenu
       admin={isAdmin(user)}

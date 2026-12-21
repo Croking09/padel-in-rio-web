@@ -2,6 +2,7 @@ import type { ReactElement } from "react";
 import { Skeleton } from "@/shared/components/ui/skeleton";
 import { Card, CardHeader, CardContent } from "@/shared/components/ui/card";
 import { StandingsTableSkeleton } from "../standings-table-skeleton";
+
 export default function CategoryTableSkeleton(): ReactElement {
   return (
     <Card className="overflow-hidden py-0 gap-0">

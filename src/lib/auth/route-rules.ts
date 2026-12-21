@@ -13,6 +13,7 @@ export function isBypassPath(pathname: string): boolean {
   if (BYPASS_PREFIXES.some((prefix) => pathname.startsWith(prefix))) {
     return true;
   }
+
   // PDFs públicos de la asociación
   return (
     pathname.startsWith(`${appRoutes.ASSOCIATION}/`) &&

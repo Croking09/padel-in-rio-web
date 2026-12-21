@@ -15,6 +15,7 @@ export const STATUS_CONFIG: Record<MonthStatus, { className: string }> = {
 
 export default function MonthPill({ month }: { month: MonthRow }) {
   const cfg = STATUS_CONFIG[month.status];
+
   return (
     <div
       className={cn(

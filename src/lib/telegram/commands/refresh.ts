@@ -13,6 +13,7 @@ export async function refreshCommand(chatId: number, message: string) {
       chatId,
       "❌ Debes indicar la ruta que quieres refrescar.\n\nEjemplo:\n/refresh /liga",
     );
+
     return;
   }
 
@@ -21,6 +22,7 @@ export async function refreshCommand(chatId: number, message: string) {
       chatId,
       "❌ La ruta debe comenzar por '/'.\n\nEjemplo:\n/refresh /liga",
     );
+
     return;
   }
 

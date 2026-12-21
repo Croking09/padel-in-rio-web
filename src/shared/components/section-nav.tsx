@@ -23,6 +23,7 @@ function SectionLinks({ links }: { links: SectionLink[] }) {
 
 async function AdminSectionLinks({ links }: { links: SectionLink[] }) {
   const user = await authServerService.getCurrentUser();
+
   return isAdmin(user) ? <SectionLinks links={links} /> : null;
 }
 

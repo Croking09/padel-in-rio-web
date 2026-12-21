@@ -8,10 +8,12 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
+    "lint:fix": "eslint src --fix --fix-type layout",
+    "format": "npm run lint:fix && prettier --write src",
+    "format:check": "eslint src && prettier --check src",
     "typecheck": "tsc --noEmit",
     "update-types": "supabase gen types --lang typescript > src/lib/database.types.ts",
-    "db:reset": "supabase db reset && npm run update-types",
-    "tunnel": "node tunnel.mjs"
+    "db:reset": "supabase db reset && npm run update-types"
   },
   "dependencies": {
     "@base-ui/react": "^1.6.0",
@@ -46,6 +48,7 @@
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
+    "@stylistic/eslint-plugin": "5.10.0",
     "@tailwindcss/postcss": "^4.1.18",
     "@types/node": "^26.6.11",
     "@types/react": "^19",
@@ -54,7 +57,7 @@
     "eslint-config-next": "15.3.1",
     "eslint-config-prettier": "^10.1.8",
     "postcss": "^8.5.6",
-    "qrcode-terminal": "^0.12.0",
+    "prettier": "3.6.2",
     "shadcn": "^4.13.0",
     "supabase": "^3.5.0",
     "tailwindcss": "^4.1.18",

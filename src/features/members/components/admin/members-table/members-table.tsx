@@ -26,6 +26,7 @@ export default function MembersTable({
       globalFilterFn={(member: MemberRow, search) => {
         const fullName = member.full_name?.toLowerCase() ?? "";
         const nickname = member.nickname?.toLowerCase() ?? "";
+
         return fullName.includes(search) || nickname.includes(search);
       }}
       toolbarActions={<CreateMember />}

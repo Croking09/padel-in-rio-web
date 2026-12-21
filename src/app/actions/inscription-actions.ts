@@ -10,6 +10,7 @@ export async function registerToTournament(
 ) {
   const result = await inscriptionService.create(data, categoriesNeeded);
   if (result.success) updateTag("inscriptions");
+
   return result;
 }
 
@@ -21,6 +22,7 @@ export async function getInscriptionsByTournament(tournamentId: number) {
   "use cache";
   cacheLife("days");
   cacheTag("inscriptions");
+
   return inscriptionService.getByTournament(tournamentId);
 }
 
@@ -33,6 +35,7 @@ export async function toggleInscriptions(
     updateTag("tournaments");
     updateTag("inscriptions");
   }
+
   return result;
 }
 

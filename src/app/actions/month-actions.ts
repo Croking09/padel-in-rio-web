@@ -1,18 +1,19 @@
 "use server";
 
-import { monthService } from "@/features/league/service/month-service";
+import {
+  monthService,
+  getCachedMonthsBySeason,
+} from "@/features/league/service/month-service";
 import { cacheLife, cacheTag } from "next/cache";
 
 export async function getMonthsBySeason(seasonId: number) {
-  "use cache";
-  cacheLife("days");
-  cacheTag("months");
-  return monthService.getBySeason(seasonId);
+  return getCachedMonthsBySeason(seasonId);
 }
 
 export async function getMonthByDate(month: number, year: number) {
   "use cache";
   cacheLife("days");
   cacheTag("months");
+
   return monthService.getByMonthAndYear(month, year);
 }

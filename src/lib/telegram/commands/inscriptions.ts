@@ -52,6 +52,7 @@ export async function inscriptionsCommand(chatId: number) {
 
   if (!result.success) {
     await sendMessage(chatId, `❌ ${result.error}`);
+
     return;
   }
 
@@ -59,6 +60,7 @@ export async function inscriptionsCommand(chatId: number) {
 
   if (!inscriptions?.length) {
     await sendMessage(chatId, "No hay inscripciones actualmente.");
+
     return;
   }
 

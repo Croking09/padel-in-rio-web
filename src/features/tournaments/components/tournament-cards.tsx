@@ -8,5 +8,6 @@ export default async function TournamentCards({
   viewer: Promise<TournamentViewer>;
 }) {
   const tournaments = await getTournaments();
+
   return <TournamentList tournaments={tournaments} viewer={viewer} />;
 }

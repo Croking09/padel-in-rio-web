@@ -5,14 +5,15 @@ import type {
   SetInsert,
   SetWithParticipation,
 } from "@/features/league/types/set";
-import { matchService } from "@/features/league/service/match-service";
+import {
+  getCachedMatchesByMonth,
+  matchService,
+} from "@/features/league/service/match-service";
+import type { Match } from "@/features/league/types/match";
 import { cacheLife, cacheTag, updateTag } from "next/cache";
 
-export async function getMatchesByMonth(monthId: number) {
-  "use cache";
-  cacheLife("days");
-  cacheTag("matches", "members");
-  return matchService.getMatchesByMonth(monthId);
+export async function getMatchesByMonth(monthId: number): Promise<Match[]> {
+  return getCachedMatchesByMonth(monthId);
 }
 
 // Returns a list of match_id that have results registered
@@ -20,6 +21,7 @@ export async function getMatchesWithResults(matchIds: number[]) {
   "use cache";
   cacheLife("days");
   cacheTag("match-results");
+
   return matchService.getMatchesWithResults(matchIds);
 }
 
@@ -30,8 +32,10 @@ export async function getMatchResults(
   if (!Number.isSafeInteger(matchId) || matchId < 1) {
     throw new Error("Invalid match ID.");
   }
+
   cacheLife("days");
   cacheTag("match-results", "members");
+
   return matchService.getMatchResults(matchId);
 }
 
@@ -39,6 +43,7 @@ export async function getMatchParticipants(matchId: number) {
   "use cache";
   cacheLife("days");
   cacheTag("match-participants", "members");
+
   return matchService.getParticipantsByMatch(matchId);
 }
 
