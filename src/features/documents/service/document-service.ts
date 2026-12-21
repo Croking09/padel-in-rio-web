@@ -8,6 +8,7 @@ async function downloadDocument(path: string): Promise<string> {
     .from("documents")
     .download(path);
   if (error) throw error;
+
   return data.text();
 }
 

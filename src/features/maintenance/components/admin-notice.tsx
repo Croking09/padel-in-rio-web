@@ -1,4 +1,5 @@
 "use client";
+
 import { usePathname } from "next/navigation";
 import type { ReactElement } from "react";
 import { findMaintenanceRoute } from "../routes";
@@ -12,6 +13,7 @@ export function AdminNotice({
   const path = usePathname();
   if (path.startsWith("/admin") || !findMaintenanceRoute(routes, path))
     return null;
+
   return (
     <p
       role="status"

@@ -17,6 +17,7 @@ export default async function Page({
   const { id: rawId } = await params;
   const id = Number(rawId);
   if (!Number.isSafeInteger(id) || id < 1) notFound();
+
   const [tournament, matches, user] = await Promise.all([
     getTournamentById(id),
     getMatchesByTournament(id),

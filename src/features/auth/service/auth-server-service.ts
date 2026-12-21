@@ -15,6 +15,7 @@ export const authServerService = {
     } = await supabase.auth.getUser();
 
     if (error || !user) return null;
+
     return user;
   }),
 };

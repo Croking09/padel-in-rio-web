@@ -27,6 +27,7 @@ export function EmptyState({
   action,
 }: EmptyStateProps): ReactElement {
   const compact = variant !== "default";
+
   return (
     <Empty
       className={cn(

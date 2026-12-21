@@ -7,7 +7,7 @@ import { CalendarX, Check, Users, Layers } from "lucide-react";
 import { matchGeneratorService } from "@/features/league/service/match-generator-service";
 import Generator from "@/features/league/components/admin/generator/generator";
 import MonthSelector from "@/features/league/components/month-selector";
-import { getActiveMonth } from "@/lib/liga/resolve-month";
+import { getActiveMonth } from "@/features/league/service/month-service";
 import { appRoutes } from "@/lib/app-routes";
 import { buttonVariants } from "@/shared/components/ui/button";
 import { EmptyState } from "@/shared/components/empty-state";
@@ -67,6 +67,7 @@ export default async function GeneratorPage({
   );
   const index = months.findIndex((month) => month.id === selectedId);
   const month = months[index];
+
   return (
     <div className="flex flex-col gap-6 px-4 py-8 md:px-8 lg:px-24">
       <header className="flex flex-col items-center gap-4 md:grid md:grid-cols-[1fr_auto_1fr]">

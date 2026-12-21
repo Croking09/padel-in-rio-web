@@ -2,7 +2,7 @@ import { getGeneralClassification } from "@/app/actions/classification-actions";
 import GeneralClassificationTable from "@/features/league/components/clasificacion-general/general-table";
 import StandingsLegend from "@/features/league/components/standings-legend";
 import { EmptyState } from "@/shared/components/empty-state";
-import { getActiveSeason } from "@/lib/liga/resolve-season";
+import { getActiveSeason } from "@/features/league/service/season-service";
 import { SearchX } from "lucide-react";
 
 export default async function Page({

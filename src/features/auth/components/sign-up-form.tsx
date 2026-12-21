@@ -14,148 +14,74 @@ import {
   FieldDescription,
   FieldError,
   FieldGroup,
+  FieldLabel,
   FieldSeparator,
 } from "@/shared/components/ui/field";
-import { FieldLabel } from "@/shared/components/ui/field";
 import { Input } from "@/shared/components/ui/input";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import {
-  AuthError,
-  AuthWeakPasswordError,
-  isAuthApiError,
-} from "@supabase/supabase-js";
+import type { ReactElement, FormEvent } from "react";
 import { Google } from "@/shared/components/icons";
 import {
-  formatWeakPasswordReasons,
-  PasswordsDontMatchError,
-} from "@/lib/auth/auth-flows-error";
+  getAuthErrors,
+  validatePasswords,
+  type AuthErrors,
+} from "@/features/auth/utils/auth-flows-error";
 import { authClientService } from "@/features/auth/service/auth-client-service";
-import { PasswordInput } from "./password-input";
+import { savePendingCode } from "../service/pending-code";
+import { NewPasswordFields } from "./new-password-fields";
 
-type FieldErrors = {
-  root?: string;
-  email?: string;
-  password?: string;
-  repeatPassword?: string;
-};
-
-function getSignUpFieldErrors(error: unknown): FieldErrors {
-  if (isAuthApiError(error)) {
-    return {
-      root: "No se pudo conectar. Revisa tu conexión e inténtalo de nuevo.",
-    };
-  }
-
-  const authError = error as AuthError;
-
-  switch (authError.code) {
-    case "email_exists":
-    case "user_already_exists":
-      return {
-        email: "Este correo ya está registrado. Intenta iniciar sesión.",
-      };
-
-    case "email_address_invalid":
-      return { email: "Ese formato de correo no es válido." };
-
-    case "over_email_send_rate_limit":
-      return {
-        email:
-          "Se han enviado demasiados correos a esta dirección. Espera unos minutos.",
-      };
-
-    case "weak_password": {
-      const reasons = (error as AuthWeakPasswordError).reasons;
-      return {
-        password: reasons?.length
-          ? `La contraseña ${formatWeakPasswordReasons(reasons)}.`
-          : "La contraseña no cumple los requisitos mínimos de seguridad.",
-      };
-    }
-
-    case "over_request_rate_limit":
-      return {
-        root: "Demasiados intentos. Espera un momento antes de volver a intentarlo.",
-      };
-
-    case "signup_disabled":
-    case "email_provider_disabled":
-      return {
-        root: "El registro con email no está disponible en este momento.",
-      };
-
-    case "captcha_failed":
-      return {
-        root: "No se pudo verificar el captcha. Recarga la página e inténtalo de nuevo.",
-      };
-
-    case "validation_failed":
-      return { root: "Revisa los datos introducidos e inténtalo de nuevo." };
-
-    default:
-      return { root: "Ha ocurrido un error. Inténtalo de nuevo." };
-  }
-}
-
-function getGoogleSignInErrorMessage(error: unknown): string {
-  if (!isAuthApiError(error)) {
-    return "No se pudo conectar. Revisa tu conexión e inténtalo de nuevo.";
-  }
-
-  const authError = error as AuthError;
-
-  switch (authError.code) {
-    case "provider_disabled":
-    case "oauth_provider_not_supported":
-      return "El inicio de sesión con Google no está disponible en este momento.";
-    case "over_request_rate_limit":
-      return "Demasiados intentos. Espera un momento antes de volver a intentarlo.";
-    default:
-      return "No se pudo iniciar sesión con Google. Inténtalo de nuevo.";
-  }
-}
-
-export function SignUpForm() {
+export function SignUpForm(): ReactElement {
   const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [repeatPassword, setRepeatPassword] = useState("");
-  const [showPassword, setShowPassword] = useState(false);
-  const [errors, setErrors] = useState<FieldErrors>({});
+  const [errors, setErrors] = useState<AuthErrors>({});
   const [isLoading, setIsLoading] = useState(false);
   const [isGoogleLoading, setIsGoogleLoading] = useState(false);
   const router = useRouter();
 
-  const handleSignUp = async (e: React.FormEvent) => {
+  const handleSignUp = async (e: FormEvent<HTMLFormElement>): Promise<void> => {
     e.preventDefault();
+    if (isLoading || isGoogleLoading) return;
+
+    const form: FormData = new FormData(e.currentTarget);
+    const password: string = String(form.get("password") ?? "");
+    const invalid: AuthErrors | null = validatePasswords(
+      password,
+      String(form.get("repeatPassword") ?? ""),
+    );
+    if (invalid) {
+      setErrors(invalid);
+
+      return;
+    }
+
     setIsLoading(true);
     setErrors({});
 
     try {
-      await authClientService.signUpWithEmail(email, password, repeatPassword);
+      if (await authClientService.signUpWithEmail(email.trim(), password)) {
+        router.replace(appRoutes.HOME);
 
-      sessionStorage.setItem("pendingEmail", email);
+        return;
+      }
+
+      savePendingCode("signup", email.trim());
       router.push(appRoutes.AUTH_SIGN_UP_SUCCESS);
     } catch (error) {
-      if (error instanceof PasswordsDontMatchError) {
-        setErrors({ repeatPassword: error.message });
-      } else {
-        setErrors(getSignUpFieldErrors(error));
-      }
+      setErrors(getAuthErrors(error));
     } finally {
       setIsLoading(false);
     }
   };
 
-  const handleGoogleSignUp = async () => {
+  const handleGoogleSignUp = async (): Promise<void> => {
     setErrors({});
     setIsGoogleLoading(true);
 
     try {
-      await authClientService.signUpWithGoogle();
+      await authClientService.loginWithGoogle(appRoutes.HOME);
     } catch (error) {
-      setErrors({ root: getGoogleSignInErrorMessage(error) });
+      setErrors(getAuthErrors(error));
       setIsGoogleLoading(false);
     }
   };
@@ -190,6 +116,7 @@ export function SignUpForm() {
                 <Input
                   id="email"
                   type="email"
+                  autoComplete="email"
                   placeholder="email@ejemplo.com"
                   required
                   aria-invalid={!!errors.email}
@@ -199,53 +126,14 @@ export function SignUpForm() {
                 {errors.email && <FieldError>{errors.email}</FieldError>}
               </Field>
 
-              <Field data-invalid={!!errors.password}>
-                <FieldLabel htmlFor="password">Contraseña</FieldLabel>
-
-                <PasswordInput
-                  id="password"
-                  required
-                  aria-invalid={!!errors.password}
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  visible={showPassword}
-                  onToggle={() => setShowPassword((v) => !v)}
-                />
-
-                {errors.password ? (
-                  <FieldError>{errors.password}</FieldError>
-                ) : (
-                  <FieldDescription>Mínimo 6 caracteres.</FieldDescription>
-                )}
-              </Field>
-
-              <Field data-invalid={!!errors.repeatPassword}>
-                <FieldLabel htmlFor="repeat-password">
-                  Repite la contraseña
-                </FieldLabel>
-
-                <PasswordInput
-                  id="repeat-password"
-                  required
-                  aria-invalid={!!errors.repeatPassword}
-                  value={repeatPassword}
-                  onChange={(e) => setRepeatPassword(e.target.value)}
-                  visible={showPassword}
-                  onToggle={() => setShowPassword((v) => !v)}
-                />
-
-                {errors.repeatPassword && (
-                  <FieldError>{errors.repeatPassword}</FieldError>
-                )}
-              </Field>
-
+              <NewPasswordFields errors={errors} />
               {errors.root && (
                 <FieldError className="text-center">{errors.root}</FieldError>
               )}
 
               <Field>
-                <Button type="submit" disabled={isLoading}>
-                  {isLoading ? "Creando una cuenta..." : "Regístrarse"}
+                <Button type="submit" disabled={isLoading || isGoogleLoading}>
+                  {isLoading ? "Creando una cuenta..." : "Registrarse"}
                 </Button>
                 <FieldDescription className="text-center">
                   ¿Ya tienes cuenta?{" "}

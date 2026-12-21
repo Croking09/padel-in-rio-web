@@ -25,7 +25,7 @@ import {
 import { ChevronDown } from "lucide-react";
 import { MemberRow, Player } from "@/features/members/types/member";
 import { registerMatchResults } from "@/app/actions/match-actions";
-import { getMatchSetCombos } from "@/lib/liga/match";
+import { getMatchSetCombos } from "@/features/league/utils/match";
 
 export default function ResultsForm({
   matchId,
@@ -53,6 +53,7 @@ export default function ResultsForm({
   if (players.length !== 4) {
     redirect(appRoutes.LEAGUE_MATCHES);
   }
+
   const setPairings = getMatchSetCombos(players);
 
   function updateSetScore(
@@ -93,6 +94,7 @@ export default function ResultsForm({
   async function handleSubmit() {
     if (setScores.some((set) => set.pair1 === "" || set.pair2 === "")) {
       toast.error("No se han introducido todos los resultados");
+
       return;
     }
 
@@ -104,6 +106,7 @@ export default function ResultsForm({
       toast.error(
         "Debes seleccionar un sustituto para todos los jugadores ausentes",
       );
+
       return;
     }
 
@@ -209,6 +212,7 @@ export default function ResultsForm({
                               const socioSustituto = members.find(
                                 (s) => s.id === sustitutoId,
                               );
+
                               return socioSustituto
                                 ? socioSustituto.nickname ||
                                     socioSustituto.full_name

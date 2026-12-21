@@ -22,6 +22,7 @@ export default function ConfirmationDialog({
   onConfirm,
 }: ConfirmationDialogProps): ReactElement {
   const label = "Confirmar partidos";
+
   return (
     <AlertDialog>
       <AlertDialogTrigger

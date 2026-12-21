@@ -63,6 +63,7 @@ export function MemberActions({ member }: { member: MemberRow }) {
 
     if (!result.success) {
       toast.error(result.error);
+
       return;
     }
 
@@ -75,6 +76,7 @@ export function MemberActions({ member }: { member: MemberRow }) {
 
     if (!result.success) {
       toast.error(result.error);
+
       return;
     }
 

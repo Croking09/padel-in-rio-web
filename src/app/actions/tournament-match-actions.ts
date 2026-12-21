@@ -13,6 +13,7 @@ export async function createMatch(input: TournamentMatchInsert) {
   if (result.success) {
     updateTag("tournament-matches");
   }
+
   return result;
 }
 
@@ -20,6 +21,7 @@ export async function getMatchesByTournament(tournamentId: number) {
   "use cache";
   cacheLife("days");
   cacheTag("tournament-matches");
+
   return tournamentMatchService.getByTournament(tournamentId);
 }
 
@@ -37,5 +39,6 @@ export async function updateMatch(
   if (result.success) {
     updateTag("tournament-matches");
   }
+
   return result;
 }

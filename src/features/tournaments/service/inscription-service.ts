@@ -34,6 +34,7 @@ export const inscriptionService = {
     }
 
     let tournament;
+
     try {
       const supabase = await createSupabaseServerClient();
       const { data, error } = await supabase
@@ -43,6 +44,7 @@ export const inscriptionService = {
         .single();
 
       if (error) throw error;
+
       tournament = data;
     } catch {
       return {
@@ -85,6 +87,7 @@ export const inscriptionService = {
           error: "No estás autorizado a inscribirte.",
         };
       }
+
       return {
         success: false as const,
         error: "Hubo un error al procesar tu inscripción.",
@@ -127,6 +130,7 @@ export const inscriptionService = {
         .gte("tournament.inscription_end_date", today);
 
       if (error) throw error;
+
       return { data, success: true as const };
     } catch {
       return {
@@ -145,6 +149,7 @@ export const inscriptionService = {
         .eq("tournament_id", tournamentId);
 
       if (error) throw error;
+
       return { data, success: true as const };
     } catch {
       return {
@@ -170,6 +175,7 @@ export const inscriptionService = {
           error: "No estás autorizado a modificar las inscripciones.",
         };
       }
+
       return {
         success: false as const,
         error: "Hubo un error al modificar las inscripciones.",
@@ -201,6 +207,7 @@ export const inscriptionService = {
         .gte("tournament.inscription_end_date", today);
 
       if (error) throw error;
+
       return data;
     } catch {
       return [];

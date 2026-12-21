@@ -1,107 +1,73 @@
 "use client";
 
+import { useState, type ReactElement, type FormEvent } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { toast } from "sonner";
 import { appRoutes } from "@/lib/app-routes";
+import { updateRecoveredPassword } from "@/app/actions/password-recovery";
+import {
+  validatePasswords,
+  connectionError,
+  type AuthErrors,
+} from "@/features/auth/utils/auth-flows-error";
 import { Button } from "@/shared/components/ui/button";
 import {
   Card,
-  CardContent,
-  CardDescription,
   CardHeader,
   CardTitle,
+  CardContent,
 } from "@/shared/components/ui/card";
-import {
-  Field,
-  FieldDescription,
-  FieldError,
-  FieldGroup,
-  FieldLabel,
-} from "@/shared/components/ui/field";
+import { FieldGroup, FieldError } from "@/shared/components/ui/field";
+import { NewPasswordFields } from "./new-password-fields";
 
-import { useRouter } from "next/navigation";
-import { useState } from "react";
-import {
-  AuthError,
-  AuthWeakPasswordError,
-  isAuthApiError,
-} from "@supabase/supabase-js";
-import { formatWeakPasswordReasons } from "@/lib/auth/auth-flows-error";
-import { authClientService } from "@/features/auth/service/auth-client-service";
-import { PasswordInput } from "./password-input";
-
-type FieldErrors = {
-  root?: string;
-  password?: string;
-};
-
-function getUpdatePasswordFieldErrors(error: unknown): FieldErrors {
-  if (isAuthApiError(error)) {
-    return {
-      root: "No se pudo conectar. Revisa tu conexión e inténtalo de nuevo.",
-    };
-  }
-
-  const authError = error as AuthError;
-
-  switch (authError.code) {
-    case "weak_password": {
-      const reasons = (error as AuthWeakPasswordError).reasons;
-      return {
-        password: reasons?.length
-          ? `La contraseña ${formatWeakPasswordReasons(reasons)}.`
-          : "La contraseña no cumple los requisitos mínimos de seguridad.",
-      };
-    }
-
-    case "same_password":
-      return { password: "La nueva contraseña debe ser distinta a la actual." };
-
-    case "reauthentication_needed":
-      return {
-        root: "Por seguridad, necesitas volver a iniciar sesión antes de cambiar la contraseña.",
-      };
-
-    case "session_not_found":
-    case "session_expired":
-      return {
-        root: 'El enlace ha caducado o ya se usó. Solicita uno nuevo desde "¿Olvidaste tu contraseña?".',
-      };
-
-    case "over_request_rate_limit":
-      return {
-        root: "Demasiados intentos. Espera un momento antes de volver a intentarlo.",
-      };
-
-    case "validation_failed":
-      return { root: "Revisa los datos introducidos e inténtalo de nuevo." };
-
-    default:
-      return { root: "Ha ocurrido un error. Inténtalo de nuevo." };
-  }
-}
-
-export function UpdatePasswordForm() {
-  const [password, setPassword] = useState("");
-  const [showPassword, setShowPassword] = useState(false);
-  const [errors, setErrors] = useState<FieldErrors>({});
-  const [isLoading, setIsLoading] = useState(false);
+export function UpdatePasswordForm({
+  sessionId,
+}: {
+  sessionId: string;
+}): ReactElement {
+  const [errors, setErrors] = useState<AuthErrors>({});
+  const [loading, setLoading] = useState(false);
   const router = useRouter();
 
-  const handleUpdatePassword = async (e: React.FormEvent) => {
-    e.preventDefault();
+  async function handleSubmit(
+    event: FormEvent<HTMLFormElement>,
+  ): Promise<void> {
+    event.preventDefault();
+    if (loading || errors.expired) return;
 
-    setIsLoading(true);
-    setErrors({});
+    const form: FormData = new FormData(event.currentTarget);
+    const password: string = String(form.get("password") ?? "");
+    const repeat: string = String(form.get("repeatPassword") ?? "");
+    const invalid: AuthErrors | null = validatePasswords(password, repeat);
+    if (invalid) {
+      setErrors(invalid);
+
+      return;
+    }
+
+    setLoading(true);
 
     try {
-      await authClientService.updatePassword(password);
-      // Update this route to redirect to an authenticated route. The user already has an active session.
-      router.push(appRoutes.HOME);
-    } catch (error) {
-      setErrors(getUpdatePasswordFieldErrors(error));
-    } finally {
-      setIsLoading(false);
+      const result: AuthErrors | null = await updateRecoveredPassword(
+        sessionId,
+        password,
+        repeat,
+      );
+      if (result) {
+        setErrors(result);
+        setLoading(false);
+
+        return;
+      }
+
+      toast.success("Contraseña actualizada.");
+      router.replace(appRoutes.HOME);
+    } catch {
+      setErrors(connectionError);
+      setLoading(false);
     }
-  };
+  }
 
   return (
     <Card>
@@ -109,42 +75,23 @@ export function UpdatePasswordForm() {
         <CardTitle className="text-2xl font-bold">
           Cambia tu contraseña
         </CardTitle>
-        <CardDescription>
-          Por favor, introduce tu nueva contraseña.
-        </CardDescription>
       </CardHeader>
       <CardContent>
-        <form onSubmit={handleUpdatePassword}>
+        <form onSubmit={handleSubmit}>
           <FieldGroup>
-            <Field data-invalid={!!errors.password}>
-              <FieldLabel htmlFor="password">Nueva contraseña</FieldLabel>
-
-              <PasswordInput
-                id="password"
-                required
-                aria-invalid={!!errors.password}
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                visible={showPassword}
-                onToggle={() => setShowPassword((v) => !v)}
-              />
-
-              {errors.password ? (
-                <FieldError>{errors.password}</FieldError>
-              ) : (
-                <FieldDescription>Mínimo 6 caracteres.</FieldDescription>
-              )}
-            </Field>
-
-            {errors.root && (
-              <FieldError className="text-center">{errors.root}</FieldError>
+            {!errors.expired && (
+              <NewPasswordFields label="Nueva contraseña" errors={errors} />
             )}
-
-            <Field>
-              <Button type="submit" disabled={isLoading}>
-                {isLoading ? "Guardando..." : "Actualizar contraseña"}
+            {errors.root && <FieldError>{errors.root}</FieldError>}
+            {errors.expired ? (
+              <Link className="underline" href={appRoutes.AUTH_FORGOT_PASSWORD}>
+                Solicitar otro código
+              </Link>
+            ) : (
+              <Button type="submit" disabled={loading}>
+                {loading ? "Guardando…" : "Guardar contraseña"}
               </Button>
-            </Field>
+            )}
           </FieldGroup>
         </form>
       </CardContent>

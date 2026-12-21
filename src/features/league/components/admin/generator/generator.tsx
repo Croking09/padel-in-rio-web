@@ -8,7 +8,7 @@ import type {
 } from "@/features/league/types/match";
 import { GeneratorSteps } from "./generator-steps";
 import { confirmMonth } from "@/app/actions/match-generator-actions";
-import { generateCategoryMatches } from "@/lib/liga/match";
+import { generateCategoryMatches } from "@/features/league/utils/match";
 import { usePlayerAssignment } from "./use-player-assignment";
 import AssignmentStep from "./assignment-step";
 import PreviewStep from "./preview-step";
@@ -30,6 +30,7 @@ export default function Generator({
 
   function preview(): void {
     if (!assignment.canConfirm) return;
+
     setMatches(
       assignment.categories.flatMap((category, index) =>
         generateCategoryMatches(category, assignment.groups[index]),
@@ -40,6 +41,7 @@ export default function Generator({
 
   function confirm(): void {
     if (!matches || pending) return;
+
     startTransition(async () => {
       try {
         const payload = matches.map(({ category, matchday, players }) => ({

@@ -39,6 +39,7 @@ export default function InstallTutorialCarousel() {
 
   useEffect(() => {
     if (!api) return;
+
     setCurrent(api.selectedScrollSnap());
     api.on("select", () => setCurrent(api.selectedScrollSnap()));
   }, [api]);

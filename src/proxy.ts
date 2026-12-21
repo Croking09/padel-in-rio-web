@@ -11,6 +11,7 @@ import { findMaintenanceRoute } from "@/features/maintenance/routes";
 
 export async function proxy(request: NextRequest) {
   let pathname: string;
+
   try {
     pathname = decodeURIComponent(request.nextUrl.pathname);
   } catch {
@@ -36,8 +37,10 @@ export async function proxy(request: NextRequest) {
     if (!isAdmin(user)) {
       const url = request.nextUrl.clone();
       url.pathname = appRoutes.HOME;
+
       return NextResponse.redirect(url);
     }
+
     return supabaseResponse;
   }
 
@@ -47,6 +50,7 @@ export async function proxy(request: NextRequest) {
       .select("*")
       .eq("enabled", true);
     if (error) console.error("Maintenance lookup failed", error.code);
+
     const rule = findMaintenanceRoute(data ?? [], pathname);
     if (rule || error) {
       if (request.method !== "GET" && request.method !== "HEAD") {
@@ -58,6 +62,7 @@ export async function proxy(request: NextRequest) {
           },
         );
       }
+
       const target = new URL(appRoutes.MAINTENANCE, request.url);
       const headers = new Headers(request.headers);
       headers.set(
@@ -73,8 +78,10 @@ export async function proxy(request: NextRequest) {
       });
       response.headers.set("Cache-Control", "private, no-store");
       response.headers.set("X-Robots-Tag", "noindex");
+
       for (const cookie of supabaseResponse.cookies.getAll())
         response.cookies.set(cookie);
+
       return response;
     }
   }
@@ -83,6 +90,7 @@ export async function proxy(request: NextRequest) {
     const url = request.nextUrl.clone();
     url.pathname = appRoutes.AUTH_LOGIN;
     url.searchParams.set("redirectTo", pathname);
+
     return NextResponse.redirect(url);
   }
 

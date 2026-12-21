@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { generateMatchesPdf } from "@/lib/pdf/generate-pdf";
+import { generateMatchesPdf } from "@/features/league/pdf/generate-pdf";
 
 export async function GET(req: Request) {
   const { searchParams } = new URL(req.url);

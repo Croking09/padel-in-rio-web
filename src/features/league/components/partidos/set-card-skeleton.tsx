@@ -7,6 +7,7 @@ import {
   CardTitle,
 } from "@/shared/components/ui/card";
 import { Separator } from "@/shared/components/ui/separator";
+
 export function SetCardSkeleton({
   order,
   editable = false,
@@ -23,6 +24,7 @@ export function SetCardSkeleton({
       <Skeleton className={editable ? "h-9 w-16" : "h-8 w-10"} />
     </div>
   );
+
   return (
     <Card className="py-0 gap-0">
       <CardHeader className="px-4 py-2 border-b gap-0 [.border-b]:pb-2">

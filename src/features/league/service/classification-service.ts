@@ -15,6 +15,7 @@ async function hasBonusGiven(monthId: number): Promise<boolean> {
     .limit(1);
 
   if (error) throw error;
+
   return data.length > 0;
 }
 
@@ -71,6 +72,7 @@ export const classificationService = {
           error: "No estás autorizado a aplicar bonus.",
         };
       }
+
       return {
         success: false as const,
         error: "Error al aplicar el bonus.",
@@ -131,6 +133,7 @@ export const classificationService = {
     });
 
     if (error) throw error;
+
     return data;
   },
 };

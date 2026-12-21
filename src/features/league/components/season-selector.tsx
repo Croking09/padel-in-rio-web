@@ -42,6 +42,7 @@ export default function SeasonSelector({
     startTransition(async () => {
       setSelectedSeasonId(seasonId);
       router.push(`?${params.toString()}`, { scroll: false });
+
       try {
         await setActiveSeasonId(seasonId);
       } catch {

@@ -2,7 +2,7 @@ import { CategoryTable } from "@/features/league/components/ascensor/category-ta
 import MonthSelector from "@/features/league/components/month-selector";
 import StandingsLegend from "@/features/league/components/standings-legend";
 import MonthlyBonusControls from "@/features/league/components/ascensor/monthly-bonus-controls";
-import { getActiveMonth } from "@/lib/liga/resolve-month";
+import { getActiveMonth } from "@/features/league/service/month-service";
 import { EmptyState } from "@/shared/components/empty-state";
 import { SearchX } from "lucide-react";
 import EmptyMonths from "@/features/league/components/empty-months";

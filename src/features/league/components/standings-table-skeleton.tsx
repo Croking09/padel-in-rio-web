@@ -9,13 +9,16 @@ import {
   TableCell,
 } from "@/shared/components/ui/table";
 import { cn } from "@/lib/utils";
+
 const stats = ["Pts", "Dif", "JG", "PJ"];
+
 export function StandingsTableSkeleton({
   variant,
 }: {
   variant: "general" | "category";
 }): ReactElement {
   const general = variant === "general";
+
   return (
     <Table aria-busy="true">
       <TableHeader>

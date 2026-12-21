@@ -1,9 +1,11 @@
 import type { ReactElement } from "react";
-import Stepper from "@/shared/components/stepper";
+import Stepper from "@/shared/components/ui/stepper";
+
 const steps = [
   { id: "assign", label: "Asignar jugadores" },
   { id: "generate", label: "Generar partidos" },
 ] as const;
+
 export function GeneratorSteps({
   preview = false,
 }: {

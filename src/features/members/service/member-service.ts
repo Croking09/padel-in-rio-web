@@ -17,6 +17,7 @@ export const memberService = {
       .select("id", { count: "exact", head: true })
       .eq("is_active", true);
     if (error) throw error;
+
     return count;
   },
 
@@ -27,6 +28,7 @@ export const memberService = {
       ? query
       : query.eq("is_active", true));
     if (error) throw error;
+
     return data;
   },
 
@@ -39,6 +41,7 @@ export const memberService = {
         .eq("id", id);
 
       if (error) throw error;
+
       return { success: true as const };
     } catch (error) {
       if (isPgError(error, "42501")) {
@@ -47,6 +50,7 @@ export const memberService = {
           error: "No estás autorizado a cambiar el estado del socio.",
         };
       }
+
       return {
         success: false as const,
         error: "Hubo un error al cambiar el estado del socio.",
@@ -62,6 +66,7 @@ export const memberService = {
         .update(data)
         .eq("id", id);
       if (error) throw error;
+
       return { success: true as const };
     } catch (error) {
       if (isPgError(error, "42501")) {
@@ -70,6 +75,7 @@ export const memberService = {
           error: "No estás autorizado a cambiar el socio.",
         };
       }
+
       return {
         success: false as const,
         error: "Hubo un error al cambiar el socio.",
@@ -90,6 +96,7 @@ export const memberService = {
         is_active: true,
       });
       if (error) throw error;
+
       return { success: true as const };
     } catch (error) {
       if (isPgError(error, "42501")) {
@@ -98,6 +105,7 @@ export const memberService = {
           error: "No estás autorizado a crear un socio.",
         };
       }
+
       return {
         success: false as const,
         error: "Hubo un error al crear el socio.",

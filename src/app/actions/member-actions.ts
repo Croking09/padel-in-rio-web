@@ -12,6 +12,7 @@ export async function getActiveMembersCount(): Promise<number | null> {
   "use cache";
   cacheLife("days");
   cacheTag("members-count");
+
   return memberService.getActiveCount();
 }
 
@@ -21,6 +22,7 @@ export async function getMembers(
   "use cache";
   cacheLife("days");
   cacheTag("members");
+
   return memberService.getAll(scope);
 }
 
@@ -30,6 +32,7 @@ export async function toggleActiveMember(id: number, active: boolean) {
     updateTag("members");
     updateTag("members-count");
   }
+
   return result;
 }
 
@@ -39,6 +42,7 @@ export async function editMember(id: number, data: MemberUpdate) {
     updateTag("members");
     if (data.is_active !== undefined) updateTag("members-count");
   }
+
   return result;
 }
 
@@ -48,5 +52,6 @@ export async function createMember(data: CreateMemberInput) {
     updateTag("members");
     updateTag("members-count");
   }
+
   return result;
 }

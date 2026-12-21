@@ -1,31 +1,27 @@
 import { appRoutes } from "@/lib/app-routes";
+import { getRedirectPath } from "@/lib/auth/redirect-path";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
-import { type EmailOtpType } from "@supabase/supabase-js";
 import { redirect } from "next/navigation";
-import { type NextRequest } from "next/server";
+import type { NextRequest } from "next/server";
 
-export async function GET(request: NextRequest) {
-  const { searchParams } = new URL(request.url);
-  const token_hash = searchParams.get("token_hash");
-  const type = searchParams.get("type") as EmailOtpType | null;
-  const next = searchParams.get("next") ?? appRoutes.HOME;
-
-  if (token_hash && type) {
-    const supabase = await createSupabaseServerClient();
-
-    const { error } = await supabase.auth.verifyOtp({
-      type,
-      token_hash,
-    });
-    if (!error) {
-      // redirect user to specified redirect URL or root of app
-      redirect(next);
-    } else {
-      // redirect the user to an error page with some instructions
-      redirect(`${appRoutes.AUTH_ERROR}?error=${error?.message}`);
-    }
+export async function GET(request: NextRequest): Promise<never> {
+  const params: URLSearchParams = request.nextUrl.searchParams;
+  const token: string | null = params.get("token_hash");
+  const type: string | null = params.get("type");
+  if (type === "recovery")
+    redirect(appRoutes.AUTH_FORGOT_PASSWORD + "?expired=1");
+  if (
+    token &&
+    (type === "email" ||
+      type === "signup" ||
+      type === "magiclink" ||
+      type === "invite" ||
+      type === "email_change")
+  ) {
+    const client = await createSupabaseServerClient();
+    const { error } = await client.auth.verifyOtp({ type, token_hash: token });
+    if (!error) redirect(getRedirectPath(params.get("next")));
   }
 
-  // redirect the user to an error page with some instructions
-  redirect(`${appRoutes.AUTH_ERROR}?error=No token hash or type`);
+  redirect(appRoutes.AUTH_ERROR);
 }

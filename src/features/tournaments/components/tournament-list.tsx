@@ -33,6 +33,7 @@ export default function TournamentList({
   const page = Math.min(requestedPage, Math.max(totalPages, 1));
   const currentTournaments = useMemo(() => {
     const start = (page - 1) * PAGE_SIZE;
+
     return tournaments.slice(start, start + PAGE_SIZE);
   }, [page, tournaments]);
 

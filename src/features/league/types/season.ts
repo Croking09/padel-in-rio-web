@@ -8,3 +8,12 @@ export type SeasonInsert = Database["public"]["Tables"]["seasons"]["Insert"];
 export type SeasonWithMonths = SeasonRow & { months: MonthRow[] };
 
 export type CreateSeasonInput = SeasonInsert & { months: CreateMonthInput[] };
+
+export interface ActiveSeasonParams {
+  seasonId?: string;
+}
+
+export interface ActiveSeasonResult {
+  seasonId: number;
+  seasons: SeasonRow[];
+}

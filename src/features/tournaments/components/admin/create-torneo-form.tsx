@@ -81,11 +81,13 @@ export default function CreateTournamentForm() {
       toast.error(
         "El cierre de inscripciones debe ser anterior al inicio del torneo.",
       );
+
       return;
     }
 
     if (startDate && endDate && startDate >= endDate) {
       toast.error("La fecha de inicio debe ser anterior a la fecha de fin.");
+
       return;
     }
 
@@ -105,6 +107,7 @@ export default function CreateTournamentForm() {
 
         if (uploadError) {
           toast.error("No se pudo subir la imagen. Intenta de nuevo.");
+
           return;
         }
 
@@ -125,6 +128,7 @@ export default function CreateTournamentForm() {
 
       if (!response.success) {
         toast.error(response.error);
+
         return;
       }
 

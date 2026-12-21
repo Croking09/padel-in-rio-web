@@ -1,5 +1,13 @@
 import "server-only";
 
+import { cookies } from "next/headers";
+import { cacheLife, cacheTag } from "next/cache";
+import type {
+  ActiveSeasonParams,
+  ActiveSeasonResult,
+  SeasonRow,
+} from "../types/season";
+import { resolveSeasonId } from "../utils/season";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import type { CreateSeasonInput } from "@/features/league/types/season";
@@ -13,6 +21,7 @@ export const seasonService = {
       .select("*", { count: "exact", head: true });
 
     if (error) throw error;
+
     return count;
   },
 
@@ -24,6 +33,7 @@ export const seasonService = {
       .order("start_date", { ascending: false });
 
     if (error) throw error;
+
     return data;
   },
 
@@ -40,6 +50,7 @@ export const seasonService = {
       .order("start_date", { ascending: false });
 
     if (error) throw error;
+
     return data;
   },
 
@@ -72,6 +83,7 @@ export const seasonService = {
           error: "No estás autorizado a crear temporadas.",
         };
       }
+
       return {
         success: false as const,
         error: "Error al crear la temporada.",
@@ -81,3 +93,28 @@ export const seasonService = {
     return { success: true as const };
   },
 };
+
+export async function getCachedAllSeasons(): Promise<SeasonRow[]> {
+  "use cache";
+  cacheLife("days");
+  cacheTag("seasons");
+
+  return seasonService.getAll();
+}
+
+export async function getActiveSeason(
+  searchParams: Promise<ActiveSeasonParams> | ActiveSeasonParams,
+): Promise<ActiveSeasonResult> {
+  const [seasons, params, cookieStore] = await Promise.all([
+    getCachedAllSeasons(),
+    Promise.resolve(searchParams),
+    cookies(),
+  ]);
+
+  const seasonId: number = resolveSeasonId(
+    [params.seasonId, cookieStore.get("seasonId")?.value],
+    seasons,
+  );
+
+  return { seasonId, seasons };
+}

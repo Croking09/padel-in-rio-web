@@ -13,6 +13,7 @@ async function MaintenanceNotice(): Promise<ReactElement> {
   const message = new URLSearchParams(
     "message=" + (request.get("x-maintenance-message") ?? ""),
   ).get("message");
+
   return (
     <>
       <p className="text-balance wrap-anywhere whitespace-pre-line text-muted-foreground">
@@ -39,6 +40,7 @@ async function MaintenanceNotice(): Promise<ReactElement> {
     </>
   );
 }
+
 export default function MaintenancePage(): ReactElement {
   return (
     <div className="relative flex min-h-[75dvh] flex-col items-center justify-center overflow-hidden px-5 text-center">

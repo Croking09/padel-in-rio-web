@@ -1,109 +1,215 @@
 "use client";
 
-import { appRoutes } from "@/lib/app-routes";
+import { useEffect, useState, type ReactElement, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import { useState, useEffect, type ReactElement } from "react";
-import { createSupabaseBrowserClient } from "@/lib/supabase/browser";
-
+import Link from "next/link";
+import { REGEXP_ONLY_DIGITS } from "input-otp";
+import { appRoutes } from "@/lib/app-routes";
+import { verifyRecoveryCode } from "@/app/actions/password-recovery";
+import {
+  getAuthMessage,
+  getAuthErrors,
+  type AuthErrors,
+} from "@/features/auth/utils/auth-flows-error";
+import { authClientService } from "../service/auth-client-service";
+import {
+  clearPendingCode,
+  readPendingCode,
+  savePendingCode,
+  cooldownSeconds,
+  type CodePurpose,
+  type PendingCode,
+} from "../service/pending-code";
 import {
   InputOTP,
   InputOTPGroup,
   InputOTPSlot,
 } from "@/shared/components/ui/input-otp";
-
+import {
+  Field,
+  FieldGroup,
+  FieldError,
+  FieldLabel,
+} from "@/shared/components/ui/field";
 import { Button } from "@/shared/components/ui/button";
 
-export default function VerificationForm(): ReactElement {
+const slots = [0, 1, 2, 3, 4, 5];
+
+export default function VerificationForm({
+  purpose = "signup",
+  onChangeEmail,
+}: {
+  purpose?: CodePurpose;
+  onChangeEmail?: () => void;
+}): ReactElement {
   const router = useRouter();
-  const supabase = createSupabaseBrowserClient();
-
+  const [pending, setPending] = useState<PendingCode | null | undefined>();
   const [code, setCode] = useState("");
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [cooldown, setCooldown] = useState(0);
-
+  const [busy, setBusy] = useState<"verify" | "resend" | null>(null);
+  const [message, setMessage] = useState("");
+  const [cooldown, setCooldown] = useState(cooldownSeconds);
+  const recovery: boolean = purpose === "recovery";
   useEffect(() => {
-    if (!cooldown) return;
-
-    const timer = setInterval(() => {
-      setCooldown((c) => c - 1);
-    }, 1000);
-
-    return () => clearInterval(timer);
-  }, [cooldown]);
-
-  const verify = async () => {
-    const email = sessionStorage.getItem("pendingEmail");
-    if (!email) return;
-
-    setLoading(true);
-    setError(null);
-
-    const { error } = await supabase.auth.verifyOtp({
-      email,
-      token: code,
-      type: "email",
-    });
-
-    setLoading(false);
-
-    if (error) {
-      setError("Código inválido o expirado");
-      return;
+    function restore(): void {
+      setPending(readPendingCode(purpose));
     }
 
-    router.replace(appRoutes.HOME);
-  };
+    restore();
+    window.addEventListener("pageshow", restore);
 
-  const resend = async () => {
-    const email = sessionStorage.getItem("pendingEmail");
-    if (!email || cooldown > 0) return;
+    return () => window.removeEventListener("pageshow", restore);
+  }, [purpose]);
+  useEffect(() => {
+    if (!pending) return;
 
-    await supabase.auth.signInWithOtp({ email });
+    const deadline: number = pending.sentAt + cooldownSeconds * 1000;
+    const timer: number = window.setInterval(() => {
+      const remaining: number = Math.max(
+        0,
+        Math.ceil((deadline - Date.now()) / 1000),
+      );
+      setCooldown(remaining);
+      if (!remaining) window.clearInterval(timer);
+    }, 1000);
 
-    setCooldown(30);
-  };
+    return () => window.clearInterval(timer);
+  }, [pending]);
+
+  async function handleVerify(
+    event: FormEvent<HTMLFormElement>,
+  ): Promise<void> {
+    event.preventDefault();
+    if (busy || !pending || code.length !== slots.length) return;
+
+    setBusy("verify");
+    setMessage("");
+
+    try {
+      if (recovery) {
+        const errors: AuthErrors | null = await verifyRecoveryCode(
+          pending.email,
+          code,
+        );
+        if (errors) {
+          setCode("");
+          setMessage(getAuthMessage(errors));
+          setBusy(null);
+
+          return;
+        }
+      } else await authClientService.verifySignup(pending.email, code);
+
+      clearPendingCode(purpose);
+      router.replace(
+        recovery ? appRoutes.AUTH_UPDATE_PASSWORD : appRoutes.HOME,
+      );
+    } catch (error) {
+      setCode("");
+      setMessage(getAuthMessage(getAuthErrors(error)));
+      setBusy(null);
+    }
+  }
+
+  async function handleResend(): Promise<void> {
+    if (!pending || busy || cooldown) return;
+
+    setBusy("resend");
+    setMessage("");
+
+    try {
+      if (recovery) await authClientService.resetPassword(pending.email);
+      else await authClientService.resendSignup(pending.email);
+
+      savePendingCode(purpose, pending.email);
+      setPending(readPendingCode(purpose));
+      setCooldown(cooldownSeconds);
+      setCode("");
+    } catch (error) {
+      setMessage(getAuthMessage(getAuthErrors(error)));
+    } finally {
+      setBusy(null);
+    }
+  }
+
+  if (pending === undefined) return <p role="status">Cargando…</p>;
+
+  const changeEmail: ReactElement = onChangeEmail ? (
+    <Button
+      variant="link"
+      type="button"
+      disabled={!!busy}
+      onClick={onChangeEmail}
+    >
+      Cambiar correo
+    </Button>
+  ) : (
+    <Link
+      className="text-center text-sm underline"
+      href={appRoutes.AUTH_SIGN_UP}
+      onClick={() => clearPendingCode(purpose)}
+    >
+      Volver al registro
+    </Link>
+  );
+  if (!pending)
+    return (
+      <>
+        <p>La solicitud ha caducado. Vuelve a introducir tu correo.</p>
+        {changeEmail}
+      </>
+    );
 
   return (
-    <>
-      <p className="text-sm">
-        Introduce el código que hemos enviado a tu correo:
-      </p>
-
-      <InputOTP
-        value={code}
-        onChange={(value) => {
-          setCode(value);
-        }}
-        maxLength={6}
-      >
-        <InputOTPGroup className="mx-auto">
-          <InputOTPSlot index={0} />
-          <InputOTPSlot index={1} />
-          <InputOTPSlot index={2} />
-          <InputOTPSlot index={3} />
-          <InputOTPSlot index={4} />
-          <InputOTPSlot index={5} />
-        </InputOTPGroup>
-      </InputOTP>
-
-      {error && <p className="text-sm text-error">{error}</p>}
-
-      <Button
-        onClick={verify}
-        disabled={loading || code.length < 6}
-        className="w-fit mx-auto"
-      >
-        Verificar
-      </Button>
-
-      <Button
-        variant="link"
-        onClick={resend}
-        className="text-sm underline text-foreground"
-      >
-        {cooldown > 0 ? `Reenviar en ${cooldown}s` : "Reenviar código"}
-      </Button>
-    </>
+    <form onSubmit={handleVerify}>
+      <FieldGroup>
+        <p className="text-sm wrap-anywhere">
+          {recovery
+            ? "Si existe una cuenta, recibirás un código en "
+            : "Hemos enviado un código a "}
+          <strong>{pending.email}</strong>.
+        </p>
+        <Field data-invalid={!!message}>
+          <FieldLabel htmlFor="otp">Código de seis cifras</FieldLabel>
+          <InputOTP
+            id="otp"
+            aria-invalid={!!message}
+            containerClassName="justify-center"
+            autoComplete="one-time-code"
+            inputMode="numeric"
+            pattern={REGEXP_ONLY_DIGITS}
+            value={code}
+            onChange={(value: string) => {
+              setCode(value);
+              setMessage("");
+            }}
+            maxLength={slots.length}
+            disabled={!!busy}
+          >
+            <InputOTPGroup>
+              {slots.map((index: number) => (
+                <InputOTPSlot key={index} index={index} />
+              ))}
+            </InputOTPGroup>
+          </InputOTP>
+          {message && <FieldError>{message}</FieldError>}
+        </Field>
+        <Button type="submit" disabled={!!busy || code.length !== slots.length}>
+          {busy === "verify" ? "Verificando…" : "Verificar código"}
+        </Button>
+        <Button
+          type="button"
+          variant="outline"
+          disabled={!!busy || cooldown > 0}
+          onClick={handleResend}
+        >
+          {busy === "resend"
+            ? "Enviando…"
+            : cooldown
+              ? "Reenviar en " + cooldown + " s"
+              : "Reenviar código"}
+        </Button>
+        {changeEmail}
+      </FieldGroup>
+    </form>
   );
 }

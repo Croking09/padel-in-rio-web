@@ -1,6 +1,6 @@
 import ReactMarkdown from "react-markdown";
 import { getLeagueRules } from "@/app/actions/document-actions";
-import { getActiveSeason } from "@/lib/liga/resolve-season";
+import { getActiveSeason } from "@/features/league/service/season-service";
 import { EmptyState } from "@/shared/components/empty-state";
 import { Scale } from "lucide-react";
 

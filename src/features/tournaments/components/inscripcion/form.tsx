@@ -55,6 +55,7 @@ export default function InscriptionForm({
 
     if (categoriesNeeded && !category) {
       toast.error("Selecciona una categoría.");
+
       return;
     }
 
@@ -74,6 +75,7 @@ export default function InscriptionForm({
 
       if (!response.success) {
         toast.error(response.error);
+
         return;
       }
 

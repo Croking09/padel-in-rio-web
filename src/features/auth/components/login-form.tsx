@@ -22,116 +22,59 @@ import { Input } from "@/shared/components/ui/input";
 import Link from "next/link";
 import { useSearchParams, useRouter } from "next/navigation";
 import { useState } from "react";
-import { AuthError, isAuthApiError } from "@supabase/supabase-js";
+import {
+  getAuthErrors,
+  type AuthErrors,
+} from "@/features/auth/utils/auth-flows-error";
+import type { ReactElement, FormEvent } from "react";
+import { savePendingCode } from "../service/pending-code";
 import { Google } from "@/shared/components/icons";
 import { authClientService } from "@/features/auth/service/auth-client-service";
 import { PasswordInput } from "./password-input";
 
-type FieldErrors = {
-  root?: string;
-  email?: string;
-  password?: string;
-};
-
-function getLoginFieldErrors(error: unknown): FieldErrors {
-  if (!isAuthApiError(error)) {
-    return {
-      root: "No se pudo conectar. Revisa tu conexión e inténtalo de nuevo.",
-    };
-  }
-
-  const authError = error as AuthError;
-
-  switch (authError.code) {
-    case "invalid_credentials":
-      return { root: "Correo o contraseña incorrectos." };
-
-    case "email_not_confirmed":
-      return {
-        email:
-          "Debes confirmar tu correo antes de iniciar sesión. Revisa tu bandeja de entrada.",
-      };
-
-    case "user_banned":
-      return { root: "Esta cuenta está suspendida. Contacta con soporte." };
-
-    case "over_request_rate_limit":
-      return {
-        root: "Demasiados intentos. Espera un momento antes de volver a intentarlo.",
-      };
-
-    case "email_provider_disabled":
-    case "signup_disabled":
-      return {
-        root: "El inicio de sesión con email no está disponible en este momento.",
-      };
-
-    case "captcha_failed":
-      return {
-        root: "No se pudo verificar el captcha. Recarga la página e inténtalo de nuevo.",
-      };
-
-    case "validation_failed":
-      return { root: "Revisa los datos introducidos e inténtalo de nuevo." };
-
-    default:
-      return { root: "Ha ocurrido un error. Inténtalo de nuevo." };
-  }
-}
-
-function getGoogleSignInErrorMessage(error: unknown): string {
-  if (isAuthApiError(error)) {
-    return "No se pudo conectar. Revisa tu conexión e inténtalo de nuevo.";
-  }
-
-  const authError = error as AuthError;
-
-  switch (authError.code) {
-    case "provider_disabled":
-    case "oauth_provider_not_supported":
-      return "El inicio de sesión con Google no está disponible en este momento.";
-    case "over_request_rate_limit":
-      return "Demasiados intentos. Espera un momento antes de volver a intentarlo.";
-    default:
-      return "No se pudo iniciar sesión con Google. Inténtalo de nuevo.";
-  }
-}
-
-export function LoginForm() {
+export function LoginForm(): ReactElement {
+  const searchParams = useSearchParams();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
-  const [errors, setErrors] = useState<FieldErrors>({});
+  const [errors, setErrors] = useState<AuthErrors>(
+    searchParams.has("error")
+      ? {
+          root: "No se pudo completar el inicio de sesión. Inténtalo de nuevo.",
+        }
+      : {},
+  );
   const [isLoading, setIsLoading] = useState(false);
   const [isGoogleLoading, setIsGoogleLoading] = useState(false);
   const router = useRouter();
-  const searchParams = useSearchParams();
 
   const redirectTo = getRedirectPath(searchParams.get("redirectTo"));
 
-  const handleLogin = async (e: React.FormEvent) => {
+  const handleLogin = async (e: FormEvent<HTMLFormElement>): Promise<void> => {
     e.preventDefault();
+    if (isGoogleLoading || isLoading) return;
+
     setIsLoading(true);
     setErrors({});
 
     try {
-      await authClientService.loginWithEmail(email, password);
+      await authClientService.loginWithEmail(email.trim(), password);
       router.push(redirectTo);
     } catch (error) {
-      setErrors(getLoginFieldErrors(error));
+      setErrors(getAuthErrors(error));
     } finally {
       setIsLoading(false);
     }
   };
 
-  const handleGoogleLogin = async () => {
+  const handleGoogleLogin = async (): Promise<void> => {
     setErrors({});
     setIsGoogleLoading(true);
 
     try {
       await authClientService.loginWithGoogle(redirectTo);
     } catch (error) {
-      setErrors({ root: getGoogleSignInErrorMessage(error) });
+      setErrors(getAuthErrors(error));
       setIsGoogleLoading(false);
     }
   };
@@ -174,11 +117,15 @@ export function LoginForm() {
                 <Input
                   id="email"
                   type="email"
+                  autoComplete="email"
                   placeholder="email@ejemplo.com"
                   required
                   aria-invalid={!!errors.email}
                   value={email}
-                  onChange={(e) => setEmail(e.target.value)}
+                  onChange={(e) => {
+                    setEmail(e.target.value);
+                    setErrors({});
+                  }}
                 />
                 {errors.email && <FieldError>{errors.email}</FieldError>}
               </Field>
@@ -196,6 +143,7 @@ export function LoginForm() {
 
                 <PasswordInput
                   id="password"
+                  autoComplete="current-password"
                   required
                   aria-invalid={!!errors.password}
                   value={password}
@@ -207,12 +155,34 @@ export function LoginForm() {
                 {errors.password && <FieldError>{errors.password}</FieldError>}
               </Field>
 
+              {errors.unconfirmed && (
+                <Button
+                  type="button"
+                  variant="outline"
+                  disabled={isLoading || isGoogleLoading}
+                  onClick={async (): Promise<void> => {
+                    setIsLoading(true);
+
+                    try {
+                      await authClientService.resendSignup(email.trim());
+                      savePendingCode("signup", email.trim());
+                      router.push(appRoutes.AUTH_SIGN_UP_SUCCESS);
+                    } catch (error) {
+                      setErrors(getAuthErrors(error));
+                    } finally {
+                      setIsLoading(false);
+                    }
+                  }}
+                >
+                  Reenviar código de confirmación
+                </Button>
+              )}
               {errors.root && (
                 <FieldError className="text-center">{errors.root}</FieldError>
               )}
 
               <Field>
-                <Button type="submit" disabled={isLoading}>
+                <Button type="submit" disabled={isLoading || isGoogleLoading}>
                   {isLoading ? "Iniciando sesión..." : "Iniciar Sesión"}
                 </Button>
                 <FieldDescription className="text-center">

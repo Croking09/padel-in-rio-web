@@ -6,6 +6,7 @@ import { getTournamentViewer } from "@/features/tournaments/service/tournament-v
 
 export default function Page() {
   const viewer = getTournamentViewer();
+
   return (
     <>
       <div className="flex flex-col md:grid md:grid-cols-3 items-center gap-4 pt-8 px-8">

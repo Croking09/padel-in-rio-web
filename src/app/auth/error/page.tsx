@@ -1,39 +1,14 @@
-import { Skeleton } from "@/shared/components/ui/skeleton";
+import Link from "next/link";
+import { appRoutes } from "@/lib/app-routes";
+import type { ReactElement } from "react";
 import {
   Card,
   CardContent,
   CardHeader,
   CardTitle,
 } from "@/shared/components/ui/card";
-import { Suspense } from "react";
 
-async function ErrorContent({
-  searchParams,
-}: {
-  searchParams: Promise<{ error: string }>;
-}) {
-  const params = await searchParams;
-
-  return (
-    <>
-      {params?.error ? (
-        <p className="text-sm text-muted-foreground">
-          Código de error: {params.error}
-        </p>
-      ) : (
-        <p className="text-sm text-muted-foreground">
-          Ha ocurrido un error inesperado.
-        </p>
-      )}
-    </>
-  );
-}
-
-export default function Page({
-  searchParams,
-}: {
-  searchParams: Promise<{ error: string }>;
-}) {
+export default function Page(): ReactElement {
   return (
     <div className="flex min-h-[80dvh] w-full items-center justify-center px-4 py-8">
       <div className="w-full max-w-sm">
@@ -45,9 +20,10 @@ export default function Page({
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <Suspense fallback={<Skeleton className="h-5 w-4/5" />}>
-                <ErrorContent searchParams={searchParams} />
-              </Suspense>
+              <p>El enlace no es válido o ha caducado.</p>
+              <Link className="underline" href={appRoutes.AUTH_LOGIN}>
+                Volver al inicio de sesión
+              </Link>
             </CardContent>
           </Card>
         </div>

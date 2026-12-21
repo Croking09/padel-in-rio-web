@@ -3,8 +3,8 @@ import { sendMessage } from "../utils";
 import { Match } from "@/features/league/types/match";
 import { getMonthByDate, getMonthsBySeason } from "@/app/actions/month-actions";
 import { getAllSeasons } from "@/app/actions/season-actions";
-import { resolveSeasonId } from "@/lib/liga/resolve-season";
-import { resolveActiveMonth } from "@/lib/liga/resolve-month";
+import { resolveSeasonId } from "@/features/league/utils/season";
+import { resolveActiveMonth } from "@/features/league/utils/month";
 
 function buildMatchesAnswer(matches: Match[]) {
   const matchesByDay = Object.groupBy(matches, (match) =>
@@ -54,6 +54,7 @@ export async function matchesCommand(chatId: number, message: string) {
 
     if (!monthId) {
       await sendMessage(chatId, "Todavía no se han confirmado los partidos.");
+
       return;
     }
   } else {
@@ -64,6 +65,7 @@ export async function matchesCommand(chatId: number, message: string) {
         chatId,
         "Formato inválido. Usa MM/YYYY, por ejemplo: 09/2026.",
       );
+
       return;
     }
 
@@ -72,19 +74,23 @@ export async function matchesCommand(chatId: number, message: string) {
 
     if (month < 1 || month > 12) {
       await sendMessage(chatId, "El mes debe estar entre 01 y 12.");
+
       return;
     }
 
     let monthData;
+
     try {
       monthData = await getMonthByDate(month, year);
     } catch {
       await sendMessage(chatId, "Ha ocurrido un error obteniendo los datos.");
+
       return;
     }
 
     if (!monthData) {
       await sendMessage(chatId, "No existe ese mes en la liga.");
+
       return;
     }
 
@@ -95,6 +101,7 @@ export async function matchesCommand(chatId: number, message: string) {
 
   if (matches.length === 0) {
     await sendMessage(chatId, "No hay partidos confirmados para este mes.");
+
     return;
   }
 

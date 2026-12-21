@@ -17,138 +17,139 @@ import {
 } from "@/shared/components/ui/field";
 import { Input } from "@/shared/components/ui/input";
 import Link from "next/link";
-import { useState } from "react";
-import { AuthError, isAuthApiError } from "@supabase/supabase-js";
-import { authClientService } from "@/features/auth/service/auth-client-service";
+import { useState, useEffect, type ReactElement, type FormEvent } from "react";
+import { authClientService } from "../service/auth-client-service";
+import {
+  getAuthErrors,
+  expiredRecovery,
+  type AuthErrors,
+} from "@/features/auth/utils/auth-flows-error";
+import {
+  readPendingCode,
+  savePendingCode,
+  clearPendingCode,
+  type PendingCode,
+} from "../service/pending-code";
+import VerificationForm from "./verification-form";
 
-type FieldErrors = {
-  root?: string;
-  email?: string;
-};
-
-function getForgotPasswordFieldErrors(error: unknown): FieldErrors {
-  if (isAuthApiError(error)) {
-    return {
-      root: "No se pudo conectar. Revisa tu conexión e inténtalo de nuevo.",
-    };
-  }
-
-  const authError = error as AuthError;
-
-  switch (authError.code) {
-    case "email_address_invalid":
-      return { email: "Ese formato de correo no es válido." };
-
-    case "over_email_send_rate_limit":
-      return {
-        email:
-          "Se han enviado demasiados correos a esta dirección. Espera unos minutos.",
-      };
-
-    case "over_request_rate_limit":
-      return {
-        root: "Demasiados intentos. Espera un momento antes de volver a intentarlo.",
-      };
-
-    case "validation_failed":
-      return { root: "Revisa los datos introducidos e inténtalo de nuevo." };
-
-    default:
-      return { root: "Ha ocurrido un error. Inténtalo de nuevo." };
-  }
-}
-
-export function ForgotPasswordForm() {
+export function ForgotPasswordForm(): ReactElement {
   const [email, setEmail] = useState("");
-  const [errors, setErrors] = useState<FieldErrors>({});
-  const [success, setSuccess] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
+  const [errors, setErrors] = useState<AuthErrors>({});
+  const [isLoading, setLoading] = useState(false);
+  const [sent, setSent] = useState(false);
+  useEffect(() => {
+    function restore(): void {
+      if (new URLSearchParams(window.location.search).has("expired")) {
+        clearPendingCode("recovery");
+        setSent(false);
+        setErrors(expiredRecovery);
+        window.history.replaceState(
+          window.history.state,
+          "",
+          appRoutes.AUTH_FORGOT_PASSWORD,
+        );
 
-  const handleForgotPassword = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsLoading(true);
+        return;
+      }
+
+      const pending: PendingCode | null = readPendingCode("recovery");
+      setSent(!!pending);
+      if (pending) setEmail(pending.email);
+    }
+
+    restore();
+  }, []);
+
+  async function handleForgotPassword(
+    event: FormEvent<HTMLFormElement>,
+  ): Promise<void> {
+    event.preventDefault();
+    if (isLoading) return;
+
+    setLoading(true);
     setErrors({});
 
     try {
-      await authClientService.resetPassword(email);
-      setSuccess(true);
+      await authClientService.resetPassword(email.trim());
+      savePendingCode("recovery", email.trim());
+      setSent(true);
     } catch (error) {
-      setErrors(getForgotPasswordFieldErrors(error));
+      setErrors(getAuthErrors(error));
     } finally {
-      setIsLoading(false);
+      setLoading(false);
     }
-  };
+  }
+
+  if (sent)
+    return (
+      <Card>
+        <CardHeader>
+          <CardTitle className="text-2xl font-bold">
+            Verifica tu correo
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <VerificationForm
+            purpose="recovery"
+            onChangeEmail={() => {
+              clearPendingCode("recovery");
+              setSent(false);
+            }}
+          />
+        </CardContent>
+      </Card>
+    );
 
   return (
-    <>
-      {success ? (
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-2xl font-bold">
-              Comprueba tu correo
-            </CardTitle>
-            <CardDescription>Se han enviado las instrucciones.</CardDescription>
-          </CardHeader>
-          <CardContent>
-            Se te ha enviado un correo con las instrucciones para cambiar tu
-            contraseña.
-          </CardContent>
-          <CardContent className="text-muted-foreground">
-            Puedes cerrar esta ventana.
-          </CardContent>
-        </Card>
-      ) : (
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-2xl font-bold">
-              Cambia tu contraseña
-            </CardTitle>
-            <CardDescription>
-              Escribe tu email y te enviaremos un enlace para cambiar tu
-              contraseña.
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <form onSubmit={handleForgotPassword}>
-              <FieldGroup>
-                <Field data-invalid={!!errors.email}>
-                  <FieldLabel htmlFor="email">Email</FieldLabel>
-                  <Input
-                    id="email"
-                    type="email"
-                    placeholder="email@ejemplo.com"
-                    required
-                    aria-invalid={!!errors.email}
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                  />
-                  {errors.email && <FieldError>{errors.email}</FieldError>}
-                </Field>
+    <Card>
+      <CardHeader>
+        <CardTitle className="text-2xl font-bold">
+          Cambia tu contraseña
+        </CardTitle>
+        <CardDescription>
+          Introduce tu correo para recibir un código de seis cifras.
+        </CardDescription>
+      </CardHeader>
+      <CardContent>
+        <form onSubmit={handleForgotPassword}>
+          <FieldGroup>
+            <Field data-invalid={!!errors.email}>
+              <FieldLabel htmlFor="email">Correo electrónico</FieldLabel>
+              <Input
+                id="email"
+                type="email"
+                autoComplete="email"
+                placeholder="email@ejemplo.com"
+                required
+                aria-invalid={!!errors.email}
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+              />
+              {errors.email && <FieldError>{errors.email}</FieldError>}
+            </Field>
 
-                {errors.root && (
-                  <FieldError className="text-center">{errors.root}</FieldError>
-                )}
+            {errors.root && (
+              <FieldError className="text-center">{errors.root}</FieldError>
+            )}
 
-                <Field>
-                  <Button type="submit" disabled={isLoading}>
-                    {isLoading ? "Enviando..." : "Enviar enlace"}
-                  </Button>
-                </Field>
-              </FieldGroup>
+            <Field>
+              <Button type="submit" disabled={isLoading}>
+                {isLoading ? "Enviando..." : "Enviar código"}
+              </Button>
+            </Field>
+          </FieldGroup>
 
-              <div className="mt-4 text-center text-sm">
-                ¿Ya tienes cuenta?{" "}
-                <Link
-                  href={appRoutes.AUTH_LOGIN}
-                  className="underline underline-offset-4"
-                >
-                  Inicia Sesión
-                </Link>
-              </div>
-            </form>
-          </CardContent>
-        </Card>
-      )}
-    </>
+          <div className="mt-4 text-center text-sm">
+            ¿Ya tienes cuenta?{" "}
+            <Link
+              href={appRoutes.AUTH_LOGIN}
+              className="underline underline-offset-4"
+            >
+              Inicia sesión
+            </Link>
+          </div>
+        </form>
+      </CardContent>
+    </Card>
   );
 }

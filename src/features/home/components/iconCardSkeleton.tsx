@@ -3,6 +3,7 @@ import type { ReactElement } from "react";
 
 import IconCard from "./iconCard";
 import type { IconCardProps } from "./types";
+
 export default function IconCardSkeleton(
   props: Omit<IconCardProps, "title">,
 ): ReactElement {
