@@ -4,11 +4,11 @@ import MemberTableSkeleton from "@/features/members/components/admin/members-tab
 
 export default function Page() {
   return (
-    <>
-      <h1 className="text-4xl font-bold text-center pt-8">Socios</h1>
+    <div className="page-gutters flex min-w-0 flex-col gap-6 py-8">
+      <h1 className="type-page-title text-center">Socios</h1>
       <Suspense fallback={<MemberTableSkeleton />}>
         <MemberList />
       </Suspense>
-    </>
+    </div>
   );
 }

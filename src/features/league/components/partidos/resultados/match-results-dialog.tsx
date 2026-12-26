@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type ReactElement } from "react";
+import { Eye, RotateCw } from "lucide-react";
 import { getMatchResults } from "@/app/actions/match-actions";
 import type { SetWithParticipation } from "@/features/league/types/set";
 import { Button } from "@/shared/components/ui/button";
@@ -44,7 +45,10 @@ export default function MatchResultsDialog({
         if (open) void loadResults();
       }}
     >
-      <DialogTrigger render={<Button />}>Ver resultados</DialogTrigger>
+      <DialogTrigger render={<Button />}>
+        <Eye aria-hidden="true" data-icon="inline-start" />
+        Ver resultados
+      </DialogTrigger>
       <DialogContent className="max-h-[90dvh] grid-rows-[auto_minmax(0,1fr)] gap-4 p-4 sm:max-w-[min(60rem,calc(100vw-2rem))] sm:p-6">
         <DialogHeader className="pr-10">
           <DialogTitle>Resultados del partido</DialogTitle>
@@ -55,7 +59,7 @@ export default function MatchResultsDialog({
           aria-busy={results.status === "loading"}
         >
           {results.status === "loading" && (
-            <div className="grid gap-4 md:grid-cols-3">
+            <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,16rem),1fr))] gap-4 wrap-anywhere">
               <span className="sr-only">Cargando resultados del partido</span>
               {[1, 2, 3].map((set) => (
                 <SetCardSkeleton order={set} key={set} />
@@ -64,9 +68,12 @@ export default function MatchResultsDialog({
           )}
           {results.status === "error" && (
             <div className="flex flex-col items-center gap-4 py-6">
-              <p role="alert">Could not load match results.</p>
+              <p role="alert">
+                No se han podido cargar los resultados del partido.
+              </p>
               <Button variant="outline" onClick={loadResults}>
-                Try again
+                <RotateCw aria-hidden="true" data-icon="inline-start" />
+                Volver a intentar
               </Button>
             </div>
           )}

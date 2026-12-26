@@ -1,5 +1,6 @@
 "use client";
 
+import { Check, Send } from "lucide-react";
 import { useEffect, useState, type ReactElement, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -32,6 +33,7 @@ import {
   FieldLabel,
 } from "@/shared/components/ui/field";
 import { Button } from "@/shared/components/ui/button";
+import { PendingButton } from "@/shared/components/pending-button";
 
 const slots = [0, 1, 2, 3, 4, 5];
 
@@ -144,7 +146,7 @@ export default function VerificationForm({
     </Button>
   ) : (
     <Link
-      className="text-center text-sm underline"
+      className="action-feedback text-center text-sm underline"
       href={appRoutes.AUTH_SIGN_UP}
       onClick={() => clearPendingCode(purpose)}
     >
@@ -173,7 +175,7 @@ export default function VerificationForm({
           <InputOTP
             id="otp"
             aria-invalid={!!message}
-            containerClassName="justify-center"
+            containerClassName="min-w-0 justify-center"
             autoComplete="one-time-code"
             inputMode="numeric"
             pattern={REGEXP_ONLY_DIGITS}
@@ -185,29 +187,34 @@ export default function VerificationForm({
             maxLength={slots.length}
             disabled={!!busy}
           >
-            <InputOTPGroup>
+            <InputOTPGroup className="min-w-0">
               {slots.map((index: number) => (
-                <InputOTPSlot key={index} index={index} />
+                <InputOTPSlot key={index} index={index} className="min-w-0" />
               ))}
             </InputOTPGroup>
           </InputOTP>
           {message && <FieldError>{message}</FieldError>}
         </Field>
-        <Button type="submit" disabled={!!busy || code.length !== slots.length}>
-          {busy === "verify" ? "Verificando…" : "Verificar código"}
-        </Button>
-        <Button
+        <PendingButton
+          type="submit"
+          pending={busy === "verify"}
+          pendingLabel="Verificando…"
+          disabled={busy === "resend" || code.length !== slots.length}
+        >
+          <Check aria-hidden="true" data-icon="inline-start" />
+          Verificar código
+        </PendingButton>
+        <PendingButton
+          pending={busy === "resend"}
+          pendingLabel="Enviando…"
           type="button"
           variant="outline"
           disabled={!!busy || cooldown > 0}
           onClick={handleResend}
         >
-          {busy === "resend"
-            ? "Enviando…"
-            : cooldown
-              ? "Reenviar en " + cooldown + " s"
-              : "Reenviar código"}
-        </Button>
+          <Send aria-hidden="true" data-icon="inline-start" />
+          {cooldown ? "Reenviar en " + cooldown + " s" : "Reenviar código"}
+        </PendingButton>
         {changeEmail}
       </FieldGroup>
     </form>

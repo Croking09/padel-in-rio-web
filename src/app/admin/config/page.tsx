@@ -25,28 +25,31 @@ async function MaintenanceSection(): Promise<ReactElement> {
 
 export default function SettingsPage(): ReactElement {
   return (
-    <div className="flex flex-col gap-6 px-4 py-8 md:px-8 lg:px-24">
-      <h1 className="text-center text-4xl font-bold">Configuración</h1>
+    <div className="page-gutters flex flex-col gap-6 py-8">
+      <h1 className="type-page-title text-center">Configuración</h1>
       <Suspense
         fallback={
           <Card aria-busy="true">
             <CardHeader>
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <CardTitle className="flex items-center gap-2">
+                <CardTitle className="type-card-title flex items-center gap-2">
                   <Wrench className="size-5" />
                   Mantenimiento
                 </CardTitle>
-                <Skeleton className="h-9 w-28" />
+                <Skeleton className="button-height w-28" />
               </div>
             </CardHeader>
             <CardContent>
-              <div className="divide-y">
+              <div className="@container/routes divide-y">
                 {[1, 2].map((row) => (
-                  <div key={row} className="flex items-center gap-2 py-3">
-                    <Skeleton className="mr-auto h-5 w-1/3" />
+                  <div
+                    key={row}
+                    className="grid grid-cols-[1fr_auto_auto] items-center gap-3 py-3 @sm/routes:grid-cols-[minmax(0,1fr)_auto_auto_auto]"
+                  >
+                    <Skeleton className="col-span-full h-5 w-1/2 @sm/routes:col-span-1" />
                     <Skeleton className="h-5 w-8 rounded-full" />
-                    <Skeleton className="size-9" />
-                    <Skeleton className="size-9" />
+                    <Skeleton className="button-square" />
+                    <Skeleton className="button-square" />
                   </div>
                 ))}
               </div>

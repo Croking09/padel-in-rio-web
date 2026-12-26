@@ -1,4 +1,6 @@
 import type { ReactElement } from "react";
+import { Check } from "lucide-react";
+import { PendingButton } from "@/shared/components/pending-button";
 import { Button } from "@/shared/components/ui/button";
 import {
   AlertDialog,
@@ -9,7 +11,6 @@ import {
   AlertDialogHeader,
   AlertDialogFooter,
   AlertDialogCancel,
-  AlertDialogAction,
 } from "@/shared/components/ui/alert-dialog";
 
 type ConfirmationDialogProps = {
@@ -25,9 +26,10 @@ export default function ConfirmationDialog({
 
   return (
     <AlertDialog>
-      <AlertDialogTrigger
-        render={<Button disabled={pending}>{label}</Button>}
-      />
+      <AlertDialogTrigger render={<Button disabled={pending} />}>
+        <Check aria-hidden="true" data-icon="inline-start" />
+        {label}
+      </AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle>¿Confirmar los partidos?</AlertDialogTitle>
@@ -38,9 +40,14 @@ export default function ConfirmationDialog({
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel disabled={pending}>Cancelar</AlertDialogCancel>
-          <AlertDialogAction disabled={pending} onClick={onConfirm}>
-            {pending ? "Guardando…" : label}
-          </AlertDialogAction>
+          <PendingButton
+            pending={pending}
+            pendingLabel="Guardando…"
+            onClick={onConfirm}
+          >
+            <Check aria-hidden="true" data-icon="inline-start" />
+            {label}
+          </PendingButton>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>

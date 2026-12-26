@@ -5,9 +5,9 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { registerToTournament } from "@/app/actions/inscription-actions";
 import { Input } from "@/shared/components/ui/input";
-import { Button } from "@/shared/components/ui/button";
+import { Check } from "lucide-react";
+import { PendingButton } from "@/shared/components/pending-button";
 import { toast } from "sonner";
-import { Loader2 } from "lucide-react";
 import {
   Select,
   SelectContent,
@@ -90,7 +90,7 @@ export default function InscriptionForm({
   return (
     <form
       onSubmit={handleSubmit}
-      className="flex flex-col gap-4 mb-8 items-center md:w-1/2 mx-auto px-4 md:px-0"
+      className="flex flex-col gap-4 mb-8 items-center @container mx-auto w-full max-w-2xl"
     >
       <FieldGroup className="w-full">
         {categoriesNeeded && (
@@ -120,8 +120,8 @@ export default function InscriptionForm({
           </Field>
         )}
 
-        <div className="flex flex-col md:flex-row gap-4 md:gap-8 w-full justify-between">
-          <Card className="p-4 md:w-1/2">
+        <div className="grid w-full grid-cols-1 gap-4 @lg:grid-cols-2">
+          <Card className="min-w-0 p-4">
             <Field>
               <FieldLabel htmlFor="player_1_full_name">
                 Jugador 1 <span className="text-destructive">*</span>
@@ -139,7 +139,7 @@ export default function InscriptionForm({
             </Field>
           </Card>
 
-          <Card className="p-4 md:w-1/2">
+          <Card className="min-w-0 p-4">
             <Field>
               <FieldLabel htmlFor="player_2_full_name">
                 Jugador 2 <span className="text-destructive">*</span>
@@ -177,16 +177,15 @@ export default function InscriptionForm({
           </FieldDescription>
         </Field>
 
-        <Button className="w-fit mx-auto" type="submit" disabled={isSubmitting}>
-          {isSubmitting ? (
-            <>
-              <Loader2 className="w-4 h-4 animate-spin" />
-              Enviando...
-            </>
-          ) : (
-            "Confirmar Inscripción"
-          )}
-        </Button>
+        <PendingButton
+          className="w-fit mx-auto"
+          type="submit"
+          pending={isSubmitting}
+          pendingLabel="Enviando…"
+        >
+          <Check aria-hidden="true" data-icon="inline-start" />
+          Confirmar inscripción
+        </PendingButton>
       </FieldGroup>
     </form>
   );

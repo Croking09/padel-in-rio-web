@@ -26,12 +26,12 @@ export default function SetCard({
   return (
     <Card className="py-0 gap-0">
       <CardHeader className="px-4 py-2 border-b gap-0 [.border-b]:pb-2">
-        <CardTitle className="font-bold text-lg">{title}</CardTitle>
+        <CardTitle>{title}</CardTitle>
       </CardHeader>
 
       <CardContent className="space-y-4 p-4">
-        <div className="flex items-center justify-between pr-4">
-          <div className="space-y-2">
+        <div className="flex items-center justify-between gap-2 tabular-nums">
+          <div className="min-w-0 space-y-2 wrap-anywhere">
             {team1.players.map((player) => (
               <p
                 key={player.id}
@@ -56,8 +56,8 @@ export default function SetCard({
           <Separator className="flex-1" />
         </div>
 
-        <div className="flex items-center justify-between pr-4">
-          <div className="space-y-2">
+        <div className="flex items-center justify-between gap-2 tabular-nums">
+          <div className="min-w-0 space-y-2 wrap-anywhere">
             {team2.players.map((player) => (
               <p
                 key={player.id}

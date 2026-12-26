@@ -10,40 +10,45 @@ import MapSection from "@/features/home/components/mapSection";
 export default function Home() {
   return (
     <>
-      <section>
+      <section className="home-hero">
         <Suspense
-          fallback={<Skeleton className="h-120 w-full rounded-none md:h-130" />}
+          fallback={
+            <Skeleton className="h-(--hero-height) w-full rounded-none" />
+          }
         >
           <Carousel />
         </Suspense>
       </section>
 
-      <section className="mx-auto grid grid-cols-1 w-[40%] gap-8 py-8 md:grid-cols-2 md:w-1/2 md:place-items-center xl:grid-cols-4">
-        <IconCardFromBD type="socios" icon={<UserRound />} />
+      <section
+        aria-label="Pádel in Río en cifras"
+        className="@container page-gutters py-8"
+      >
+        <div className="grid justify-center gap-6 grid-cols-[minmax(0,9rem)] @min-[17rem]:grid-cols-[repeat(2,minmax(0,9rem))] @min-[38rem]:grid-cols-[repeat(4,minmax(0,9rem))] @min-[38rem]:gap-8 @min-[45rem]:gap-12">
+          <IconCardFromBD type="socios" icon={<UserRound />} />
 
-        <IconCardFromBD type="torneos" icon={<Trophy />} />
+          <IconCardFromBD type="torneos" icon={<Trophy />} />
 
-        <IconCardFromBD type="ligas" icon={<Award />} />
+          <IconCardFromBD type="ligas" icon={<Award />} />
 
-        <IconCard title=">1000" subtitle="CLASES" icon={<Dumbbell />} />
+          <IconCard title=">1000" subtitle="CLASES" icon={<Dumbbell />} />
+        </div>
       </section>
 
       <div className="w-2/3 mx-auto">
         <Separator />
       </div>
 
-      <section className="flex flex-col items-center justify-center font-bold py-8">
+      <section className="page-gutters flex flex-col items-center justify-center py-8">
         <div className="flex flex-col gap-4 items-center justify-center pb-8">
-          <h1 className="text-center text-4xl">NUESTRA CASA</h1>
-          <p className="text-center text-muted-foreground text-sm mb-2 px-8">
+          <h1 className="text-center type-display">Nuestra casa</h1>
+          <p className="text-center text-muted-foreground text-sm mb-2">
             Bienvenidos a &quot;La Central&quot;, donde jugamos y entrenamos
             casi todos los días.
           </p>
         </div>
 
-        <div className="w-full md:px-4">
-          <MapSection />
-        </div>
+        <MapSection />
       </section>
     </>
   );

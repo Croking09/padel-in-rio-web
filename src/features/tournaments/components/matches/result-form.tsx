@@ -1,11 +1,12 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { MinusIcon, PlusIcon, TrophyIcon } from "lucide-react";
+import { MinusIcon, Plus, Save } from "lucide-react";
 import { toast } from "sonner";
 
 import { updateMatch } from "@/app/actions/tournament-match-actions";
 
+import { PendingButton } from "@/shared/components/pending-button";
 import { Button } from "@/shared/components/ui/button";
 import {
   Dialog,
@@ -50,57 +51,57 @@ export default function ResultForm({
     setResult((prev) => prev.filter((_, i) => i !== index));
   };
 
-  const resetForm = () => {
-    setResult([[0, 0]]);
+  const handleOpenChange = (next: boolean): void => {
+    if (isPending) return;
+
+    setOpen(next);
+    if (!next) setResult([[0, 0]]);
   };
 
   const handleAccept = () => {
+    if (isPending) return;
+
     startTransition(async () => {
-      const response = await updateMatch(matchId, tournamentId, {
-        result,
-      });
+      try {
+        const response = await updateMatch(matchId, tournamentId, {
+          result,
+        });
 
-      if (!response.success) {
-        toast.error(response.error);
+        if (!response.success) {
+          toast.error(response.error);
 
-        return;
+          return;
+        }
+
+        toast.success("Resultado guardado con éxito");
+        setResult([[0, 0]]);
+        setOpen(false);
+      } catch {
+        toast.error("No se pudo confirmar el guardado. Revisa el partido.");
       }
-
-      toast.success("Resultado guardado con éxito");
-      resetForm();
-      setOpen(false);
     });
   };
 
   return (
-    <Dialog
-      open={open}
-      onOpenChange={(value) => {
-        setOpen(value);
-
-        if (!value) {
-          resetForm();
-        }
-      }}
-    >
+    <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogTrigger
         render={
           <Button>
-            <TrophyIcon />
+            <Plus aria-hidden="true" data-icon="inline-start" />
             Añadir resultado
           </Button>
         }
       />
 
-      <DialogContent>
+      <DialogContent showCloseButton={!isPending} aria-busy={isPending}>
         <DialogHeader>
           <DialogTitle className="text-xl font-semibold">
             Resultado del partido
           </DialogTitle>
         </DialogHeader>
 
-        <div className="space-y-4">
-          <div className="flex items-start justify-center gap-3 text-center">
+        <div className="@container min-w-0 space-y-4">
+          <div className="flex items-start justify-center gap-3 text-center wrap-anywhere">
             <span>{pair1.join(" / ")}</span>
             <span className="text-muted-foreground">vs</span>
             <span>{pair2.join(" / ")}</span>
@@ -110,15 +111,18 @@ export default function ResultForm({
             {result.map((_, index) => (
               <div
                 key={index}
-                className="flex items-center rounded-lg border p-4"
+                className="grid grid-cols-[1fr_auto] items-center gap-2 rounded-lg border p-3 @xs:grid-cols-[auto_1fr_auto]"
               >
                 <span className="text-sm font-medium text-muted-foreground">
                   Set {index + 1}
                 </span>
 
-                <div className="mx-auto flex items-center gap-2">
+                <div className="col-span-2 row-start-2 mx-auto flex items-center gap-2 @xs:col-span-1 @xs:row-start-auto">
                   <Input
-                    aria-label={"Set " + (index + 1) + ", team 1 score"}
+                    disabled={isPending}
+                    aria-label={
+                      "Set " + (index + 1) + ", puntos de la pareja 1"
+                    }
                     type="number"
                     min={0}
                     max={99}
@@ -130,7 +134,10 @@ export default function ResultForm({
                   <span className="text-muted-foreground">-</span>
 
                   <Input
-                    aria-label={"Set " + (index + 1) + ", team 2 score"}
+                    disabled={isPending}
+                    aria-label={
+                      "Set " + (index + 1) + ", puntos de la pareja 2"
+                    }
                     type="number"
                     min={0}
                     max={99}
@@ -146,7 +153,7 @@ export default function ResultForm({
                       type="button"
                       variant="destructive"
                       size="icon"
-                      aria-label={"Remove set " + (index + 1)}
+                      aria-label={"Eliminar set " + (index + 1)}
                       onClick={() => removeSet(index)}
                       disabled={isPending}
                     >
@@ -166,7 +173,7 @@ export default function ResultForm({
             onClick={addSet}
             disabled={isPending}
           >
-            <PlusIcon />
+            <Plus aria-hidden="true" data-icon="inline-start" />
             Añadir set
           </Button>
         </div>
@@ -175,15 +182,21 @@ export default function ResultForm({
           <Button
             type="button"
             variant="secondary"
-            onClick={() => setOpen(false)}
+            onClick={() => handleOpenChange(false)}
             disabled={isPending}
           >
             Cancelar
           </Button>
 
-          <Button type="button" onClick={handleAccept} disabled={isPending}>
-            {isPending ? "Guardando..." : "Aceptar"}
-          </Button>
+          <PendingButton
+            type="button"
+            onClick={handleAccept}
+            pending={isPending}
+            pendingLabel="Guardando…"
+          >
+            <Save aria-hidden="true" data-icon="inline-start" />
+            Guardar resultado
+          </PendingButton>
         </DialogFooter>
       </DialogContent>
     </Dialog>

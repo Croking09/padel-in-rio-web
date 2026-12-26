@@ -30,11 +30,11 @@ export default async function Page({
 
   return (
     <>
-      <h1 className="py-8 text-center text-4xl font-bold">
+      <h1 className="page-gutters py-8 text-center type-page-title wrap-anywhere">
         Inscripción para: {tournament.name}
       </h1>
 
-      <div className="flex flex-col items-center gap-4">
+      <div className="page-gutters flex flex-col items-center gap-4">
         <div className="text-center">
           <p>
             Solo <strong className="underline">una</strong> persona por pareja

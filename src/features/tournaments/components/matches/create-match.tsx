@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { PlusIcon } from "lucide-react";
+import { Plus } from "lucide-react";
 
 import { createMatch } from "@/app/actions/tournament-match-actions";
 import { Button } from "@/shared/components/ui/button";
@@ -41,7 +41,7 @@ export default function CreateMatch({
       <DialogTrigger
         render={
           <Button>
-            <PlusIcon />
+            <Plus aria-hidden="true" data-icon="inline-start" />
             Crear partido
           </Button>
         }

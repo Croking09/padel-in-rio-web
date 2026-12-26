@@ -1,24 +1,28 @@
 import Link from "next/link";
-import { MapPin, Navigation, X } from "lucide-react";
+import type { Ref } from "react";
+import { CalendarCheck, MapPin, Navigation, X } from "lucide-react";
 import { Card, CardContent } from "@/shared/components/ui/card";
 import { Button } from "@/shared/components/ui/button";
 import { CLUB_ADDRESS, directionsUrl } from "./location";
 import { buttonVariants } from "@/shared/components/ui/button";
 
 interface LocationCardProps {
+  closeRef?: Ref<HTMLButtonElement>;
   onClose?: () => void;
 }
 
-export default function LocationCard({ onClose }: LocationCardProps) {
+export default function LocationCard({ closeRef, onClose }: LocationCardProps) {
   return (
     <Card
       surface="overlay"
-      className="relative w-full [--glass-opacity:74%] sm:w-80"
+      size="sm"
+      className="relative w-full [--glass-opacity:var(--glass-opacity-floating)]"
     >
       {onClose && (
         <Button
-          size="icon-sm"
-          aria-label="Close location details"
+          ref={closeRef}
+          size="icon"
+          aria-label="Ocultar información del lugar"
           variant="ghost"
           onClick={onClose}
           className="absolute top-2 right-2 rounded-full"
@@ -27,16 +31,16 @@ export default function LocationCard({ onClose }: LocationCardProps) {
         </Button>
       )}
 
-      <CardContent className="flex flex-col gap-4">
+      <CardContent className="@container flex flex-col gap-3 wrap-anywhere">
         <div>
-          <h2 className="text-xl font-bold">La Central</h2>
+          <h2 className="type-card-title pr-10">La Central</h2>
           <p className="flex items-start gap-2 mt-2 text-sm">
             <MapPin className="w-4 h-4 shrink-0" />
             <span>{CLUB_ADDRESS}</span>
           </p>
         </div>
 
-        <div className="flex flex-col gap-2">
+        <div className="grid gap-2 @min-[17rem]:grid-cols-[3fr_2fr]">
           <Link
             href={directionsUrl}
             target="_blank"
@@ -46,7 +50,7 @@ export default function LocationCard({ onClose }: LocationCardProps) {
               size: "default",
             })}
           >
-            <Navigation className="w-4 h-4" />
+            <Navigation aria-hidden="true" data-icon="inline-start" />
             Cómo llegar
           </Link>
 
@@ -56,6 +60,7 @@ export default function LocationCard({ onClose }: LocationCardProps) {
             rel="noreferrer"
             className={buttonVariants({ variant: "default", size: "default" })}
           >
+            <CalendarCheck aria-hidden="true" data-icon="inline-start" />
             Reserva
           </Link>
         </div>

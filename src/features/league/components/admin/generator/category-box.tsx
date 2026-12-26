@@ -63,7 +63,7 @@ export default function CategoryBox({
         drop(node);
       }}
       className={cn(
-        "relative gap-0 py-0 transition-colors",
+        "@container/category relative min-w-0 gap-0 py-0 wrap-anywhere transition-colors duration-fast ease-state",
         highlight && "ring-primary",
         over && canDrop && "bg-accent",
       )}
@@ -76,11 +76,11 @@ export default function CategoryBox({
           </Badge>
         </CardAction>
       </CardHeader>
-      <CardContent className="grid grid-cols-2 gap-2 p-2">
+      <CardContent className="grid grid-cols-1 @min-[21rem]/category:grid-cols-2 gap-2 p-2">
         {assigned.map((player) => (
           <div
             key={player.id}
-            className="relative z-1 flex min-w-0 items-center rounded-lg border bg-secondary px-1"
+            className="relative z-1 flex min-h-10 pointer-coarse:min-h-12 min-w-0 items-center rounded-lg border bg-secondary px-1"
           >
             <DraggablePlayers
               source={index}
@@ -89,7 +89,7 @@ export default function CategoryBox({
             />
             <Button
               variant="ghost"
-              size="icon-sm"
+              size="icon"
               aria-label={"Quitar a " + player.full_name + " de " + name}
               onClick={() => onMove([player.id], null)}
             >
@@ -101,7 +101,7 @@ export default function CategoryBox({
           <div
             key={"slot-" + slot}
             aria-hidden="true"
-            className="flex h-10 items-center justify-center rounded-lg border border-dashed text-xs text-muted-foreground"
+            className="flex min-h-10 pointer-coarse:min-h-12 items-center justify-center rounded-lg border border-dashed text-xs text-muted-foreground"
           >
             Cupo libre
           </div>
@@ -111,7 +111,7 @@ export default function CategoryBox({
         <button
           type="button"
           aria-label={"Asignar selección a " + name}
-          className="absolute inset-0 rounded-xl hover:bg-primary/5 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+          className="absolute inset-0 rounded-xl transition-colors duration-fast ease-state hover:bg-primary/5 active:bg-primary/15 focus-visible:inset-ring-2 focus-visible:inset-ring-ring focus-visible:outline-none"
           onClick={() =>
             onMove(
               selected.map((player) => player.id),

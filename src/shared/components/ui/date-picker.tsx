@@ -32,6 +32,10 @@ export default function DatePicker({
   icon,
   withTime = false,
 }: Props) {
+  const dateText: string = value
+    ? format(value, "dd/MM/yyyy", { locale: es })
+    : "Selecciona una fecha";
+
   const handleDateSelect = (selected: Date | undefined) => {
     if (!selected) {
       onChange(undefined);
@@ -76,35 +80,35 @@ export default function DatePicker({
   };
 
   return (
-    <div className="grid gap-2">
+    <div className="@container/date-picker grid min-w-0 grid-cols-1 gap-2">
       <Label className="flex items-center gap-2 font-bold">
         {icon}
         {label}
         {required && <span className="text-destructive">*</span>}
       </Label>
 
-      <div className="flex gap-2">
+      <div className="flex min-w-0 flex-col gap-2 @xs/date-picker:flex-row">
         <Popover>
           <PopoverTrigger
             render={
               <Button
                 type="button"
                 variant="outline"
+                aria-label={`${label}, ${dateText}`}
                 data-empty={!value}
-                className="flex-1 justify-start text-left font-normal data-[empty=true]:text-muted-foreground"
+                className="min-w-0 justify-start text-left font-normal data-[empty=true]:text-muted-foreground @xs/date-picker:flex-1"
               />
             }
           >
-            <CalendarIcon className="mr-2 h-4 w-4" />
+            <CalendarIcon className="size-4" />
 
-            {value ? (
-              format(value, "dd/MM/yyyy", { locale: es })
-            ) : (
-              <span>Selecciona una fecha</span>
-            )}
+            <span className="truncate">{dateText}</span>
           </PopoverTrigger>
 
-          <PopoverContent className="w-auto p-0" align="start">
+          <PopoverContent
+            className="w-auto max-w-(--available-width) max-h-(--available-height) overflow-auto overscroll-contain p-0"
+            align="start"
+          >
             <Calendar
               mode="single"
               selected={value}
@@ -117,8 +121,9 @@ export default function DatePicker({
         {withTime && (
           <Input
             type="time"
+            aria-label={`Hora de ${label}`}
             step="60"
-            className="w-fit appearance-none bg-background [&::-webkit-calendar-picker-indicator]:hidden [&::-webkit-calendar-picker-indicator]:appearance-none"
+            className="appearance-none bg-background @xs/date-picker:w-fit @xs/date-picker:shrink-0 [&::-webkit-calendar-picker-indicator]:hidden [&::-webkit-calendar-picker-indicator]:appearance-none"
             value={value ? format(value, "HH:mm") : ""}
             onChange={handleTimeChange}
           />

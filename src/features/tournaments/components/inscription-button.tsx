@@ -34,7 +34,7 @@ export default function InscriptionButton({
       href={appRoutes.tournamentRegistration(tournamentId)}
       className={buttonVariants({ variant: "default", size: "default" })}
     >
-      <UserRoundPen />
+      <UserRoundPen aria-hidden="true" data-icon="inline-start" />
       Inscribirse
     </Link>
   );

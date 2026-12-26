@@ -47,15 +47,13 @@ export default async function Page({
 
   return (
     <>
-      <div className="flex flex-col md:grid md:grid-cols-3 items-center py-8 md:px-8 lg:px-24">
-        <div />
+      <div className="page-gutters flex flex-col items-center gap-4 py-8 sm:flex-row sm:justify-between lg:grid lg:grid-cols-[1fr_auto_1fr]">
+        <div className="hidden lg:block" />
 
-        <h1 className="text-4xl font-bold text-center pb-4 md:pb-0">
-          Partidos de Liga
-        </h1>
+        <h1 className="type-page-title text-center">Partidos de Liga</h1>
 
         {months.length > 0 ? (
-          <div className="justify-self-end">
+          <div className="min-w-0 max-w-full justify-self-end">
             <MonthSelector months={months} currentMonthId={currentMonthId} />
           </div>
         ) : (
@@ -63,7 +61,7 @@ export default async function Page({
         )}
       </div>
 
-      <div className="px-4 md:px-8 lg:px-24 pb-8">
+      <div className="page-gutters pb-8">
         {emptyState ?? (
           <div className="space-y-8">
             {Object.entries(groupedMatches)
@@ -80,7 +78,7 @@ export default async function Page({
                 return (
                   <div key={day} className="space-y-8">
                     <div className="flex items-center gap-4">
-                      <h2 className="text-2xl font-bold min-w-max">
+                      <h2 className="type-section-title min-w-max">
                         Jornada {day}
                       </h2>
                       <div className="w-full">
@@ -88,7 +86,7 @@ export default async function Page({
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div className="competition-grid gap-6">
                       {Object.entries(groupedByCategory)
                         .sort(
                           ([, categoryMatchesA], [, categoryMatchesB]) =>
@@ -101,7 +99,7 @@ export default async function Page({
                             className="flex flex-col overflow-hidden py-0 gap-0"
                           >
                             <CardHeader className="px-4 py-2 border-b gap-0 [.border-b]:pb-2">
-                              <CardTitle className="font-bold text-lg">
+                              <CardTitle className="wrap-anywhere">
                                 {category}
                               </CardTitle>
                             </CardHeader>

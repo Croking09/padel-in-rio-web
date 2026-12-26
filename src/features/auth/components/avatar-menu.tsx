@@ -66,9 +66,11 @@ export function AvatarMenu({
           </Button>
         }
       />
-      <DropdownMenuContent className="w-fit">
+      <DropdownMenuContent className="w-fit max-w-(--available-width)">
         <DropdownMenuGroup>
-          <DropdownMenuItem>{email}</DropdownMenuItem>
+          <DropdownMenuItem className="min-w-0 wrap-anywhere whitespace-normal">
+            {email}
+          </DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         {admin && (

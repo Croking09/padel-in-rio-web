@@ -47,15 +47,15 @@ export default function PreviewStep({
   return (
     <section
       aria-label="Vista previa de partidos"
-      className="flex flex-col gap-6"
+      className="@container flex min-w-0 flex-col gap-6"
     >
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-col gap-2 @min-[22rem]:flex-row @min-[22rem]:flex-wrap">
         <Button variant="outline" onClick={onBack}>
-          <ArrowLeft data-icon="inline-start" />
+          <ArrowLeft aria-hidden="true" data-icon="inline-start" />
           Volver a la asignación
         </Button>
         <Button variant="secondary" onClick={onRegenerate}>
-          <RefreshCw data-icon="inline-start" />
+          <RefreshCw aria-hidden="true" data-icon="inline-start" />
           Regenerar
         </Button>
       </div>

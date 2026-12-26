@@ -54,6 +54,13 @@ function Carousel({
   const [carouselRef, api] = useEmblaCarousel(
     {
       ...opts,
+      breakpoints: {
+        ...opts?.breakpoints,
+        "(prefers-reduced-motion: reduce)": {
+          ...opts?.breakpoints?.["(prefers-reduced-motion: reduce)"],
+          duration: 0,
+        },
+      },
       axis: orientation === "horizontal" ? "x" : "y",
     },
     plugins,
@@ -122,7 +129,7 @@ function Carousel({
         onKeyDownCapture={handleKeyDown}
         className={cn("relative", className)}
         role="region"
-        aria-roledescription="carousel"
+        aria-roledescription="carrusel"
         data-slot="carousel"
         {...props}
       >
@@ -159,7 +166,7 @@ function CarouselItem({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       role="group"
-      aria-roledescription="slide"
+      aria-roledescription="diapositiva"
       data-slot="carousel-item"
       className={cn(
         "min-w-0 shrink-0 grow-0 basis-full",
@@ -196,7 +203,7 @@ function CarouselPrevious({
       {...props}
     >
       <ChevronLeftIcon />
-      <span className="sr-only">Previous slide</span>
+      <span className="sr-only">Diapositiva anterior</span>
     </Button>
   );
 }
@@ -226,7 +233,7 @@ function CarouselNext({
       {...props}
     >
       <ChevronRightIcon />
-      <span className="sr-only">Next slide</span>
+      <span className="sr-only">Diapositiva siguiente</span>
     </Button>
   );
 }

@@ -1,5 +1,6 @@
 import { appRoutes } from "@/lib/app-routes";
 import Link from "next/link";
+import { Check, Plus } from "lucide-react";
 import { buttonVariants } from "@/shared/components/ui/button";
 import { Card } from "@/shared/components/ui/card";
 import { Separator } from "@/shared/components/ui/separator";
@@ -32,6 +33,7 @@ async function AdminMatchLink({
   if (!resultIds) return null;
 
   const hasResults = resultIds.has(matchId);
+  const Icon = hasResults ? Check : Plus;
 
   return (
     <Link
@@ -41,6 +43,7 @@ async function AdminMatchLink({
         size: "default",
       })}
     >
+      <Icon aria-hidden="true" data-icon="inline-start" />
       {hasResults ? "Registrado" : "Introducir resultados"}
     </Link>
   );
@@ -58,7 +61,7 @@ export default function MatchCard({
       <div className="grid grid-cols-2 gap-4">
         {match.players.map((player) => (
           <div key={player.id} className="flex flex-col">
-            <span className="font-semibold">
+            <span className="font-semibold wrap-anywhere">
               {player.nickname || player.full_name}
             </span>
           </div>

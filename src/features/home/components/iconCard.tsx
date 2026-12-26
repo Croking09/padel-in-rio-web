@@ -6,18 +6,16 @@ export default function IconCard({ title, subtitle, icon }: IconCardProps) {
   return (
     <Card
       surface="inset"
-      className="aspect-square md:h-36 overflow-hidden transition-transform duration-300 hover:scale-105"
+      size="sm"
+      className="aspect-square w-full max-w-36 min-w-0 justify-center py-3"
     >
-      <CardContent className="flex h-full flex-col items-center justify-center gap-4 p-0">
-        <div className="flex items-center justify-center rounded-full p-2 transition-colors duration-300">
-          {cloneElement(icon, {
-            className: "w-10 h-10 text-primary",
-            strokeWidth: 2,
-          })}
-        </div>
-
+      <CardContent className="flex flex-col items-center justify-center gap-3 px-3 wrap-anywhere">
+        {cloneElement(icon, {
+          className: "w-10 h-10 text-primary",
+          strokeWidth: 2,
+        })}
         <div className="flex flex-col items-center text-center leading-tight">
-          <div className="text-2xl font-bold">{title}</div>
+          <div className="text-2xl font-bold tabular-nums">{title}</div>
           <span className="text-xs font-medium uppercase tracking-wide">
             {subtitle}
           </span>

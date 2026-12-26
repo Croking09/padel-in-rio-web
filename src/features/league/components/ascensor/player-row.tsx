@@ -23,7 +23,7 @@ export function PlayerRow({
   return (
     <TableRow
       className={cn(
-        "border-b transition-none hover:bg-transparent",
+        "border-b",
         isTop &&
           "bg-linear-to-r from-success/15 from-0% via-success/10 via-20% to-transparent to-75%",
 
@@ -32,11 +32,11 @@ export function PlayerRow({
         !isTop && !isBottom && zebra && "bg-muted/50",
       )}
     >
-      <TableCell className="w-10 text-center text-muted-foreground">
+      <TableCell className="text-center text-muted-foreground">
         {index + 1}
       </TableCell>
 
-      <TableCell>
+      <TableCell className="whitespace-normal wrap-anywhere">
         <span className="font-medium text-foreground">
           {player.nickname ?? player.full_name}
         </span>

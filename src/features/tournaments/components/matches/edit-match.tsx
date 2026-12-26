@@ -37,7 +37,7 @@ export default function EditMatch({
       <DialogTrigger
         render={
           <Button variant="outline">
-            <PencilIcon />
+            <PencilIcon aria-hidden="true" data-icon="inline-start" />
             Editar
           </Button>
         }

@@ -1,22 +1,14 @@
 import { Suspense, type ReactNode } from "react";
-import Link from "next/link";
-import { buttonVariants } from "@/shared/components/ui/button";
+import { SectionLinkItem } from "@/shared/components/section-link-item";
 import { isAdmin } from "@/lib/auth/permissions";
 import { authServerService } from "@/features/auth/service/auth-server-service";
-import NavigationFeedback from "@/shared/components/navigation-feedback";
 
 type SectionLink = { href: string; label: string };
 
 function SectionLinks({ links }: { links: SectionLink[] }) {
   return links.map(({ href, label }) => (
-    <li key={href}>
-      <Link
-        href={href}
-        className={buttonVariants({ variant: "ghost", size: "xs" })}
-      >
-        {label}
-        <NavigationFeedback />
-      </Link>
+    <li key={href} className="shrink-0 last:pr-1">
+      <SectionLinkItem href={href} label={label} />
     </li>
   ));
 }
@@ -37,8 +29,11 @@ export default function SectionNav({
   children?: ReactNode;
 }) {
   return (
-    <nav className="p-2 bg-muted flex flex-col md:flex-row md:items-center justify-between gap-2 md:gap-4 has-[ul:empty]:hidden">
-      <ul className="flex gap-2 overflow-x-scroll md:overflow-x-auto [&>li]:py-1">
+    <nav
+      aria-label="Secciones"
+      className="page-gutters flex flex-col gap-1 bg-muted py-1 has-[ul:empty]:hidden sm:flex-row sm:items-center sm:justify-between"
+    >
+      <ul className="flex min-w-0 gap-1 overflow-x-auto overflow-y-hidden overscroll-x-contain [scrollbar-width:thin]">
         {adminLinks.length > 0 && (
           <Suspense fallback={null}>
             <AdminSectionLinks links={adminLinks} />

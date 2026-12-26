@@ -12,7 +12,7 @@ import {
 
 export default function Loading() {
   return (
-    <div className="container mx-auto px-4 py-8">
+    <div className="page-gutters py-8">
       <Skeleton className="mx-auto h-10 w-full max-w-96" />
 
       <div className="mt-4 space-y-4">
@@ -36,12 +36,12 @@ export default function Loading() {
 
       <div className="space-y-4">
         <div className="flex items-center gap-2">
-          <h2 className="text-2xl font-semibold">Inscripciones</h2>
+          <h2 className="type-section-title">Inscripciones</h2>
           <Skeleton className="h-6 w-10" />
         </div>
 
         <div className="bg-card overflow-hidden rounded-lg border">
-          <Table>
+          <Table className="min-w-xl table-fixed">
             <TableHeader>
               <TableRow className="*:font-bold">
                 {["Jugador 1", "Jugador 2", "Teléfono", "Categoría"].map(
@@ -56,10 +56,10 @@ export default function Loading() {
               {[...Array(6)].map((_, row) => (
                 <TableRow key={row}>
                   <TableCell>
-                    <Skeleton className="h-5 w-40" />
+                    <Skeleton className="h-5 w-full max-w-40" />
                   </TableCell>
                   <TableCell>
-                    <Skeleton className="h-5 w-40" />
+                    <Skeleton className="h-5 w-full max-w-40" />
                   </TableCell>
                   <TableCell>
                     <Skeleton className="h-5 w-28" />

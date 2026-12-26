@@ -44,16 +44,16 @@ export default async function Page({
 
   return (
     <>
-      <div className="flex flex-col md:grid md:grid-cols-3 items-center py-8 md:px-8 lg:px-24">
-        <div />
+      <div className="page-gutters flex flex-col items-center gap-4 py-8 sm:flex-row sm:justify-between lg:grid lg:grid-cols-[1fr_auto_1fr]">
+        <div className="hidden lg:block" />
 
-        <div className="flex items-center justify-center gap-1 pb-4 md:pb-0">
-          <h1 className="text-4xl font-bold">Ascensor</h1>
+        <div className="flex items-center justify-center gap-1">
+          <h1 className="type-page-title">Ascensor</h1>
           {!emptyState && <StandingsLegend />}
         </div>
 
         {months.length > 0 ? (
-          <div className="flex flex-row items-center gap-4 justify-self-end">
+          <div className="flex min-w-0 max-w-full flex-wrap justify-center items-center gap-2 sm:justify-end justify-self-end">
             {!emptyState && currentMonthId && (
               <Suspense fallback={null}>
                 <MonthlyBonusControls
@@ -69,9 +69,9 @@ export default async function Page({
         )}
       </div>
 
-      <div className="px-4 md:px-8 lg:px-24 pb-8">
+      <div className="page-gutters pb-8">
         {emptyState ?? (
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
+          <div className="competition-grid gap-6">
             {filtered.map((cat, idx) => (
               <CategoryTable
                 key={cat.category.id}

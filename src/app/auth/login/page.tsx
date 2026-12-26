@@ -4,7 +4,7 @@ import { Suspense } from "react";
 
 export default function Page() {
   return (
-    <div className="flex min-h-[80dvh] items-center justify-center px-4 py-8">
+    <div className="page-gutters flex min-h-[80dvh] items-center justify-center py-8">
       <div className="w-full max-w-sm">
         <Suspense fallback={<AuthFormSkeleton mode="login" />}>
           <LoginForm />

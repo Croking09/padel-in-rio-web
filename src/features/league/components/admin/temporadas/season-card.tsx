@@ -34,7 +34,7 @@ export default function SeasonCard({
                 title="Sin meses asignados"
               />
             ) : (
-              <div className="flex flex-wrap gap-2 pt-8">
+              <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,13rem),1fr))] gap-2 pt-6">
                 {sortedMonths.map((month) => (
                   <MonthPill key={month.id} month={month} />
                 ))}

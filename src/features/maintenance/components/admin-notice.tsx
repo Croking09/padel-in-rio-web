@@ -17,7 +17,7 @@ export function AdminNotice({
   return (
     <p
       role="status"
-      className="bg-primary text-primary-foreground px-4 py-2 text-center text-sm"
+      className="page-gutters bg-primary text-primary-foreground py-2 text-center text-sm"
     >
       Mantenimiento activo. Solo los administradores pueden ver esta página.
     </p>

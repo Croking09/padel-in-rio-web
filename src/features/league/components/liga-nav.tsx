@@ -29,7 +29,9 @@ export default function LigaNav() {
       ]}
     >
       <Suspense
-        fallback={<Skeleton className="h-9 w-40 max-w-full bg-background" />}
+        fallback={
+          <Skeleton className="h-compact pointer-coarse:h-comfortable w-full sm:w-40 max-w-full bg-background" />
+        }
       >
         <ActiveSeasonSelector />
       </Suspense>

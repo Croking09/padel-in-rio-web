@@ -19,7 +19,7 @@ export default function MonthPill({ month }: { month: MonthRow }) {
   return (
     <div
       className={cn(
-        "flex items-center gap-2 rounded-lg border px-4 py-2 text-sm w-full md:w-fit",
+        "flex items-center gap-2 rounded-lg border px-4 py-2 text-sm w-full min-w-0 flex-wrap wrap-anywhere",
         cfg.className,
       )}
     >

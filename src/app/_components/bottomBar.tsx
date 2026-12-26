@@ -1,46 +1,19 @@
 "use client";
 
 import { Skeleton } from "@/shared/components/ui/skeleton";
-import { appRoutes } from "@/lib/app-routes";
+import { getCurrentLocation, navigationItems } from "./navigation-items";
 import { useEffect, useRef, useState, Suspense } from "react";
 import Link from "next/link";
 import NavigationFeedback from "@/shared/components/navigation-feedback";
 import { usePathname } from "next/navigation";
-import { Trophy, Award, Users, Shield, Home } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-const tabs = [
-  {
-    href: appRoutes.HOME,
-    label: "Inicio",
-    icon: Home,
-    match: [appRoutes.HOME],
-  },
-  {
-    href: appRoutes.TOURNAMENTS,
-    label: "Torneos",
-    icon: Trophy,
-    match: [appRoutes.TOURNAMENTS, appRoutes.ADMIN_TOURNAMENTS],
-  },
-  {
-    href: appRoutes.LEAGUE_LADDER,
-    label: "Liga",
-    icon: Award,
-    match: [appRoutes.LEAGUE, appRoutes.ADMIN_LEAGUE],
-  },
-  {
-    href: appRoutes.ASSOCIATION,
-    label: "Asociación",
-    icon: Users,
-    match: [appRoutes.ASSOCIATION, appRoutes.ADMIN_ASSOCIATION],
-  },
-  {
-    href: appRoutes.TEAM,
-    label: "Equipo",
-    icon: Shield,
-    match: [appRoutes.TEAM, appRoutes.ADMIN_TEAM],
-  },
-];
+const barPosition: string =
+  "pointer-events-none fixed inset-x-[max(env(safe-area-inset-left,0px),env(safe-area-inset-right,0px))] bottom-0 z-navigation px-1 sm:px-4 pb-(--navigation-offset) lg:hidden";
+const barPanel: string =
+  "glass-navigation mx-auto flex max-w-sm items-center justify-around rounded-full border px-1 py-2 sm:max-w-md md:max-w-lg short-viewport:py-1 short-viewport:sm:max-w-xl";
+const barItem: string =
+  "flex min-h-comfortable flex-col items-center justify-center gap-2 px-1 py-2 short-viewport:flex-row short-viewport:py-1";
 
 function getScrollY() {
   return (
@@ -73,13 +46,12 @@ function BottomTabBarContent() {
         return;
       }
 
-      if (Math.abs(delta) > 12) {
-        if (y < 60) {
-          setVisible(true);
-        } else {
-          setVisible(delta < 0);
-        }
-
+      const directionThresholdPx = 12;
+      if (y < 60 || maxScroll - y <= directionThresholdPx) {
+        setVisible(true);
+        lastY.current = y;
+      } else if (Math.abs(delta) > directionThresholdPx) {
+        setVisible(delta < 0);
         lastY.current = y;
       }
 
@@ -100,35 +72,39 @@ function BottomTabBarContent() {
 
   return (
     <nav
+      aria-label="Principal"
       className={cn(
-        "fixed bottom-0 left-0 z-50 w-full px-4 pb-[calc(2rem+env(safe-area-inset-bottom))] transition-transform duration-300 will-change-transform lg:hidden",
+        barPosition,
+        "transition-transform duration-slow ease-state focus-within:translate-y-0 focus-within:transition-none",
         visible ? "translate-y-0" : "translate-y-full",
       )}
     >
-      <ul
-        className={cn(
-          "mx-auto flex max-w-sm items-center justify-around rounded-full",
-          "border glass-navigation px-2 py-2",
-        )}
-      >
-        {tabs.map(({ href, label, icon: Icon, match }) => {
-          const isActive = match.some(
-            (route) => pathname === route || pathname.startsWith(`${route}/`),
-          );
+      <ul className={cn(barPanel, "pointer-events-auto")}>
+        {navigationItems.map((item) => {
+          const { href, label, icon: Icon } = item;
+          const current = getCurrentLocation(pathname, item);
 
           return (
-            <li key={href} className="flex-1">
+            <li key={href} className="flex-auto">
               <Link
                 href={href}
+                aria-current={current}
                 className={cn(
-                  "relative flex flex-col items-center justify-center gap-2 rounded-full p-2 text-xs font-medium transition-all duration-300",
-                  isActive
-                    ? "bg-primary text-primary-foreground"
+                  barItem,
+                  "group navigation-indicator [--indicator-offset:0rem] [--indicator-width:1.25rem] rounded-full text-xs md:text-sm font-medium transition-colors duration-normal ease-state active:bg-foreground/10 focus-visible:ring-2 focus-visible:ring-ring",
+                  current
+                    ? "text-foreground"
                     : "text-muted-foreground hover:text-foreground",
                 )}
               >
-                <Icon className="size-5" />
-                <span>{label}</span>
+                <Icon
+                  aria-hidden="true"
+                  className={cn(
+                    "size-5 transition-[scale,color] duration-release ease-release group-active:scale-(--press-scale-icon) group-active:duration-press group-active:ease-entrance",
+                    current && "text-primary",
+                  )}
+                />
+                <span className="short-viewport:max-sm:sr-only">{label}</span>
                 <NavigationFeedback className="absolute right-2 top-2" />
               </Link>
             </li>
@@ -143,18 +119,12 @@ export default function BottomTabBar() {
   return (
     <Suspense
       fallback={
-        <div
-          aria-hidden="true"
-          className="pointer-events-none fixed bottom-0 left-0 z-50 w-full px-4 pb-[calc(2rem+env(safe-area-inset-bottom))] lg:hidden"
-        >
-          <div className="glass-navigation mx-auto flex max-w-sm rounded-full border p-2">
-            {tabs.map(({ href }) => (
-              <div
-                key={href}
-                className="flex flex-1 flex-col items-center gap-2 p-2"
-              >
+        <div aria-hidden="true" className={barPosition}>
+          <div className={barPanel}>
+            {navigationItems.map(({ href }) => (
+              <div key={href} className={cn(barItem, "flex-auto")}>
                 <Skeleton className="size-5" />
-                <Skeleton className="h-4 w-full max-w-12" />
+                <Skeleton className="h-4 w-full max-w-12 md:h-5 short-viewport:max-sm:hidden" />
               </div>
             ))}
           </div>

@@ -26,7 +26,7 @@ export function AuthFormSkeleton({
   return (
     <Card aria-busy="true">
       <CardHeader>
-        <CardTitle className="text-2xl font-bold">
+        <CardTitle className="type-section-title">
           {login ? "Iniciar Sesión" : "Regístrate"}
         </CardTitle>
         <CardDescription>
@@ -37,7 +37,7 @@ export function AuthFormSkeleton({
       </CardHeader>
       <CardContent>
         <FieldGroup>
-          <Skeleton className="h-9 w-full" />
+          <Skeleton className="h-compact pointer-coarse:h-comfortable w-full" />
           <FieldSeparator>
             {login ? "O continúa con" : "O continúa con email"}
           </FieldSeparator>
@@ -46,7 +46,7 @@ export function AuthFormSkeleton({
               {labels.map((label) => (
                 <Field key={label}>
                   <span className="text-sm font-medium">{label}</span>
-                  <Skeleton className="h-9 w-full" />
+                  <Skeleton className="h-compact pointer-coarse:h-comfortable w-full" />
                   {!login && label === "Contraseña" && (
                     <span className="text-sm text-muted-foreground">
                       Mínimo 6 caracteres.
@@ -55,7 +55,7 @@ export function AuthFormSkeleton({
                 </Field>
               ))}
               <Field>
-                <Skeleton className="h-9 w-full" />
+                <Skeleton className="h-compact pointer-coarse:h-comfortable w-full" />
                 <Skeleton className="mx-auto h-5 w-3/4" />
               </Field>
             </FieldGroup>

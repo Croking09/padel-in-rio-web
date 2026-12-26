@@ -23,16 +23,16 @@ export default function TournamentItem({
   viewer: Promise<TournamentViewer>;
 }) {
   return (
-    <li className="bg-card flex min-w-0 flex-col overflow-hidden rounded-xl border xl:flex-row">
-      <div className="relative w-full aspect-[3/4] xl:w-2/5 xl:self-start">
+    <li className="bg-card grid min-w-0 grid-cols-1 content-start overflow-hidden rounded-xl border xl:grid-cols-[2fr_3fr]">
+      <div className="relative w-full aspect-[3/4] self-start">
         <TournamentImage
           imageUrl={tournament.imageUrl}
           name={tournament.name}
         />
       </div>
 
-      <div className="flex min-w-0 flex-1 flex-col p-5 wrap-anywhere">
-        <h2 className="text-2xl font-semibold">{tournament.name}</h2>
+      <div className="flex min-w-0 flex-col p-4 sm:p-5 wrap-anywhere">
+        <h2 className="type-section-title">{tournament.name}</h2>
 
         <p className="text-sm text-muted-foreground">
           {format(parseISO(tournament.start_date), "dd/MM/yyyy")} -{" "}
@@ -42,7 +42,11 @@ export default function TournamentItem({
         <p className="py-2">{tournament.description}</p>
 
         <div className="flex flex-col gap-2 w-full max-w-50 items-stretch">
-          <Suspense fallback={<Skeleton className="h-9 w-full" />}>
+          <Suspense
+            fallback={
+              <Skeleton className="h-compact pointer-coarse:h-comfortable w-full" />
+            }
+          >
             <TournamentActions tournament={tournament} viewer={viewer} />
           </Suspense>
         </div>
@@ -73,7 +77,7 @@ function TournamentActions({
           href={appRoutes.tournamentMatches(tournament.id)}
           className={buttonVariants({ variant: "default", size: "default" })}
         >
-          <Swords />
+          <Swords aria-hidden="true" data-icon="inline-start" />
           Partidos
         </Link>
       )}
@@ -93,7 +97,7 @@ function TournamentActions({
               size: "default",
             })}
           >
-            <UserRoundPen />
+            <UserRoundPen aria-hidden="true" data-icon="inline-start" />
             Inscribirse
           </Link>
         ))}
@@ -109,7 +113,7 @@ function TournamentActions({
                 size: "default",
               })}
             >
-              <Eye />
+              <Eye aria-hidden="true" data-icon="inline-start" />
               Ver inscripciones
             </Link>
             <ToggleInscriptionsButton

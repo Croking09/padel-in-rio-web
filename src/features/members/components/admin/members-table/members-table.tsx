@@ -20,7 +20,11 @@ export default function MembersTable({
       columns={columns}
       data={members}
       emptyState={
-        <EmptyState variant="compact" icon={Users} title="No members yet" />
+        <EmptyState
+          variant="compact"
+          icon={Users}
+          title="Todavía no hay socios"
+        />
       }
       searchPlaceholder="Buscar socio..."
       globalFilterFn={(member: MemberRow, search) => {

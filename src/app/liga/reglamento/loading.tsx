@@ -2,12 +2,10 @@ import { Skeleton } from "@/shared/components/ui/skeleton";
 
 export default function Loading() {
   return (
-    <>
-      <h1 className="text-4xl font-bold text-center py-8 px-8">
-        Normativa de la Liga
-      </h1>
+    <div className="page-gutters">
+      <h1 className="type-page-title text-center py-8">Normativa de la Liga</h1>
 
-      <div className="mx-auto max-w-4xl px-4 pb-8 space-y-6">
+      <div className="mx-auto max-w-4xl mb-8 content-section space-y-6">
         {Array.from({ length: 16 }).map((_, i) => (
           <div key={i} className="flex gap-4">
             <Skeleton className="mt-1 h-5 w-5 shrink-0 rounded-full" />
@@ -38,6 +36,6 @@ export default function Loading() {
           </div>
         ))}
       </div>
-    </>
+    </div>
   );
 }

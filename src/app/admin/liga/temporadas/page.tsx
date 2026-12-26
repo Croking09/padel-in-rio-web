@@ -7,10 +7,8 @@ export default async function Page() {
 
   return (
     <>
-      <div className="flex flex-col md:grid md:grid-cols-3 items-center py-8 px-4 md:px-8 lg:px-24">
-        <div />
-
-        <h1 className="text-4xl font-bold text-center pb-4 md:pb-0">
+      <div className="flex flex-col gap-4 md:grid md:grid-cols-[1fr_auto_1fr] items-center py-8 page-gutters">
+        <h1 className="type-page-title text-center md:col-start-2">
           Temporadas
         </h1>
 
@@ -19,7 +17,7 @@ export default async function Page() {
         </div>
       </div>
 
-      <div className="px-4 md:px-8 lg:px-24 pb-8">
+      <div className="page-gutters pb-8">
         <SeasonList seasons={seasons} />
       </div>
     </>

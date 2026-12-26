@@ -10,17 +10,12 @@ type Props = {
 
 export default function PlayerRow({ player, index, zebra }: Props) {
   return (
-    <TableRow
-      className={cn(
-        "border-b transition-none hover:bg-transparent",
-        zebra && "bg-muted/50",
-      )}
-    >
-      <TableCell className="w-10 text-center text-muted-foreground">
+    <TableRow className={cn("border-b", zebra && "bg-muted/50")}>
+      <TableCell className="text-center text-muted-foreground">
         {index + 1}
       </TableCell>
 
-      <TableCell>
+      <TableCell className="whitespace-normal wrap-anywhere">
         <span className="font-medium text-foreground">
           {player.nickname ?? player.full_name}
         </span>

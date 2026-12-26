@@ -17,14 +17,14 @@ export default async function CookiePolicyContent() {
 
   if (!policy?.trim()) {
     return (
-      <div className="mx-auto my-8 max-w-4xl px-4">
+      <div className="mx-auto my-8 max-w-4xl">
         <ContentError message="Este documento no está disponible. Prueba más tarde." />
       </div>
     );
   }
 
   return (
-    <article className="typeset typeset-docs content-section mx-auto my-8 w-[calc(100%-2rem)] max-w-4xl">
+    <article className="typeset typeset-docs content-section mx-auto my-8 max-w-4xl wrap-anywhere">
       <ReactMarkdown remarkPlugins={[remarkGfm]}>{policy}</ReactMarkdown>
     </article>
   );

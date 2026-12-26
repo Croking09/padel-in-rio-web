@@ -1,7 +1,8 @@
 "use client";
 
+import { Send } from "lucide-react";
 import { appRoutes } from "@/lib/app-routes";
-import { Button } from "@/shared/components/ui/button";
+import { PendingButton } from "@/shared/components/pending-button";
 import {
   Card,
   CardContent,
@@ -84,7 +85,7 @@ export function ForgotPasswordForm(): ReactElement {
     return (
       <Card>
         <CardHeader>
-          <CardTitle className="text-2xl font-bold">
+          <CardTitle className="type-section-title">
             Verifica tu correo
           </CardTitle>
         </CardHeader>
@@ -103,7 +104,7 @@ export function ForgotPasswordForm(): ReactElement {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-2xl font-bold">
+        <CardTitle className="type-section-title">
           Cambia tu contraseña
         </CardTitle>
         <CardDescription>
@@ -133,9 +134,14 @@ export function ForgotPasswordForm(): ReactElement {
             )}
 
             <Field>
-              <Button type="submit" disabled={isLoading}>
-                {isLoading ? "Enviando..." : "Enviar código"}
-              </Button>
+              <PendingButton
+                type="submit"
+                pending={isLoading}
+                pendingLabel="Enviando…"
+              >
+                <Send aria-hidden="true" data-icon="inline-start" />
+                Enviar código
+              </PendingButton>
             </Field>
           </FieldGroup>
 
@@ -143,7 +149,7 @@ export function ForgotPasswordForm(): ReactElement {
             ¿Ya tienes cuenta?{" "}
             <Link
               href={appRoutes.AUTH_LOGIN}
-              className="underline underline-offset-4"
+              className="action-feedback underline underline-offset-4"
             >
               Inicia sesión
             </Link>

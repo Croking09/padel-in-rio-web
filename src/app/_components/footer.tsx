@@ -6,20 +6,21 @@ import Link from "next/link";
 
 export default function Footer() {
   return (
-    <footer className="bg-secondary border-t p-8 grid gap-8 items-center text-center md:grid-cols-3 md:grid-rows-1">
-      <Logo className="w-auto h-32 mx-auto md:justify-self-start md:ml-16" />
+    <footer className="page-gutters grid grid-cols-1 items-center gap-6 border-t bg-secondary pt-8 pb-(--navigation-clearance) text-center md:grid-cols-[1fr_auto_1fr] lg:pb-[calc(2rem+env(safe-area-inset-bottom,0px))]">
+      <Logo aria-hidden="true" className="mx-auto h-28 w-auto lg:h-32" />
 
       <Separator className="md:hidden" />
 
-      <Socials className="mx-auto md:justify-self-center" />
+      <Socials className="justify-self-center" />
 
       <Separator className="md:hidden" />
 
-      <div className="text-muted-foreground text-sm self-end">
-        <Link href={appRoutes.COOKIE_POLICY} className="hover:underline">
-          Política de Cookies
-        </Link>
-      </div>
+      <Link
+        href={appRoutes.COOKIE_POLICY}
+        className="action-feedback inline-flex min-h-comfortable items-center justify-self-center rounded-md px-2 text-sm text-muted-foreground hover:underline"
+      >
+        Política de cookies
+      </Link>
     </footer>
   );
 }

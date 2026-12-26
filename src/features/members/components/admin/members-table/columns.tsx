@@ -9,18 +9,18 @@ export const columns: ColumnDef<MemberRow>[] = [
   {
     accessorKey: "full_name",
     header: "Nombre completo",
-    size: 250,
+    size: 184,
   },
   {
     accessorKey: "nickname",
     header: "Apodo",
-    size: 150,
+    size: 120,
     cell: ({ row }) => row.getValue("nickname") ?? "-",
   },
   {
     accessorKey: "is_active",
     header: "Estado",
-    size: 100,
+    size: 88,
     cell: ({ row }) => {
       const member = row.original;
 
@@ -34,7 +34,7 @@ export const columns: ColumnDef<MemberRow>[] = [
   {
     id: "actions",
     header: "Acciones",
-    size: 150,
+    size: 120,
     cell: ({ row }) => <MemberActions member={row.original} />,
   },
 ];
