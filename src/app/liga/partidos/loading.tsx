@@ -5,19 +5,17 @@ import { Skeleton } from "@/shared/components/ui/skeleton";
 export default function Loading() {
   return (
     <>
-      <div className="flex flex-col md:grid md:grid-cols-3 items-center py-8 md:px-8 lg:px-24">
-        <div />
+      <div className="page-gutters flex flex-col items-center gap-4 py-8 sm:flex-row sm:justify-between lg:grid lg:grid-cols-[1fr_auto_1fr]">
+        <div className="hidden lg:block" />
 
-        <h1 className="text-4xl font-bold text-center pb-4 md:pb-0">
-          Partidos de Liga
-        </h1>
+        <h1 className="type-page-title text-center">Partidos de Liga</h1>
 
-        <div className="justify-self-end">
-          <Skeleton className="h-9 w-36" />
+        <div className="min-w-0 max-w-full justify-self-end">
+          <Skeleton className="h-compact pointer-coarse:h-comfortable w-36" />
         </div>
       </div>
 
-      <div className="space-y-8 px-4 md:px-8 lg:px-24 pb-8">
+      <div className="space-y-8 page-gutters pb-8">
         {Array.from({ length: 2 }).map((_, section) => (
           <div key={section} className="space-y-8">
             <div className="flex items-center gap-4">
@@ -27,7 +25,7 @@ export default function Loading() {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div className="competition-grid gap-6">
               {Array.from({ length: 3 }).map((_, card) => (
                 <Card
                   key={card}
@@ -49,7 +47,7 @@ export default function Loading() {
                           ))}
                         </div>
                         <Separator />
-                        <Skeleton className="h-9 w-32 max-w-full bg-background" />
+                        <Skeleton className="h-compact pointer-coarse:h-comfortable w-32 max-w-full bg-background" />
                       </Card>
                     ))}
                   </CardContent>

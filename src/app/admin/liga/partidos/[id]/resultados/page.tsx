@@ -25,7 +25,7 @@ export default async function Page({
 
   return (
     <>
-      <h1 className="text-4xl font-bold text-center py-8 px-8 lg:px-0">
+      <h1 className="type-page-title text-center py-8 page-gutters">
         Registrar resultados
       </h1>
       <ResultsForm matchId={id} players={players} members={members} />

@@ -30,14 +30,14 @@ export default function SeasonCardHeader({
   });
 
   return (
-    <CollapsibleTrigger className="group/season w-full text-left">
+    <CollapsibleTrigger className="@container/season group/season card-feedback w-full text-left enabled:active:bg-accent focus-visible:inset-ring-2 focus-visible:inset-ring-ring">
       <CardHeader className="flex flex-row items-start justify-between gap-4">
         <div className="flex gap-4 min-w-0">
-          <div className="flex size-12 shrink-0 items-center justify-center rounded-lg bg-secondary">
+          <div className="hidden @min-[24rem]/season:flex size-12 shrink-0 items-center justify-center rounded-lg bg-secondary">
             <CalendarDays />
           </div>
 
-          <div className="min-w-0 space-y-2">
+          <div className="min-w-0 wrap-anywhere space-y-2">
             <CardTitle>{season.name}</CardTitle>
 
             <CardDescription>
@@ -66,7 +66,7 @@ export default function SeasonCardHeader({
         </div>
 
         <div className="shrink-0">
-          <ChevronDown className="group-aria-expanded/season:rotate-180" />
+          <ChevronDown className="motion-safe:transition-transform duration-normal ease-state group-aria-expanded/season:rotate-180" />
         </div>
       </CardHeader>
     </CollapsibleTrigger>

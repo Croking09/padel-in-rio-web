@@ -4,14 +4,7 @@ import { EmptyState } from "@/shared/components/empty-state";
 import { Trophy } from "lucide-react";
 import { useMemo, useState } from "react";
 import TournamentItem from "@/features/tournaments/components/tournament-item";
-import {
-  Pagination,
-  PaginationContent,
-  PaginationItem,
-  PaginationLink,
-  PaginationNext,
-  PaginationPrevious,
-} from "@/shared/components/ui/pagination";
+import { PageControls } from "@/shared/components/page-controls";
 import type {
   TournamentViewer,
   TournamentWithImage,
@@ -37,76 +30,22 @@ export default function TournamentList({
     return tournaments.slice(start, start + PAGE_SIZE);
   }, [page, tournaments]);
 
-  if (tournaments.length === 0) {
-    return (
-      <div className="px-4 py-8 md:px-8 lg:px-24">
-        <EmptyState icon={Trophy} title="No hay torneos." />
-      </div>
-    );
-  }
-
   return (
-    <>
-      <ul className="grid grid-cols-1 md:grid-cols-2 gap-16 md:gap-8 p-8">
-        {currentTournaments.map((tournament) => (
-          <TournamentItem
-            key={tournament.id}
-            tournament={tournament}
-            viewer={viewer}
-          />
-        ))}
-      </ul>
-
-      {totalPages > 1 && (
-        <Pagination className="pb-8">
-          <PaginationContent>
-            <PaginationItem>
-              <PaginationPrevious
-                href="#"
-                text="Anterior"
-                onClick={(e) => {
-                  e.preventDefault();
-                  if (page > 1) setPage(page - 1);
-                }}
-                className={page === 1 ? "pointer-events-none opacity-50" : ""}
-              />
-            </PaginationItem>
-
-            {Array.from({ length: totalPages }, (_, i) => {
-              const pageNumber = i + 1;
-
-              return (
-                <PaginationItem key={pageNumber}>
-                  <PaginationLink
-                    href="#"
-                    isActive={page === pageNumber}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      setPage(pageNumber);
-                    }}
-                  >
-                    {pageNumber}
-                  </PaginationLink>
-                </PaginationItem>
-              );
-            })}
-
-            <PaginationItem>
-              <PaginationNext
-                href="#"
-                text="Siguiente"
-                onClick={(e) => {
-                  e.preventDefault();
-                  if (page < totalPages) setPage(page + 1);
-                }}
-                className={
-                  page === totalPages ? "pointer-events-none opacity-50" : ""
-                }
-              />
-            </PaginationItem>
-          </PaginationContent>
-        </Pagination>
+    <div className="page-gutters flex flex-col gap-6 py-8">
+      {tournaments.length === 0 ? (
+        <EmptyState icon={Trophy} title="No hay torneos." />
+      ) : (
+        <ul className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8">
+          {currentTournaments.map((tournament) => (
+            <TournamentItem
+              key={tournament.id}
+              tournament={tournament}
+              viewer={viewer}
+            />
+          ))}
+        </ul>
       )}
-    </>
+      <PageControls page={page} pageCount={totalPages} onPageChange={setPage} />
+    </div>
   );
 }

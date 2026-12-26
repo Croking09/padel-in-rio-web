@@ -4,13 +4,11 @@ import CookiePolicySkeleton from "@/features/documents/components/cookie-policy-
 
 export default function Page() {
   return (
-    <>
-      <h1 className="text-4xl font-bold text-center pt-8 px-8">
-        Política de Cookies
-      </h1>
+    <div className="page-gutters">
+      <h1 className="type-page-title text-center pt-8">Política de Cookies</h1>
       <Suspense fallback={<CookiePolicySkeleton />}>
         <CookiePolicyContent />
       </Suspense>
-    </>
+    </div>
   );
 }

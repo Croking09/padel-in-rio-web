@@ -11,7 +11,8 @@ import {
   DialogTrigger,
 } from "@/shared/components/ui/dialog";
 import { Input } from "@/shared/components/ui/input";
-import { PlusIcon, Loader2 } from "lucide-react";
+import { PlusIcon } from "lucide-react";
+import { PendingButton } from "@/shared/components/pending-button";
 import { toast } from "sonner";
 import { Field, FieldGroup, FieldLabel } from "@/shared/components/ui/field";
 import { createMember } from "@/app/actions/member-actions";
@@ -41,21 +42,28 @@ export default function CreateMember() {
         return;
       }
 
-      toast.success("Socio creado correctamente!");
+      toast.success("Socio creado correctamente.");
       setFullName("");
       setNickname("");
       setOpen(false);
+    } catch {
+      toast.error("No se ha podido crear el socio. Vuelve a intentarlo.");
     } finally {
       setIsSubmitting(false);
     }
   };
 
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
+    <Dialog
+      open={open}
+      onOpenChange={(nextOpen) => {
+        if (!isSubmitting) setOpen(nextOpen);
+      }}
+    >
       <DialogTrigger
         render={
           <Button>
-            <PlusIcon />
+            <PlusIcon aria-hidden="true" data-icon="inline-start" />
             Añadir socio
           </Button>
         }
@@ -63,9 +71,7 @@ export default function CreateMember() {
 
       <DialogContent>
         <DialogHeader>
-          <DialogTitle className="text-xl font-semibold">
-            Añadir nuevo socio
-          </DialogTitle>
+          <DialogTitle>Añadir nuevo socio</DialogTitle>
         </DialogHeader>
 
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
@@ -103,16 +109,14 @@ export default function CreateMember() {
             >
               Cancelar
             </Button>
-            <Button type="submit" disabled={isSubmitting}>
-              {isSubmitting ? (
-                <>
-                  <Loader2 className="animate-spin" />
-                  Creando...
-                </>
-              ) : (
-                "Crear"
-              )}
-            </Button>
+            <PendingButton
+              type="submit"
+              pending={isSubmitting}
+              pendingLabel="Creando…"
+            >
+              <PlusIcon aria-hidden="true" data-icon="inline-start" />
+              Crear
+            </PendingButton>
           </DialogFooter>
         </form>
       </DialogContent>

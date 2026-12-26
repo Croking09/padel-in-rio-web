@@ -56,7 +56,7 @@ export default function AssignmentStep({
     <DndProvider options={dragOptions}>
       <section
         aria-label="Asignación de jugadores"
-        className="flex flex-col gap-4"
+        className="@container/board flex min-w-0 flex-col gap-4"
       >
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border bg-card p-3">
           <PlayerCombobox
@@ -70,8 +70,8 @@ export default function AssignmentStep({
               Fusionar 4ª y 5ª categoría
             </Label>
             <Button disabled={!canConfirm} onClick={onPreview}>
+              <ArrowRight aria-hidden="true" data-icon="inline-start" />
               Vista previa
-              <ArrowRight data-icon="inline-end" />
             </Button>
           </div>
         </div>
@@ -82,7 +82,7 @@ export default function AssignmentStep({
               : "Arrastra la selección o pulsa una categoría resaltada."}
           </p>
         )}
-        <div className="grid items-start gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 items-start gap-4 @min-[43rem]/board:grid-cols-2 @min-[68rem]/board:grid-cols-3">
           {groups.map((group, index) => (
             <CategoryBox
               key={categories[index].id}
@@ -100,7 +100,7 @@ export default function AssignmentStep({
         generator={({ item, style }) => (
           <div
             style={style}
-            className="rounded-lg border bg-secondary px-3 py-2 text-sm text-secondary-foreground"
+            className="max-w-[min(22rem,90vw)] wrap-anywhere rounded-lg border bg-secondary px-3 py-2 text-sm text-secondary-foreground"
           >
             {item.label}
           </div>

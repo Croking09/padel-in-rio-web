@@ -31,10 +31,10 @@ export default async function Page({
 
   return (
     <>
-      <div className="flex flex-col md:grid md:grid-cols-3 items-center py-8 px-4 md:px-8 lg:px-24">
-        <div />
+      <div className="flex flex-col md:grid md:grid-cols-[1fr_2fr_1fr] items-center md:gap-4 py-8 page-gutters">
+        <div className="hidden md:block" />
 
-        <h1 className="text-4xl font-bold text-center pb-4 md:pb-0">
+        <h1 className="type-page-title wrap-anywhere text-center pb-4 md:pb-0">
           {tournament.name}
         </h1>
 
@@ -43,11 +43,11 @@ export default async function Page({
             <CreateMatch tournament={tournament} />
           </div>
         ) : (
-          <div />
+          <div className="hidden md:block" />
         )}
       </div>
 
-      <div className="mx-auto w-full px-4 pb-8 md:px-8 lg:px-24">
+      <div className="mx-auto w-full page-gutters pb-8">
         {matches.length === 0 ? (
           <EmptyState
             icon={Swords}

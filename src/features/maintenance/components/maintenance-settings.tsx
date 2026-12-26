@@ -1,10 +1,20 @@
 "use client";
 
 import { useState, useTransition, type ReactElement } from "react";
-import { Pencil, Plus, Trash2, Wrench } from "lucide-react";
+import { Pencil, Plus, Save, Trash2, Wrench } from "lucide-react";
 import { toast } from "sonner";
 import { updateMaintenance } from "@/app/actions/maintenance-actions";
 import { EmptyState } from "@/shared/components/empty-state";
+import { PendingButton } from "@/shared/components/pending-button";
+import {
+  AlertDialog,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/shared/components/ui/alert-dialog";
 import { Button } from "@/shared/components/ui/button";
 import {
   Card,
@@ -39,7 +49,9 @@ export function MaintenanceSettings({
   const [editor, setEditor] = useState<Editor | null>(null);
   const [pending, startTransition] = useTransition();
 
-  function submit(change: MaintenanceChange) {
+  function submit(change: MaintenanceChange): void {
+    if (pending) return;
+
     startTransition(async () => {
       try {
         const error = await updateMaintenance(change);
@@ -63,7 +75,7 @@ export function MaintenanceSettings({
     <Card>
       <CardHeader>
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <CardTitle className="flex items-center gap-2">
+          <CardTitle className="type-card-title flex items-center gap-2">
             <Wrench className="size-5" />
             Mantenimiento
           </CardTitle>
@@ -71,11 +83,12 @@ export function MaintenanceSettings({
             disabled={pending}
             onClick={() => setEditor({ kind: "save" })}
           >
-            <Plus /> Añadir ruta
+            <Plus aria-hidden="true" data-icon="inline-start" /> Añadir ruta
           </Button>
         </div>
       </CardHeader>
-      <CardContent>
+      <CardContent aria-busy={pending}>
+        {pending && !editor && <p role="status">Guardando cambios…</p>}
         {routes.length === 0 ? (
           <EmptyState
             variant="compact"
@@ -84,13 +97,16 @@ export function MaintenanceSettings({
             description="Añade una ruta para gestionar el acceso a una sección."
           />
         ) : (
-          <ul className="divide-y">
+          <ul className="@container/routes divide-y">
             {routes.map((route) => (
-              <li key={route.path} className="flex items-center gap-2 py-3">
-                <div className="min-w-0 flex-1">
+              <li
+                key={route.path}
+                className="grid grid-cols-[1fr_auto_auto] items-center gap-3 py-3 @sm/routes:grid-cols-[minmax(0,1fr)_auto_auto_auto]"
+              >
+                <div className="col-span-full min-w-0 @sm/routes:col-span-1">
                   <code className="wrap-anywhere">{route.path}</code>
                   {route.message && (
-                    <p className="truncate text-sm text-muted-foreground">
+                    <p className="text-sm wrap-anywhere text-muted-foreground">
                       {route.message}
                     </p>
                   )}
@@ -126,39 +142,59 @@ export function MaintenanceSettings({
           </ul>
         )}
       </CardContent>
-      <Dialog
-        open={editor !== null}
+      <AlertDialog
+        open={editor?.kind === "delete"}
         onOpenChange={(open) => {
           if (!open && !pending) setEditor(null);
         }}
       >
-        {editor && (
+        {editor?.kind === "delete" && (
+          <AlertDialogContent>
+            <AlertDialogHeader>
+              <AlertDialogTitle>¿Eliminar ruta?</AlertDialogTitle>
+              <AlertDialogDescription className="wrap-anywhere">
+                Se eliminará la regla de mantenimiento de {editor.route.path}.
+              </AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter>
+              <AlertDialogCancel disabled={pending}>Cancelar</AlertDialogCancel>
+              <PendingButton
+                type="button"
+                variant="destructive"
+                pending={pending}
+                pendingLabel="Eliminando…"
+                onClick={() =>
+                  submit({ kind: "delete", path: editor.route.path })
+                }
+              >
+                <Trash2 aria-hidden="true" data-icon="inline-start" />
+                Eliminar
+              </PendingButton>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        )}
+      </AlertDialog>
+      <Dialog
+        open={editor?.kind === "save"}
+        onOpenChange={(open) => {
+          if (!open && !pending) setEditor(null);
+        }}
+      >
+        {editor?.kind === "save" && (
           <DialogContent>
             <DialogHeader>
               <DialogTitle>
-                {editor.kind === "delete"
-                  ? "¿Eliminar ruta?"
-                  : editor.route
-                    ? "Editar ruta"
-                    : "Añadir ruta"}
+                {editor.route ? "Editar ruta" : "Añadir ruta"}
               </DialogTitle>
               <DialogDescription className="wrap-anywhere">
-                {editor.kind === "delete"
-                  ? "Se eliminará la regla de mantenimiento de " +
-                    editor.route.path +
-                    "."
-                  : "Introduce una ruta pública sin parámetros. Si coinciden varias rutas activas, se mostrará el mensaje de la más específica."}
+                Introduce una ruta pública sin parámetros. Si coinciden varias
+                rutas activas, se mostrará el mensaje de la más específica.
               </DialogDescription>
             </DialogHeader>
             <form
               className="flex flex-col gap-6"
               onSubmit={(event) => {
                 event.preventDefault();
-                if (editor.kind === "delete") {
-                  submit({ kind: "delete", path: editor.route.path });
-
-                  return;
-                }
 
                 const form = new FormData(event.currentTarget);
                 const path = String(form.get("path")).trim();
@@ -173,41 +209,42 @@ export function MaintenanceSettings({
                 });
               }}
             >
-              {editor.kind === "save" && (
-                <FieldGroup>
-                  <Field>
-                    <FieldLabel htmlFor="route-path">Ruta</FieldLabel>
-                    <Input
-                      id="route-path"
-                      name="path"
-                      required
-                      maxLength={256}
-                      placeholder="/torneos"
-                      defaultValue={editor.route?.path}
-                    />
-                  </Field>
-                  <Field>
-                    <FieldLabel htmlFor="route-message">
-                      Mensaje (opcional)
-                    </FieldLabel>
-                    <Textarea
-                      name="message"
-                      id="route-message"
-                      maxLength={300}
-                      placeholder="Déjalo en blanco para usar el mensaje predeterminado."
-                      defaultValue={editor.route?.message}
-                    />
-                  </Field>
-                  <Field orientation="horizontal">
-                    <Switch
-                      id="route-enabled"
-                      name="enabled"
-                      defaultChecked={editor.route?.enabled ?? false}
-                    />
-                    <FieldLabel htmlFor="route-enabled">Activa</FieldLabel>
-                  </Field>
-                </FieldGroup>
-              )}
+              <FieldGroup>
+                <Field>
+                  <FieldLabel htmlFor="route-path">Ruta</FieldLabel>
+                  <Input
+                    id="route-path"
+                    disabled={pending}
+                    name="path"
+                    required
+                    maxLength={256}
+                    placeholder="/torneos"
+                    defaultValue={editor.route?.path}
+                  />
+                </Field>
+                <Field>
+                  <FieldLabel htmlFor="route-message">
+                    Mensaje (opcional)
+                  </FieldLabel>
+                  <Textarea
+                    name="message"
+                    id="route-message"
+                    disabled={pending}
+                    maxLength={300}
+                    placeholder="Déjalo en blanco para usar el mensaje predeterminado."
+                    defaultValue={editor.route?.message}
+                  />
+                </Field>
+                <Field orientation="horizontal">
+                  <Switch
+                    id="route-enabled"
+                    disabled={pending}
+                    name="enabled"
+                    defaultChecked={editor.route?.enabled ?? false}
+                  />
+                  <FieldLabel htmlFor="route-enabled">Activa</FieldLabel>
+                </Field>
+              </FieldGroup>
               <DialogFooter>
                 <DialogClose
                   render={
@@ -220,13 +257,14 @@ export function MaintenanceSettings({
                 >
                   Cancelar
                 </DialogClose>
-                <Button
+                <PendingButton
                   type="submit"
-                  disabled={pending}
-                  variant={editor.kind === "delete" ? "destructive" : "default"}
+                  pending={pending}
+                  pendingLabel="Guardando…"
                 >
-                  {editor.kind === "delete" ? "Eliminar" : "Guardar"}
-                </Button>
+                  <Save aria-hidden="true" data-icon="inline-start" />
+                  Guardar
+                </PendingButton>
               </DialogFooter>
             </form>
           </DialogContent>

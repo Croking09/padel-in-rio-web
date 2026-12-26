@@ -29,7 +29,7 @@ export default function MatchCard({
 
   return (
     <Card className="h-full gap-0">
-      <CardHeader className="flex items-center justify-between gap-4 border-b">
+      <CardHeader className="flex flex-wrap items-center justify-between gap-2 border-b">
         <div className="flex items-center gap-2 font-medium text-muted-foreground">
           <CalendarDays className="size-4" />
           <CardDescription>
@@ -41,42 +41,43 @@ export default function MatchCard({
           </CardDescription>
         </div>
 
-        {match.category && <Badge variant="secondary">{match.category}</Badge>}
+        {match.category && (
+          <Badge
+            variant="secondary"
+            className="h-auto max-w-full whitespace-normal wrap-anywhere"
+          >
+            {match.category}
+          </Badge>
+        )}
       </CardHeader>
 
-      <CardContent className="flex justify-between pt-4">
-        <div className="space-y-4">
-          <p className="truncate font-medium">{match.pair1.join(" / ")}</p>
-          <p className="truncate font-medium">{match.pair2.join(" / ")}</p>
-        </div>
-
+      <CardContent className="@container min-w-0 pt-4">
         <div className="flex flex-col gap-4">
-          <div
-            className="grid gap-x-4"
-            style={{ gridTemplateColumns: `repeat(${result.length}, 2rem)` }}
-          >
-            {result.map((set, index) => (
-              <span key={index} className="text-center font-bold tabular-nums">
-                {set[0]}
-              </span>
-            ))}
-          </div>
-
-          <div
-            className="grid gap-x-4"
-            style={{ gridTemplateColumns: `repeat(${result.length}, 2rem)` }}
-          >
-            {result.map((set, index) => (
-              <span key={index} className="text-center font-bold tabular-nums">
-                {set[1]}
-              </span>
-            ))}
-          </div>
+          {[match.pair1, match.pair2].map((pair, teamIndex) => (
+            <div
+              key={teamIndex}
+              className="flex flex-col gap-2 @xs:flex-row @xs:items-start @xs:justify-between"
+            >
+              <p className="min-w-0 font-medium wrap-anywhere">
+                {pair.join(" / ")}
+              </p>
+              {result.length > 0 && (
+                <div className="flex shrink-0 flex-wrap gap-1 tabular-nums @xs:max-w-1/2">
+                  {result.map((set, index) => (
+                    <span key={index} className="w-7 text-center font-bold">
+                      <span className="sr-only">Set {index + 1}: </span>
+                      {set[teamIndex]}
+                    </span>
+                  ))}
+                </div>
+              )}
+            </div>
+          ))}
         </div>
       </CardContent>
 
       {showAdminControls && (
-        <CardFooter className="justify-end gap-2 pt-4">
+        <CardFooter className="flex-wrap justify-end gap-2 pt-4">
           <EditMatch tournament={tournament} match={match} />
           <ResultForm
             matchId={match.id}

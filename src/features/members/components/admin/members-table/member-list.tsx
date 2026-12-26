@@ -4,9 +4,5 @@ import MembersTable from "./members-table";
 export default async function MemberList() {
   const members = await getMembers("all");
 
-  return (
-    <div className="px-4">
-      <MembersTable className="container mx-auto px-4 my-8" members={members} />
-    </div>
-  );
+  return <MembersTable className="px-4" members={members} />;
 }

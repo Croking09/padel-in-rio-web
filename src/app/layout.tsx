@@ -20,6 +20,7 @@ export const metadata: Metadata = {
   },
   description: "Gestión de torneos y liga de Pádel in Río.",
   metadataBase: new URL(defaultUrl),
+  formatDetection: { telephone: false },
   openGraph: {
     title: "Pádel in Río",
     description: "Gestión de torneos y liga de Pádel in Río.",

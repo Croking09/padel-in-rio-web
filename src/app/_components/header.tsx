@@ -1,7 +1,8 @@
+import { Download } from "lucide-react";
 import { appRoutes } from "@/lib/app-routes";
 import NavBar from "./navBar";
 import InstallTutorialCarousel from "./installTutorialCarousel";
-import { Button } from "@/shared/components/ui/button";
+import { buttonVariants } from "@/shared/components/ui/button";
 import {
   Dialog,
   DialogContent,
@@ -29,19 +30,25 @@ async function MaintenanceBanner(): Promise<ReactElement | null> {
 export default function Header() {
   return (
     <>
-      <header className="bg-secondary border-b grid grid-cols-2 lg:grid-cols-3 items-center p-4">
+      <header className="page-gutters flex flex-wrap items-center justify-between gap-2 border-b bg-secondary [--header-padding:--spacing(3)] pt-[calc(var(--header-padding)+env(safe-area-inset-top,0px))] pb-(--header-padding) md:[--header-padding:--spacing(4)] lg:grid lg:grid-cols-[1fr_auto_1fr] lg:gap-4 short-viewport:[--header-padding:--spacing(2)]">
         <div className="flex items-center gap-2 md:gap-4">
-          <Link href={appRoutes.HOME}>
-            <Logo className="w-15 h-15 hover:text-primary hover:scale-110 transition-all duration-300" />
+          <Link
+            href={appRoutes.HOME}
+            aria-label="Inicio de Pádel in Río"
+            className="press-feedback [--press-scale:var(--press-scale-icon)] rounded-md focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            <Logo className="size-13 sm:size-15 short-viewport:size-comfortable hover:text-primary active:text-primary transition-colors duration-normal ease-state" />
           </Link>
 
           <Dialog>
             <DialogTrigger
-              className="hide-in-standalone"
-              render={<Button>Instálame</Button>}
-            />
-            <DialogContent className="w-[92vw] max-w-sm sm:max-w-md max-h-[90dvh] flex flex-col items-center border-border/50 p-8">
-              <DialogHeader className="w-full text-center space-y-1.5 mb-2">
+              className={buttonVariants({ className: "hide-in-standalone" })}
+            >
+              <Download aria-hidden="true" data-icon="inline-start" />
+              Instálame
+            </DialogTrigger>
+            <DialogContent className="flex flex-col items-center border-border/50">
+              <DialogHeader className="w-full text-center gap-1.5 mb-2">
                 <DialogTitle className="text-xl">
                   También somos una App
                 </DialogTitle>
@@ -56,7 +63,7 @@ export default function Header() {
 
               <Separator />
 
-              <div className="w-full flex items-center justify-center overflow-hidden">
+              <div className="w-full min-w-0 flex items-center justify-center shrink-0">
                 <InstallTutorialCarousel />
               </div>
             </DialogContent>

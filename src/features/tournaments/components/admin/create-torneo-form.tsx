@@ -12,10 +12,11 @@ import {
   CalendarCheck,
   Tags,
   Clock,
+  Plus,
   X,
-  Loader2,
 } from "lucide-react";
 
+import { PendingButton } from "@/shared/components/pending-button";
 import { Button } from "@/shared/components/ui/button";
 import { Input } from "@/shared/components/ui/input";
 import { Textarea } from "@/shared/components/ui/textarea";
@@ -143,11 +144,11 @@ export default function CreateTournamentForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="flex flex-col gap-4 mb-8 items-center content-section max-w-2xl mx-auto w-[calc(100%-2rem)]"
+      className="flex flex-col gap-4 mb-8 items-center content-section max-w-2xl mx-auto w-full"
     >
       <FieldGroup className="w-full">
-        <div className="flex flex-col md:flex-row w-full gap-4 md:items-start">
-          <Field className="md:w-4/5">
+        <div className="grid grid-cols-1 gap-4 @lg/field-group:grid-cols-2">
+          <Field>
             <FieldLabel htmlFor="name">
               Nombre <span className="text-destructive">*</span>
             </FieldLabel>
@@ -162,7 +163,7 @@ export default function CreateTournamentForm() {
             />
           </Field>
 
-          <Field className="md:w-2/5">
+          <Field>
             <FieldLabel htmlFor="image" className="flex items-center gap-1">
               <Upload className="w-4 h-4" />
               Cartel
@@ -225,6 +226,7 @@ export default function CreateTournamentForm() {
               onClick={handleAddCategory}
               disabled={isSubmitting}
             >
+              <Plus aria-hidden="true" data-icon="inline-start" />
               Añadir
             </Button>
           </div>
@@ -241,7 +243,7 @@ export default function CreateTournamentForm() {
                   <Button
                     variant="ghost"
                     size="icon-sm"
-                    aria-label={"Remove category " + cat}
+                    aria-label={"Eliminar categoría " + cat}
                     data-testid={`remove-category-${index}`}
                     type="button"
                     onClick={() => handleRemoveCategory(index)}
@@ -255,7 +257,7 @@ export default function CreateTournamentForm() {
           )}
         </Field>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 gap-4 @lg/field-group:grid-cols-2">
           <Field>
             <DatePicker
               label="Fecha de inicio"
@@ -295,16 +297,15 @@ export default function CreateTournamentForm() {
             )}
         </Field>
 
-        <Button type="submit" className="w-full" disabled={isSubmitting}>
-          {isSubmitting ? (
-            <>
-              <Loader2 className="w-4 h-4 animate-spin" />
-              Creando...
-            </>
-          ) : (
-            "Crear Torneo"
-          )}
-        </Button>
+        <PendingButton
+          type="submit"
+          className="w-full"
+          pending={isSubmitting}
+          pendingLabel="Creando…"
+        >
+          <Plus aria-hidden="true" data-icon="inline-start" />
+          Crear torneo
+        </PendingButton>
       </FieldGroup>
     </form>
   );

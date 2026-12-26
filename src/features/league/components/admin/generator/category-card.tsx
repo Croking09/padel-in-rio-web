@@ -14,17 +14,17 @@ export default function CategoryCard({
   matches: Pick<GeneratedMatch, "matchday" | "players">[];
 }) {
   return (
-    <Card className="py-0 gap-0">
+    <Card className="min-w-0 py-0 gap-0 wrap-anywhere">
       <CardHeader className="px-4 py-2 border-b gap-0 [.border-b]:pb-2">
-        <CardTitle className="font-bold text-lg">{category.name}</CardTitle>
+        <CardTitle>{category.name}</CardTitle>
       </CardHeader>
 
-      <CardContent className="space-y-4 p-4 gap-4">
+      <CardContent className="space-y-3 p-3">
         {matches.map((match, idx) => (
-          <Card surface="inset" key={idx} className="p-4">
-            <div className="grid grid-cols-2 gap-4">
+          <Card surface="inset" key={idx} className="@container/match p-3">
+            <div className="grid grid-cols-1 gap-2 @min-[14rem]/match:grid-cols-2">
               {match.players.map((player) => (
-                <p key={player.id} className="truncate text-sm font-semibold">
+                <p key={player.id} className="min-w-0 text-sm font-semibold">
                   {player.nickname || player.full_name}
                 </p>
               ))}

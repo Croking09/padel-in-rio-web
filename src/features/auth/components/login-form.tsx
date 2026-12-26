@@ -1,8 +1,9 @@
 "use client";
 
+import { LogIn, Send } from "lucide-react";
 import { getRedirectPath } from "@/lib/auth/redirect-path";
 import { appRoutes } from "@/lib/app-routes";
-import { Button } from "@/shared/components/ui/button";
+import { PendingButton } from "@/shared/components/pending-button";
 import {
   Card,
   CardContent,
@@ -44,17 +45,18 @@ export function LoginForm(): ReactElement {
         }
       : {},
   );
-  const [isLoading, setIsLoading] = useState(false);
-  const [isGoogleLoading, setIsGoogleLoading] = useState(false);
+  const [pending, setPending] = useState<"login" | "google" | "resend" | null>(
+    null,
+  );
   const router = useRouter();
 
   const redirectTo = getRedirectPath(searchParams.get("redirectTo"));
 
   const handleLogin = async (e: FormEvent<HTMLFormElement>): Promise<void> => {
     e.preventDefault();
-    if (isGoogleLoading || isLoading) return;
+    if (pending) return;
 
-    setIsLoading(true);
+    setPending("login");
     setErrors({});
 
     try {
@@ -63,26 +65,28 @@ export function LoginForm(): ReactElement {
     } catch (error) {
       setErrors(getAuthErrors(error));
     } finally {
-      setIsLoading(false);
+      setPending(null);
     }
   };
 
   const handleGoogleLogin = async (): Promise<void> => {
+    if (pending) return;
+
     setErrors({});
-    setIsGoogleLoading(true);
+    setPending("google");
 
     try {
       await authClientService.loginWithGoogle(redirectTo);
     } catch (error) {
       setErrors(getAuthErrors(error));
-      setIsGoogleLoading(false);
+      setPending(null);
     }
   };
 
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-2xl font-bold">Iniciar Sesión</CardTitle>
+        <CardTitle className="type-section-title">Iniciar sesión</CardTitle>
         <CardDescription>
           Introduce tus datos para iniciar sesión
         </CardDescription>
@@ -90,22 +94,18 @@ export function LoginForm(): ReactElement {
       <CardContent>
         <FieldGroup>
           <Field>
-            <Button
+            <PendingButton
+              pending={pending === "google"}
+              pendingLabel="Redirigiendo…"
               type="button"
               variant="outline"
               className="w-full"
-              disabled={isGoogleLoading || isLoading}
+              disabled={!!pending}
               onClick={handleGoogleLogin}
             >
-              {isGoogleLoading ? (
-                "Redirigiendo..."
-              ) : (
-                <>
-                  <Google />
-                  Continuar con Google
-                </>
-              )}
-            </Button>
+              <Google aria-hidden="true" data-icon="inline-start" />
+              Continuar con Google
+            </PendingButton>
           </Field>
 
           <FieldSeparator>O continúa con</FieldSeparator>
@@ -113,7 +113,7 @@ export function LoginForm(): ReactElement {
           <form onSubmit={handleLogin}>
             <FieldGroup>
               <Field data-invalid={!!errors.email}>
-                <FieldLabel htmlFor="email">Email</FieldLabel>
+                <FieldLabel htmlFor="email">Correo electrónico</FieldLabel>
                 <Input
                   id="email"
                   type="email"
@@ -131,11 +131,11 @@ export function LoginForm(): ReactElement {
               </Field>
 
               <Field data-invalid={!!errors.password}>
-                <div className="flex items-center">
+                <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
                   <FieldLabel htmlFor="password">Contraseña</FieldLabel>
                   <Link
                     href={appRoutes.AUTH_FORGOT_PASSWORD}
-                    className="ml-auto inline-block text-sm underline-offset-4 hover:underline text-muted-foreground"
+                    className="action-feedback text-sm text-muted-foreground underline-offset-4 hover:underline"
                   >
                     ¿Olvidaste tu contraseña?
                   </Link>
@@ -156,12 +156,17 @@ export function LoginForm(): ReactElement {
               </Field>
 
               {errors.unconfirmed && (
-                <Button
+                <PendingButton
+                  pending={pending === "resend"}
+                  className="h-auto min-h-compact whitespace-normal pointer-coarse:min-h-comfortable"
+                  pendingLabel="Enviando…"
                   type="button"
                   variant="outline"
-                  disabled={isLoading || isGoogleLoading}
+                  disabled={!!pending}
                   onClick={async (): Promise<void> => {
-                    setIsLoading(true);
+                    if (pending) return;
+
+                    setPending("resend");
 
                     try {
                       await authClientService.resendSignup(email.trim());
@@ -170,26 +175,33 @@ export function LoginForm(): ReactElement {
                     } catch (error) {
                       setErrors(getAuthErrors(error));
                     } finally {
-                      setIsLoading(false);
+                      setPending(null);
                     }
                   }}
                 >
+                  <Send aria-hidden="true" data-icon="inline-start" />
                   Reenviar código de confirmación
-                </Button>
+                </PendingButton>
               )}
               {errors.root && (
                 <FieldError className="text-center">{errors.root}</FieldError>
               )}
 
               <Field>
-                <Button type="submit" disabled={isLoading || isGoogleLoading}>
-                  {isLoading ? "Iniciando sesión..." : "Iniciar Sesión"}
-                </Button>
+                <PendingButton
+                  type="submit"
+                  pending={pending === "login"}
+                  pendingLabel="Iniciando sesión…"
+                  disabled={!!pending}
+                >
+                  <LogIn aria-hidden="true" data-icon="inline-start" />
+                  Iniciar sesión
+                </PendingButton>
                 <FieldDescription className="text-center">
                   ¿No tienes cuenta?{" "}
                   <Link
                     href={appRoutes.AUTH_SIGN_UP}
-                    className="underline underline-offset-4"
+                    className="action-feedback underline underline-offset-4"
                   >
                     Regístrate
                   </Link>

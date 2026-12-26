@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { EyeIcon, EyeOffIcon, Pencil } from "lucide-react";
+import { Pencil, Save, UserCheck, UserX, type LucideIcon } from "lucide-react";
 import { Button } from "@/shared/components/ui/button";
+import { PendingButton } from "@/shared/components/pending-button";
 import {
   Dialog,
   DialogContent,
@@ -14,7 +15,6 @@ import {
 } from "@/shared/components/ui/dialog";
 import {
   AlertDialog,
-  AlertDialogAction,
   AlertDialogCancel,
   AlertDialogContent,
   AlertDialogDescription,
@@ -41,8 +41,12 @@ export function MemberActions({ member }: { member: MemberRow }) {
   const [isSaving, setIsSaving] = useState(false);
 
   const [alertOpen, setAlertOpen] = useState(false);
+  const [isToggling, setIsToggling] = useState(false);
+  const ToggleIcon: LucideIcon = member.is_active ? UserX : UserCheck;
 
-  function handleOpenChange(nextOpen: boolean) {
+  function handleOpenChange(nextOpen: boolean): void {
+    if (isSaving) return;
+
     setOpen(nextOpen);
     if (!nextOpen) {
       setFullName(member.full_name);
@@ -50,41 +54,59 @@ export function MemberActions({ member }: { member: MemberRow }) {
     }
   }
 
-  async function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent): Promise<void> {
     e.preventDefault();
+    if (isSaving) return;
+
     setIsSaving(true);
 
-    const result = await editMember(member.id, {
-      full_name: fullName,
-      nickname: nickname || null,
-    });
+    try {
+      const result = await editMember(member.id, {
+        full_name: fullName,
+        nickname: nickname || null,
+      });
 
-    setIsSaving(false);
+      if (!result.success) {
+        toast.error(result.error);
 
-    if (!result.success) {
-      toast.error(result.error);
+        return;
+      }
 
-      return;
+      toast.success("Socio actualizado correctamente.");
+      setOpen(false);
+    } catch {
+      toast.error("No se han podido guardar los cambios. Vuelve a intentarlo.");
+    } finally {
+      setIsSaving(false);
     }
-
-    toast.success("Socio actualizado correctamente.");
-    setOpen(false);
   }
 
-  async function handleToggle() {
-    const result = await toggleActiveMember(member.id, !member.is_active);
+  async function handleToggle(): Promise<void> {
+    if (isToggling) return;
 
-    if (!result.success) {
-      toast.error(result.error);
+    setIsToggling(true);
 
-      return;
+    try {
+      const result = await toggleActiveMember(member.id, !member.is_active);
+
+      if (!result.success) {
+        toast.error(result.error);
+
+        return;
+      }
+
+      toast.success(
+        `Socio ${member.is_active ? "desactivado" : "activado"} correctamente.`,
+      );
+
+      setAlertOpen(false);
+    } catch {
+      toast.error(
+        "No se ha podido cambiar el estado del socio. Vuelve a intentarlo.",
+      );
+    } finally {
+      setIsToggling(false);
     }
-
-    toast.success(
-      `Socio ${member.is_active ? "desactivado" : "activado"} correctamente.`,
-    );
-
-    setAlertOpen(false);
   }
 
   return (
@@ -93,12 +115,12 @@ export function MemberActions({ member }: { member: MemberRow }) {
         <DialogTrigger
           render={
             <Button
-              aria-label={"Edit " + member.full_name}
+              aria-label={"Editar a " + member.full_name}
               variant="secondary"
               size="icon"
               className="rounded-full"
             >
-              <Pencil />
+              <Pencil aria-hidden="true" />
             </Button>
           }
         ></DialogTrigger>
@@ -121,6 +143,7 @@ export function MemberActions({ member }: { member: MemberRow }) {
                     id="full_name"
                     required
                     value={fullName}
+                    disabled={isSaving}
                     onChange={(e) => setFullName(e.target.value)}
                   />
                 </FieldContent>
@@ -132,6 +155,7 @@ export function MemberActions({ member }: { member: MemberRow }) {
                   <Input
                     id="nickname"
                     value={nickname}
+                    disabled={isSaving}
                     onChange={(e) => setNickname(e.target.value)}
                   />
                 </FieldContent>
@@ -141,33 +165,44 @@ export function MemberActions({ member }: { member: MemberRow }) {
                 <Button
                   type="button"
                   variant="outline"
+                  disabled={isSaving}
                   onClick={() => handleOpenChange(false)}
                 >
                   Cancelar
                 </Button>
 
-                <Button type="submit" disabled={isSaving}>
-                  {isSaving ? "Guardando..." : "Guardar"}
-                </Button>
+                <PendingButton
+                  type="submit"
+                  pending={isSaving}
+                  pendingLabel="Guardando…"
+                >
+                  <Save aria-hidden="true" data-icon="inline-start" />
+                  Guardar
+                </PendingButton>
               </DialogFooter>
             </FieldGroup>
           </form>
         </DialogContent>
       </Dialog>
 
-      <AlertDialog open={alertOpen} onOpenChange={setAlertOpen}>
+      <AlertDialog
+        open={alertOpen}
+        onOpenChange={(nextOpen) => {
+          if (!isToggling) setAlertOpen(nextOpen);
+        }}
+      >
         <AlertDialogTrigger
           render={
             <Button
               aria-label={
-                (member.is_active ? "Deactivate " : "Activate ") +
+                (member.is_active ? "Desactivar a " : "Activar a ") +
                 member.full_name
               }
               variant={member.is_active ? "destructive" : "secondary"}
               size="icon"
               className="rounded-full"
             >
-              {member.is_active ? <EyeOffIcon /> : <EyeIcon />}
+              <ToggleIcon aria-hidden="true" />
             </Button>
           }
         />
@@ -176,7 +211,7 @@ export function MemberActions({ member }: { member: MemberRow }) {
             <AlertDialogTitle>
               {member.is_active ? "¿Desactivar socio?" : "¿Activar socio?"}
             </AlertDialogTitle>
-            <AlertDialogDescription>
+            <AlertDialogDescription className="wrap-anywhere">
               {member.is_active ? (
                 <>
                   <span className="underline">{member.full_name}</span> dejará
@@ -191,10 +226,19 @@ export function MemberActions({ member }: { member: MemberRow }) {
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancelar</AlertDialogCancel>
-            <AlertDialogAction variant="destructive" onClick={handleToggle}>
-              Confirmar
-            </AlertDialogAction>
+            <AlertDialogCancel disabled={isToggling}>
+              Cancelar
+            </AlertDialogCancel>
+            <PendingButton
+              type="button"
+              variant={member.is_active ? "destructive" : "default"}
+              onClick={handleToggle}
+              pending={isToggling}
+              pendingLabel={member.is_active ? "Desactivando…" : "Activando…"}
+            >
+              <ToggleIcon aria-hidden="true" data-icon="inline-start" />
+              {member.is_active ? "Desactivar" : "Activar"}
+            </PendingButton>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>

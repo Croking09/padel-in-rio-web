@@ -45,12 +45,16 @@ export default function InstallTutorialCarousel() {
   }, [api]);
 
   return (
-    <Carousel setApi={setApi} className="w-full max-w-xs mx-auto">
+    <Carousel
+      aria-label="Cómo instalar Pádel in Río"
+      setApi={setApi}
+      className="@container/tutorial mx-auto w-full min-w-0 max-w-xs"
+    >
       <CarouselContent>
         {steps.map((step, index) => (
-          <CarouselItem key={index}>
-            <div className="flex flex-col items-center">
-              <div className="w-full text-center min-h-13 shrink-0 flex flex-col justify-center px-2 py-1">
+          <CarouselItem key={step.src}>
+            <div className="grid grid-cols-1 items-center @xs/tutorial:short-viewport:grid-cols-[2fr_1fr]">
+              <div className="flex min-h-13 flex-col justify-center px-2 py-1 text-center">
                 <h3 className="font-semibold text-base leading-snug">
                   {step.title}
                 </h3>
@@ -61,7 +65,7 @@ export default function InstallTutorialCarousel() {
                 )}
               </div>
 
-              <div className="w-full h-[34dvh] max-h-70 min-h-27.5 flex items-center justify-center">
+              <div className="flex h-[34dvh] max-h-70 min-h-27.5 min-w-0 items-center justify-center">
                 <Image
                   src={step.src}
                   alt={step.title}
@@ -78,14 +82,14 @@ export default function InstallTutorialCarousel() {
       </CarouselContent>
 
       <div className="flex items-center justify-between w-full max-w-45 mx-auto mt-4">
-        <CarouselPrevious className="static translate-y-0 h-10 w-10" />
+        <CarouselPrevious size="icon" className="static" />
 
         <div className="flex items-center gap-2">
-          {steps.map((_, index) => (
+          {steps.map((step, index) => (
             <span
-              key={index}
+              key={step.src}
               className={cn(
-                "h-1.5 rounded-full transition-all duration-300",
+                "h-1.5 rounded-full transition-[width,background-color] duration-normal ease-state",
                 index === current
                   ? "w-5 bg-primary"
                   : "w-1.5 bg-muted-foreground/30",
@@ -94,7 +98,7 @@ export default function InstallTutorialCarousel() {
           ))}
         </div>
 
-        <CarouselNext className="static translate-y-0 h-10 w-10" />
+        <CarouselNext size="icon" className="static" />
       </div>
     </Carousel>
   );

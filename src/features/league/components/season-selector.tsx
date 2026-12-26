@@ -46,7 +46,7 @@ export default function SeasonSelector({
       try {
         await setActiveSeasonId(seasonId);
       } catch {
-        toast.error("Could not save your preferred season.");
+        toast.error("No se pudo guardar tu temporada preferida.");
       }
     });
   };
@@ -60,7 +60,12 @@ export default function SeasonSelector({
       value={selectedSeasonId}
       onValueChange={handleChange}
     >
-      <SelectTrigger aria-busy={isPending} disabled={isPending}>
+      <SelectTrigger
+        className="w-full sm:w-auto sm:max-w-64"
+        aria-label="Temporada"
+        aria-busy={isPending}
+        disabled={isPending}
+      >
         <SelectValue placeholder="Selecciona una temporada" />
       </SelectTrigger>
       <SelectContent alignItemWithTrigger={false}>

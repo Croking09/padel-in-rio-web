@@ -20,6 +20,11 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 This application serves the Pádel in Río association in Riotorto. It manages members, leagues, seasons, standings, matches, results, tournaments, and registrations. These instructions apply throughout the repository.
 
+## Token efficiency
+
+- The primary agent and every subagent must read and apply the `caveman` skill from `~/.agents/skills/caveman/SKILL.md` at the start of each session. Keep it active unless the user explicitly disables it. Follow the skill's exceptions, including normal prose for code and documentation.
+- Explicitly require `caveman` in every delegation. Give each subagent only the context it needs. Request concise findings, changed paths, blockers and check results. Avoid repeating analyses, dumping full files or relaying routine tool output.
+
 ## Language
 
 - Write all user-facing app copy in Spanish (Spain), including accessibility labels, notifications, and error messages. Keep identifiers, comments, technical documentation, emails, and Telegram bot messages in English.
@@ -105,6 +110,15 @@ Repository skills are installed under `.agents/skills/`. Read the relevant `SKIL
 - Write comments only when they convey useful information a reader cannot infer from the code. Explain a business constraint, an external requirement, or the reason for an otherwise surprising decision.
 - Use clear names and straightforward code to make behavior readable. Remove comments that restate the code or describe behavior the implementation makes evident.
 
+## Design system
+
+- Always use `rem` for UI dimensions, typography, spacing and breakpoints, including in documentation and change summaries. Prefer rem-based Tailwind utilities. Preserve fluid sizing. Reserve pixels for fine visual details such as borders and corner radii or APIs that require pixels. See [DESIGN.md](DESIGN.md) for existing exceptions.
+
+- Read [DESIGN.md](DESIGN.md) before creating or changing UI. Follow its design decisions for the work in scope. Leave unrelated migrations for their planned phase.
+- Distinguish implemented patterns from pending targets. Check `src/app/globals.css` and the relevant shared components before using a token, utility, prop or variant. A target in the guide does not guarantee an implementation exists.
+- Keep reusable surface treatments and interaction feedback in shared utilities and primitives. Preserve local customizations when updating shadcn components.
+- Update `DESIGN.md` when design decisions change or targets are implemented. Record any remaining exceptions and keep the guide's implementation status accurate.
+
 ## UI and integrations
 
 - **Empty states.** Use `EmptyState` from `src/shared/components/empty-state.tsx` in the content area below the heading and controls. Use the default layout for empty collections, `compact` inside cards and tables, and `filtered` when a filter hides all results. Keep filters and creation actions available. Let the feature own the condition, icon, message, and optional action. Use native component slots for controls such as comboboxes. Keep loading, errors, and success messages separate.
@@ -112,7 +126,8 @@ Repository skills are installed under `.agents/skills/`. Read the relevant `SKIL
 - **Tailwind CSS 4 and PostCSS.** Use the semantic tokens and CSS variables in `src/app/globals.css`, configured through `@theme inline`. Use the single Pádel in Río palette regardless of system appearance. Remove system-dependent theme variants when adding components. Inter (body and headings) and JetBrains Mono (code) load through `next/font` in `src/app/layout.tsx`.
 - **Animations.** Use Tailwind's built-in utilities for pulse and spin and `tw-animate-css` as the only animation utility package. See the [utility catalog and examples](https://github.com/Wombosvideo/tw-animate-css#usage) or the installed version in `node_modules/tw-animate-css/README.md`. Use `data-open:animate-in` and `data-closed:animate-out` for Base UI transitions. Respect reduced motion preferences.
 - **shadcn/ui.** Follow `components.json` (`base-vega`, TypeScript, and RSC). Reuse Base UI primitives from `src/shared/components/ui/`, Class Variance Authority variants, and `cn()` from `src/lib/utils.ts` (clsx and tailwind-merge). Use Lucide for general icons and the existing brand icons in `src/shared/components/icons/`.
-- **Component selection.** Before building or changing UI, check installed primitives and search the shadcn registry. Consult the Base UI docs and choose the component that best fits the interaction and accessibility requirements. Prefer existing variants and composition. Reserve subtle glass for overlays such as open select panels, menus, dialogs, and floating navigation. Keep triggers and in-flow surfaces including cards, tables, headers, and footers solid. Preserve contrast and opaque fallbacks, and avoid stacked blur.
+- **Component selection.** Before building or changing UI, check installed primitives and search the shadcn registry. Consult the Base UI docs and choose the component that best fits the interaction and accessibility requirements. Prefer existing variants and composition.
+- **Surfaces and feedback.** Follow the surface and interaction rules in `DESIGN.md`. Reserve glass for designated overlays, keep triggers free of blur and keep in-flow surfaces solid. Respect reduced transparency, preserve opaque fallbacks and avoid stacked blur. Keep focus, selection and pending states clear even with motion disabled.
 - **Controls and views.** Use Sonner for notifications, the existing input-otp and React DayPicker primitives for codes and dates, TanStack Table for the member table, Embla for carousels, and React DnD for the assignment board. Keep mouse and touch support on the board. Sonner uses a fixed dark appearance matching the application palette.
 - **Accessibility and mobile.** Keep accessible labels, keyboard navigation, visible focus, and interaction states. Design navigation for both mobile and desktop. Preserve installation assets and settings in `src/app/manifest.json`, `src/app/layout.tsx`, and `public/icons/`.
 - **Maps and documents.** Google Maps uses `@vis.gl/react-google-maps` and `NEXT_PUBLIC_GOOGLE_MAPS_KEY`. Markdown documents use `react-markdown`, `remark-gfm`, and `src/app/css/typeset.css`. Match PDFs render on the server with `@react-pdf/renderer` in `src/features/league/pdf/`. Both the HTTP handler and Telegram use the same generator, which reads matches through the league service.
@@ -138,6 +153,12 @@ Repository skills are installed under `.agents/skills/`. Read the relevant `SKIL
 - `ci.yml` runs on pull requests targeting `main` or `develop` and supports reuse through `workflow_call`. It currently runs ESLint, TypeScript and Prettier in parallel via `lint.yml`, `typecheck.yml` and `prettier.yml`.
 - `.github/workflows/deploy.yml` runs on pushes to `main` and manual dispatches. Its `ci` job calls `ci.yml`. The `deploy` job requires successful CI (`needs: ci`) before building and deploying to production with the Vercel CLI.
 - On pushes to `main`, `[no deploy]` in the head commit message skips only the `deploy` job. All CI checks still run.
+
+## Resuming long tasks
+
+When the remaining context or token budget may run out before the task is complete, save a checkpoint in the conversation while there is still room. Include the goal, approved scope and current phase, decisions and constraints, files changed, checks completed and their results, outstanding work or blockers, and the next concrete step. Keep credentials and personal data out of the checkpoint.
+
+When resuming, read the latest checkpoint and subsequent user instructions, then inspect the relevant local files for intervening changes. Continue from the recorded step, preserve existing edits and respect any outstanding phase approval.
 
 ## Task triage
 

@@ -30,7 +30,7 @@ export default async function Page({
 
   if (!tournament) {
     return (
-      <div className="p-8">
+      <div className="page-gutters py-8">
         <ContentError message="Torneo no encontrado." />
       </div>
     );
@@ -38,7 +38,7 @@ export default async function Page({
 
   if (!result.success) {
     return (
-      <div className="p-8">
+      <div className="page-gutters py-8">
         <ContentError message="Se ha producido un error obteniendo las inscripciones" />
       </div>
     );
@@ -47,8 +47,10 @@ export default async function Page({
   const inscriptions = result.data;
 
   return (
-    <div className="container mx-auto px-4 py-8">
-      <h1 className="text-center text-4xl font-bold">{tournament.name}</h1>
+    <div className="page-gutters py-8">
+      <h1 className="text-center type-page-title wrap-anywhere">
+        {tournament.name}
+      </h1>
 
       <div className="mt-4 space-y-4">
         {tournament.description && (
@@ -94,7 +96,7 @@ export default async function Page({
       </div>
 
       <section className="space-y-4">
-        <h2 className="text-2xl font-semibold">
+        <h2 className="type-section-title">
           Inscripciones ({inscriptions?.length ?? 0})
         </h2>
 
@@ -105,7 +107,7 @@ export default async function Page({
           />
         ) : (
           <div className="bg-card overflow-hidden rounded-lg border">
-            <Table>
+            <Table className="min-w-xl table-fixed">
               <TableHeader>
                 <TableRow className="*:font-bold">
                   <TableHead>Jugador 1</TableHead>
@@ -118,15 +120,21 @@ export default async function Page({
               <TableBody>
                 {inscriptions.map((inscription) => (
                   <TableRow key={inscription.id}>
-                    <TableCell className="font-medium">
+                    <TableCell className="whitespace-normal wrap-anywhere font-medium">
                       {inscription.player1_full_name}
                     </TableCell>
 
-                    <TableCell>{inscription.player2_full_name}</TableCell>
+                    <TableCell className="whitespace-normal wrap-anywhere">
+                      {inscription.player2_full_name}
+                    </TableCell>
 
-                    <TableCell>{inscription.phone_number}</TableCell>
+                    <TableCell className="whitespace-normal wrap-anywhere">
+                      {inscription.phone_number}
+                    </TableCell>
 
-                    <TableCell>{inscription.category ?? "-"}</TableCell>
+                    <TableCell className="whitespace-normal wrap-anywhere">
+                      {inscription.category ?? "-"}
+                    </TableCell>
                   </TableRow>
                 ))}
               </TableBody>

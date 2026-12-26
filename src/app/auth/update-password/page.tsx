@@ -19,7 +19,7 @@ async function RecoveryForm(): Promise<ReactElement> {
 
 export default function Page(): ReactElement {
   return (
-    <div className="flex w-full min-h-[80dvh] items-center justify-center px-4 py-8">
+    <div className="page-gutters flex w-full min-h-[80dvh] items-center justify-center py-8">
       <div className="w-full max-w-sm">
         <Suspense fallback={<Skeleton className="h-80 w-full" />}>
           <RecoveryForm />

@@ -1,11 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import { PendingButton } from "@/shared/components/pending-button";
 import { Button } from "@/shared/components/ui/button";
 import { Trash2 } from "lucide-react";
 import {
   AlertDialog,
-  AlertDialogAction,
   AlertDialogCancel,
   AlertDialogContent,
   AlertDialogDescription,
@@ -26,24 +26,39 @@ export default function DeleteTournamentButton({
 }: DeleteButtonProps) {
   const [loading, setLoading] = useState(false);
 
-  const handleConfirm = async () => {
-    setLoading(true);
-    const result = await deleteTournament(tournamentId);
-    setLoading(false);
+  const [open, setOpen] = useState(false);
+  const handleConfirm = async (): Promise<void> => {
+    if (loading) return;
 
-    if (result.error) {
-      toast.error(result.error);
-    } else {
-      toast.success("Torneo eliminado correctamente");
+    setLoading(true);
+
+    try {
+      const result = await deleteTournament(tournamentId);
+
+      if (result.error) {
+        toast.error(result.error);
+      } else {
+        setOpen(false);
+        toast.success("Torneo eliminado correctamente");
+      }
+    } catch {
+      toast.error("No se ha podido eliminar el torneo.");
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
-    <AlertDialog>
+    <AlertDialog
+      open={open}
+      onOpenChange={(value: boolean): void => {
+        if (!loading) setOpen(value);
+      }}
+    >
       <AlertDialogTrigger
         render={
           <Button variant="destructive">
-            <Trash2 className="h-4 w-4" />
+            <Trash2 aria-hidden="true" data-icon="inline-start" />
             Eliminar torneo
           </Button>
         }
@@ -60,13 +75,15 @@ export default function DeleteTournamentButton({
 
         <AlertDialogFooter>
           <AlertDialogCancel disabled={loading}>Cancelar</AlertDialogCancel>
-          <AlertDialogAction
+          <PendingButton
+            pending={loading}
+            pendingLabel="Eliminando…"
             onClick={handleConfirm}
-            disabled={loading}
             variant="destructive"
           >
-            {loading ? "Eliminando..." : "Sí, eliminar"}
-          </AlertDialogAction>
+            <Trash2 aria-hidden="true" data-icon="inline-start" />
+            Eliminar torneo
+          </PendingButton>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>

@@ -21,7 +21,7 @@ export default function ResultsView({
   }
 
   return (
-    <div className="grid grid-cols-1 gap-4 wrap-anywhere md:grid-cols-3">
+    <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,16rem),1fr))] gap-4 wrap-anywhere">
       {sets.map((set) => (
         <SetCard
           key={set.order}
@@ -29,7 +29,7 @@ export default function ResultsView({
           team1={{
             players: [set.player1, set.player2],
             score: (
-              <span className="min-w-10 text-right text-2xl font-semibold">
+              <span className="min-w-10 text-right type-section-title tabular-nums">
                 {set.pair1_score}
               </span>
             ),
@@ -37,7 +37,7 @@ export default function ResultsView({
           team2={{
             players: [set.player3, set.player4],
             score: (
-              <span className="min-w-10 text-right text-2xl font-semibold">
+              <span className="min-w-10 text-right type-section-title tabular-nums">
                 {set.pair2_score}
               </span>
             ),

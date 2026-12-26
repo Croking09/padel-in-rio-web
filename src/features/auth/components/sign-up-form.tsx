@@ -1,7 +1,8 @@
 "use client";
 
+import { UserPlus } from "lucide-react";
 import { appRoutes } from "@/lib/app-routes";
-import { Button } from "@/shared/components/ui/button";
+import { PendingButton } from "@/shared/components/pending-button";
 import {
   Card,
   CardContent,
@@ -75,6 +76,8 @@ export function SignUpForm(): ReactElement {
   };
 
   const handleGoogleSignUp = async (): Promise<void> => {
+    if (isLoading || isGoogleLoading) return;
+
     setErrors({});
     setIsGoogleLoading(true);
 
@@ -89,22 +92,24 @@ export function SignUpForm(): ReactElement {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-2xl font-bold">Regístrate</CardTitle>
+        <CardTitle className="type-section-title">Regístrate</CardTitle>
         <CardDescription>Crea una nueva cuenta</CardDescription>
       </CardHeader>
       <CardContent>
         <FieldGroup>
           <Field>
-            <Button
+            <PendingButton
+              pending={isGoogleLoading}
+              pendingLabel="Conectando…"
               type="button"
               variant="outline"
               className="w-full"
               onClick={handleGoogleSignUp}
-              disabled={isGoogleLoading || isLoading}
+              disabled={isLoading}
             >
-              <Google />
-              {isGoogleLoading ? "Conectando..." : "Continuar con Google"}
-            </Button>
+              <Google aria-hidden="true" data-icon="inline-start" />
+              Continuar con Google
+            </PendingButton>
           </Field>
 
           <FieldSeparator>O continúa con email</FieldSeparator>
@@ -112,7 +117,7 @@ export function SignUpForm(): ReactElement {
           <form onSubmit={handleSignUp}>
             <FieldGroup>
               <Field data-invalid={!!errors.email}>
-                <FieldLabel htmlFor="email">Email</FieldLabel>
+                <FieldLabel htmlFor="email">Correo electrónico</FieldLabel>
                 <Input
                   id="email"
                   type="email"
@@ -132,14 +137,20 @@ export function SignUpForm(): ReactElement {
               )}
 
               <Field>
-                <Button type="submit" disabled={isLoading || isGoogleLoading}>
-                  {isLoading ? "Creando una cuenta..." : "Registrarse"}
-                </Button>
+                <PendingButton
+                  type="submit"
+                  pending={isLoading}
+                  pendingLabel="Creando cuenta…"
+                  disabled={isGoogleLoading}
+                >
+                  <UserPlus aria-hidden="true" data-icon="inline-start" />
+                  Registrarse
+                </PendingButton>
                 <FieldDescription className="text-center">
                   ¿Ya tienes cuenta?{" "}
                   <Link
                     href={appRoutes.AUTH_LOGIN}
-                    className="underline underline-offset-4"
+                    className="action-feedback underline underline-offset-4"
                   >
                     Inicia Sesión
                   </Link>

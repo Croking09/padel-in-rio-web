@@ -13,19 +13,17 @@ export default async function Page({
   const result = await getLeagueRules(seasonId);
 
   return (
-    <>
-      <h1 className="text-4xl font-bold text-center py-8 px-8">
-        Normativa de la Liga
-      </h1>
-      <div className="max-w-4xl mx-auto pb-8 px-4">
+    <div className="page-gutters">
+      <h1 className="type-page-title text-center py-8">Normativa de la Liga</h1>
+      <div className="max-w-4xl mx-auto pb-8">
         {!result.success || !result.content.trim() ? (
           <EmptyState icon={Scale} title="Sin reglamento" />
         ) : (
-          <section className="content-section typeset typeset-docs">
+          <section className="content-section typeset typeset-docs wrap-anywhere">
             <ReactMarkdown>{result.content}</ReactMarkdown>
           </section>
         )}
       </div>
-    </>
+    </div>
   );
 }

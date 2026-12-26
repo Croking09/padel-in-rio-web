@@ -1,5 +1,6 @@
 "use client";
 
+import { List } from "lucide-react";
 import { EmptyState } from "@/shared/components/empty-state";
 import { Button } from "@/shared/components/ui/button";
 import { useMemo, useRef, useState } from "react";
@@ -57,7 +58,7 @@ export default function MatchList({
       {filteredMatches.length === 0 ? (
         <EmptyState
           variant="filtered"
-          title="No matches in this category"
+          title="No hay partidos en esta categoría."
           action={
             <Button
               variant="outline"
@@ -67,12 +68,13 @@ export default function MatchList({
                 allMatchesTab.current?.focus();
               }}
             >
-              Show all matches
+              <List aria-hidden="true" data-icon="inline-start" />
+              Mostrar todos los partidos
             </Button>
           }
         />
       ) : (
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <div className="competition-grid gap-4">
           {filteredMatches.map((match) => (
             <MatchCard
               key={match.id}

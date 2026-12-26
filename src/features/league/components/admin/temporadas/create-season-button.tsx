@@ -3,11 +3,12 @@
 import { useState, useMemo } from "react";
 import { format } from "date-fns";
 import { es } from "date-fns/locale";
-import { PlusIcon } from "lucide-react";
+import { Plus } from "lucide-react";
 import { toast } from "sonner";
 
 import { createSeason } from "@/app/actions/season-actions";
 import { Button } from "@/shared/components/ui/button";
+import { PendingButton } from "@/shared/components/pending-button";
 import DatePicker from "@/shared/components/ui/date-picker";
 import {
   Dialog,
@@ -82,7 +83,7 @@ export default function CreateSeasonButton() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    if (!startDate) return;
+    if (loading || !startDate) return;
 
     setLoading(true);
 
@@ -90,33 +91,43 @@ export default function CreateSeasonButton() {
       selectedMonths.has(monthKey(m)),
     );
 
-    const result = await createSeason({
-      name,
-      start_date: format(startDate, "yyyy-MM-dd"),
-      months,
-    });
+    try {
+      const result = await createSeason({
+        name,
+        start_date: format(startDate, "yyyy-MM-dd"),
+        months,
+      });
 
-    setLoading(false);
+      if (!result.success) {
+        toast.error(result.error);
 
-    if (!result.success) {
-      toast.error(result.error);
+        return;
+      }
 
-      return;
+      toast.success("Temporada creada correctamente");
+      handleClose();
+    } catch {
+      toast.error(
+        "No se pudo confirmar la creación. Revisa la lista de temporadas.",
+      );
+    } finally {
+      setLoading(false);
     }
-
-    toast.success("Temporada creada correctamente");
-    handleClose();
   };
 
   return (
     <Dialog
       open={open}
-      onOpenChange={(v) => (v ? setOpen(true) : handleClose())}
+      onOpenChange={(next: boolean): void => {
+        if (loading) return;
+        if (next) setOpen(true);
+        else handleClose();
+      }}
     >
       <DialogTrigger
         render={
           <Button className="w-fit">
-            <PlusIcon />
+            <Plus aria-hidden="true" data-icon="inline-start" />
             Nueva temporada
           </Button>
         }
@@ -124,71 +135,89 @@ export default function CreateSeasonButton() {
 
       <DialogContent>
         <DialogHeader>
-          <DialogTitle className="text-2xl font-semibold">
+          <DialogTitle className="type-section-title">
             Crear temporada
           </DialogTitle>
         </DialogHeader>
 
-        <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-          <div className="flex flex-col">
-            <Label className="text-xs">
-              Nombre <span className="text-destructive">*</span>
-            </Label>
-            <Input
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              placeholder="Ej: Temporada 2027"
+        <form
+          onSubmit={handleSubmit}
+          aria-busy={loading}
+          className="flex flex-col gap-4"
+        >
+          <div inert={loading} className="flex flex-col gap-4">
+            <div className="flex flex-col">
+              <Label className="text-xs">
+                Nombre <span className="text-destructive">*</span>
+              </Label>
+              <Input
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="Ej: Temporada 2027"
+                required
+              />
+            </div>
+
+            <DatePicker
+              label="Fecha de inicio"
+              value={startDate}
+              onChange={handleStartDateChange}
               required
             />
+
+            {availableMonths.length > 0 && (
+              <div className="@container/months flex flex-col gap-2">
+                <div className="flex items-center justify-between">
+                  <Label>Meses</Label>
+                </div>
+
+                <div className="grid grid-cols-1 @min-[22rem]/months:grid-cols-2 gap-x-4 gap-y-2 rounded-lg border border-border p-4">
+                  {availableMonths.map((m) => {
+                    const key = monthKey(m);
+
+                    return (
+                      <label
+                        key={key}
+                        className="flex min-h-compact pointer-coarse:min-h-comfortable items-center gap-2 text-sm cursor-pointer select-none"
+                      >
+                        <Checkbox
+                          checked={selectedMonths.has(key)}
+                          onCheckedChange={() => toggleMonth(m)}
+                        />
+                        <span>
+                          {format(new Date(2000, m.month - 1), "LLLL", {
+                            locale: es,
+                          })}{" "}
+                          <span className="text-muted-foreground">
+                            {m.year}
+                          </span>
+                        </span>
+                      </label>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
           </div>
-
-          <DatePicker
-            label="Fecha de inicio"
-            value={startDate}
-            onChange={handleStartDateChange}
-            required
-          />
-
-          {availableMonths.length > 0 && (
-            <div className="flex flex-col gap-2">
-              <div className="flex items-center justify-between">
-                <Label>Meses</Label>
-              </div>
-
-              <div className="grid grid-cols-2 gap-x-4 gap-y-2 rounded-lg border border-border p-4">
-                {availableMonths.map((m) => {
-                  const key = monthKey(m);
-
-                  return (
-                    <label
-                      key={key}
-                      className="flex items-center gap-2 cursor-pointer select-none"
-                    >
-                      <Checkbox
-                        checked={selectedMonths.has(key)}
-                        onCheckedChange={() => toggleMonth(m)}
-                      />
-                      <span>
-                        {format(new Date(2000, m.month - 1), "LLLL", {
-                          locale: es,
-                        })}{" "}
-                        <span className="text-muted-foreground">{m.year}</span>
-                      </span>
-                    </label>
-                  );
-                })}
-              </div>
-            </div>
-          )}
-
           <DialogFooter className="flex justify-end gap-2">
-            <Button type="button" variant="secondary" onClick={handleClose}>
+            <Button
+              type="button"
+              variant="secondary"
+              disabled={loading}
+              onClick={handleClose}
+            >
               Cancelar
             </Button>
 
-            <Button type="submit" disabled={loading || !startDate}>
-              {loading ? "Creando..." : "Crear"}
-            </Button>
+            <PendingButton
+              type="submit"
+              pending={loading}
+              pendingLabel="Creando…"
+              disabled={!startDate}
+            >
+              <Plus aria-hidden="true" data-icon="inline-start" />
+              Crear temporada
+            </PendingButton>
           </DialogFooter>
         </form>
       </DialogContent>

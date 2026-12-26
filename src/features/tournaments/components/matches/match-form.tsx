@@ -2,9 +2,10 @@
 
 import { useState, useTransition } from "react";
 import { endOfDay, isAfter, isBefore, startOfDay } from "date-fns";
+import { Plus, Save } from "lucide-react";
 import { toast } from "sonner";
 
-import { Button } from "@/shared/components/ui/button";
+import { PendingButton } from "@/shared/components/pending-button";
 import DatePicker from "@/shared/components/ui/date-picker";
 import {
   FieldGroup,
@@ -81,6 +82,7 @@ export default function MatchForm({
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (isPending) return;
 
     startTransition(async () => {
       const startDate = startOfDay(new Date(tournament.start_date));
@@ -116,35 +118,45 @@ export default function MatchForm({
         return;
       }
 
-      const result = await onSubmit({
-        category,
-        pair1,
-        pair2,
-        scheduled_datetime: scheduledTime!.toISOString(),
-      });
+      try {
+        const result = await onSubmit({
+          category,
+          pair1,
+          pair2,
+          scheduled_datetime: scheduledTime!.toISOString(),
+        });
 
-      if (!result.success) {
-        toast.error(result.error ?? "Ha ocurrido un error");
+        if (!result.success) {
+          toast.error(result.error ?? "Ha ocurrido un error");
 
-        return;
+          return;
+        }
+
+        toast.success("Partido guardado con éxito");
+        onSuccess?.();
+      } catch {
+        toast.error("No se pudo confirmar el guardado. Revisa los partidos.");
       }
-
-      toast.success("Partido guardado con éxito");
-      onSuccess?.();
     });
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-      <FieldGroup>
+    <form
+      onSubmit={handleSubmit}
+      aria-busy={isPending}
+      className="@container flex min-w-0 flex-col gap-4"
+    >
+      <FieldGroup inert={isPending}>
         <Field data-invalid={errors.pair1}>
           <FieldLabel>
             Pareja 1<span className="text-destructive">*</span>
           </FieldLabel>
 
-          <div className="flex flex-col gap-2 md:flex-row">
+          <div className="flex flex-col gap-2 @sm:flex-row">
             <Input
               placeholder="Jugador 1"
+              aria-label="Jugador 1 de la pareja 1"
+              aria-invalid={errors.pair1 && !pair1[0].trim()}
               value={pair1[0]}
               onChange={(e) => {
                 setPair1([e.target.value, pair1[1]]);
@@ -154,6 +166,8 @@ export default function MatchForm({
 
             <Input
               placeholder="Jugador 2"
+              aria-label="Jugador 2 de la pareja 1"
+              aria-invalid={errors.pair1 && !pair1[1].trim()}
               value={pair1[1]}
               onChange={(e) => {
                 setPair1([pair1[0], e.target.value]);
@@ -172,9 +186,11 @@ export default function MatchForm({
             Pareja 2<span className="text-destructive">*</span>
           </FieldLabel>
 
-          <div className="flex flex-col gap-2 md:flex-row">
+          <div className="flex flex-col gap-2 @sm:flex-row">
             <Input
               placeholder="Jugador 1"
+              aria-label="Jugador 1 de la pareja 2"
+              aria-invalid={errors.pair2 && !pair2[0].trim()}
               value={pair2[0]}
               onChange={(e) => {
                 setPair2([e.target.value, pair2[1]]);
@@ -184,6 +200,8 @@ export default function MatchForm({
 
             <Input
               placeholder="Jugador 2"
+              aria-label="Jugador 2 de la pareja 2"
+              aria-invalid={errors.pair2 && !pair2[1].trim()}
               value={pair2[1]}
               onChange={(e) => {
                 setPair2([pair2[0], e.target.value]);
@@ -231,7 +249,7 @@ export default function MatchForm({
                 clearError("category");
               }}
             >
-              <SelectTrigger id="category">
+              <SelectTrigger id="category" aria-invalid={errors.category}>
                 <SelectValue placeholder="Selecciona una categoría" />
               </SelectTrigger>
 
@@ -254,9 +272,18 @@ export default function MatchForm({
       </FieldGroup>
 
       <div className="flex justify-end gap-2 pt-2">
-        <Button type="submit" disabled={isPending}>
-          {isPending ? "Guardando..." : submitLabel}
-        </Button>
+        <PendingButton
+          type="submit"
+          pending={isPending}
+          pendingLabel={initialValues ? "Guardando…" : "Creando…"}
+        >
+          {initialValues ? (
+            <Save aria-hidden="true" data-icon="inline-start" />
+          ) : (
+            <Plus aria-hidden="true" data-icon="inline-start" />
+          )}
+          {submitLabel}
+        </PendingButton>
       </div>
     </form>
   );

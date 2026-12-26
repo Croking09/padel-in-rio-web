@@ -3,9 +3,9 @@ import Link from "next/link";
 
 export default function Asociacion() {
   return (
-    <>
-      <div className="space-y-4 text-center mt-8 px-8">
-        <h1 className="text-4xl font-bold">Quiénes somos</h1>
+    <div className="page-gutters">
+      <div className="space-y-4 text-center mt-8 mx-auto max-w-4xl">
+        <h1 className="type-page-title">Quiénes somos</h1>
 
         <p className="text-lg">
           Corría el año 2022, cuando después de aprender durante años esto del
@@ -17,8 +17,8 @@ export default function Asociacion() {
         </p>
       </div>
 
-      <section className="max-w-4xl mx-auto px-8 pt-16">
-        <h2 className="text-2xl font-semibold pb-4">Qué hacemos</h2>
+      <section className="max-w-4xl mx-auto pt-12 md:pt-16">
+        <h2 className="type-section-title pb-4">Qué hacemos</h2>
 
         <Separator />
 
@@ -45,8 +45,8 @@ export default function Asociacion() {
         </div>
       </section>
 
-      <section className="max-w-4xl mx-auto px-8 pt-16 space-y-4">
-        <h2 className="text-2xl font-semibold">Los Socios</h2>
+      <section className="max-w-4xl mx-auto pt-12 md:pt-16 space-y-4">
+        <h2 className="type-section-title">Los Socios</h2>
 
         <Separator />
 
@@ -84,7 +84,7 @@ export default function Asociacion() {
         </p>
       </section>
 
-      <section className="space-y-4 pt-12 pb-8 max-w-4xl mx-auto px-8">
+      <section className="space-y-4 pt-12 pb-8 max-w-4xl mx-auto">
         <h3 className="text-xl font-medium">
           Podéis consultar los estatutos pulsando en los siguientes enlaces
         </h3>
@@ -94,7 +94,7 @@ export default function Asociacion() {
             <Link
               href="/asociacion/estatutos_firmados.pdf"
               download="Estatutos.pdf"
-              className="underline"
+              className="action-feedback underline"
             >
               Estatutos
             </Link>
@@ -104,13 +104,13 @@ export default function Asociacion() {
             <Link
               href="/asociacion/inscripcion_entidade_deportiva.pdf"
               download="Inscripcion.pdf"
-              className="underline"
+              className="action-feedback underline"
             >
               Inscripción Entidade Deportiva
             </Link>
           </li>
         </ul>
       </section>
-    </>
+    </div>
   );
 }

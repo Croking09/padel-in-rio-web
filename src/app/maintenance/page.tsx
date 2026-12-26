@@ -33,7 +33,8 @@ async function MaintenanceNotice(): Promise<ReactElement> {
             href={appRoutes.HOME}
             className={buttonVariants({ variant: "default" })}
           >
-            <House /> Volver al inicio
+            <House aria-hidden="true" data-icon="inline-start" /> Volver al
+            inicio
           </Link>
         )}
       </div>
@@ -43,7 +44,7 @@ async function MaintenanceNotice(): Promise<ReactElement> {
 
 export default function MaintenancePage(): ReactElement {
   return (
-    <div className="relative flex min-h-[75dvh] flex-col items-center justify-center overflow-hidden px-5 text-center">
+    <div className="page-gutters relative flex min-h-[75dvh] flex-col items-center justify-center overflow-hidden py-8 text-center">
       <span
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 flex select-none items-center justify-center text-[64vw] font-black leading-none text-foreground/4 rotate-90 sm:rotate-0 sm:text-[24vw] tracking-wide"
@@ -54,9 +55,7 @@ export default function MaintenancePage(): ReactElement {
         <p className="text-sm font-medium uppercase tracking-widest text-muted-foreground">
           Mantenimiento
         </p>
-        <h1 className="text-4xl font-bold tracking-tight">
-          Pausa en el partido.
-        </h1>
+        <h1 className="type-page-title tracking-tight">Pausa en el partido.</h1>
         <Suspense
           fallback={
             <>
@@ -64,7 +63,7 @@ export default function MaintenancePage(): ReactElement {
                 <Skeleton className="h-4 w-full" />
                 <Skeleton className="h-4 w-3/4" />
               </div>
-              <Skeleton className="h-9 w-28" />
+              <Skeleton className="h-compact pointer-coarse:h-comfortable w-28" />
             </>
           }
         >

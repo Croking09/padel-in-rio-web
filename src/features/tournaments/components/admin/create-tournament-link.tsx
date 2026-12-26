@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { PlusIcon } from "lucide-react";
+import { Plus } from "lucide-react";
 import { appRoutes } from "@/lib/app-routes";
 import type { TournamentViewer } from "@/features/tournaments/types/tournament";
 import { buttonVariants } from "@/shared/components/ui/button";
@@ -21,7 +21,7 @@ export default async function CreateTournamentLink({
         className: "md:justify-self-end",
       })}
     >
-      <PlusIcon className="h-4 w-4" />
+      <Plus aria-hidden="true" data-icon="inline-start" />
       Crear torneo
     </Link>
   );

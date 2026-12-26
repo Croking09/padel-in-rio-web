@@ -7,7 +7,8 @@ import {
   TooltipTrigger,
   TooltipContent,
 } from "@/shared/components/ui/tooltip";
-import { Lock, LockOpen } from "lucide-react";
+import { useState } from "react";
+import { Loader2, Lock, LockOpen } from "lucide-react";
 import { toast } from "sonner";
 
 interface ToggleInscriptionsButtonProps {
@@ -19,24 +20,48 @@ export default function ToggleInscriptionsButton({
   tournamentId,
   isClosed,
 }: ToggleInscriptionsButtonProps) {
+  const [pending, setPending] = useState(false);
+  const label: string = isClosed
+    ? "Abrir inscripciones"
+    : "Cerrar inscripciones";
+
   return (
     <Tooltip>
       <TooltipTrigger
         render={
           <Button
             variant="secondary"
-            onClick={async () => {
-              const result = await toggleInscriptions(tournamentId, !isClosed);
+            size="icon"
+            disabled={pending}
+            aria-busy={pending}
+            aria-label={pending ? "Actualizando inscripciones…" : label}
+            onClick={async (): Promise<void> => {
+              if (pending) return;
 
-              if (result.error) {
-                toast.error(result.error);
-              } else {
-                const text = isClosed ? "abiertas" : "cerradas";
-                toast.success("Inscripciones " + text + " correctamente");
+              setPending(true);
+
+              try {
+                const result = await toggleInscriptions(
+                  tournamentId,
+                  !isClosed,
+                );
+
+                if (result.error) {
+                  toast.error(result.error);
+                } else {
+                  const text = isClosed ? "abiertas" : "cerradas";
+                  toast.success("Inscripciones " + text + " correctamente");
+                }
+              } catch {
+                toast.error("No se han podido actualizar las inscripciones.");
+              } finally {
+                setPending(false);
               }
             }}
           >
-            {isClosed ? (
+            {pending ? (
+              <Loader2 className="motion-safe:animate-spin" />
+            ) : isClosed ? (
               <LockOpen className="h-4 w-4" />
             ) : (
               <Lock className="h-4 w-4" />
@@ -44,9 +69,7 @@ export default function ToggleInscriptionsButton({
           </Button>
         }
       />
-      <TooltipContent>
-        {isClosed ? "Abrir inscripciones" : "Cerrar inscripciones"}
-      </TooltipContent>
+      <TooltipContent>{label}</TooltipContent>
     </Tooltip>
   );
 }

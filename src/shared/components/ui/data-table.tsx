@@ -22,14 +22,7 @@ import {
   TableRow,
 } from "@/shared/components/ui/table";
 
-import {
-  Pagination,
-  PaginationContent,
-  PaginationItem,
-  PaginationLink,
-  PaginationNext,
-  PaginationPrevious,
-} from "@/shared/components/ui/pagination";
+import { PageControls } from "@/shared/components/page-controls";
 
 import { Card } from "@/shared/components/ui/card";
 import { Input } from "@/shared/components/ui/input";
@@ -77,7 +70,7 @@ export default function DataTable<TData, TValue>({
   const rows = table.getRowModel().rows;
   return (
     <Card className={className}>
-      <div className="flex flex-wrap items-center justify-end gap-4">
+      <div className="flex flex-wrap items-center justify-end gap-3">
         {globalFilterFn && data.length > 0 && (
           <Input
             ref={searchInput}
@@ -85,7 +78,7 @@ export default function DataTable<TData, TValue>({
             placeholder={searchPlaceholder}
             value={globalFilter}
             onChange={(event) => setGlobalFilter(event.target.value)}
-            className="mr-auto max-w-xs"
+            className="mr-auto max-w-xs flex-[1_1_12rem]"
           />
         )}
 
@@ -105,14 +98,14 @@ export default function DataTable<TData, TValue>({
                 searchInput.current?.focus();
               }}
             >
-              Clear search
+              Limpiar búsqueda
             </Button>
           }
         />
       )}
       {rows.length > 0 && (
-        <div className="overflow-hidden rounded-lg border">
-          <Table className="table-fixed">
+        <div className="min-w-0 overflow-hidden rounded-lg border">
+          <Table className="table-fixed" style={{ minWidth: table.getTotalSize() }}>
             <TableHeader>
               {table.getHeaderGroups().map((headerGroup) => (
                 <TableRow key={headerGroup.id}>
@@ -141,6 +134,7 @@ export default function DataTable<TData, TValue>({
                   {row.getVisibleCells().map((cell) => (
                     <TableCell
                       key={cell.id}
+                      className="whitespace-normal wrap-anywhere"
                       style={{ width: cell.column.getSize() }}
                     >
                       {flexRender(
@@ -155,58 +149,11 @@ export default function DataTable<TData, TValue>({
           </Table>
         </div>
       )}
-      {table.getPageCount() > 1 && (
-        <Pagination>
-          <PaginationContent>
-            <PaginationItem>
-              <PaginationPrevious
-                href="#"
-                text="Anterior"
-                onClick={(e) => {
-                  e.preventDefault();
-                  table.previousPage();
-                }}
-                className={
-                  !table.getCanPreviousPage()
-                    ? "pointer-events-none opacity-50"
-                    : ""
-                }
-              />
-            </PaginationItem>
-
-            {Array.from({ length: table.getPageCount() }, (_, i) => (
-              <PaginationItem key={i}>
-                <PaginationLink
-                  href="#"
-                  isActive={table.getState().pagination.pageIndex === i}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    table.setPageIndex(i);
-                  }}
-                >
-                  {i + 1}
-                </PaginationLink>
-              </PaginationItem>
-            ))}
-
-            <PaginationItem>
-              <PaginationNext
-                href="#"
-                text="Siguiente"
-                onClick={(e) => {
-                  e.preventDefault();
-                  table.nextPage();
-                }}
-                className={
-                  !table.getCanNextPage()
-                    ? "pointer-events-none opacity-50"
-                    : ""
-                }
-              />
-            </PaginationItem>
-          </PaginationContent>
-        </Pagination>
-      )}
+      <PageControls
+        page={table.getState().pagination.pageIndex + 1}
+        pageCount={table.getPageCount()}
+        onPageChange={(page: number): void => table.setPageIndex(page - 1)}
+      />
     </Card>
   );
 }

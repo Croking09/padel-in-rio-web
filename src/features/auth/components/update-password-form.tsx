@@ -1,5 +1,6 @@
 "use client";
 
+import { Save } from "lucide-react";
 import { useState, type ReactElement, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -11,7 +12,7 @@ import {
   connectionError,
   type AuthErrors,
 } from "@/features/auth/utils/auth-flows-error";
-import { Button } from "@/shared/components/ui/button";
+import { PendingButton } from "@/shared/components/pending-button";
 import {
   Card,
   CardHeader,
@@ -72,7 +73,7 @@ export function UpdatePasswordForm({
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-2xl font-bold">
+        <CardTitle className="type-section-title">
           Cambia tu contraseña
         </CardTitle>
       </CardHeader>
@@ -84,13 +85,21 @@ export function UpdatePasswordForm({
             )}
             {errors.root && <FieldError>{errors.root}</FieldError>}
             {errors.expired ? (
-              <Link className="underline" href={appRoutes.AUTH_FORGOT_PASSWORD}>
+              <Link
+                className="action-feedback underline"
+                href={appRoutes.AUTH_FORGOT_PASSWORD}
+              >
                 Solicitar otro código
               </Link>
             ) : (
-              <Button type="submit" disabled={loading}>
-                {loading ? "Guardando…" : "Guardar contraseña"}
-              </Button>
+              <PendingButton
+                type="submit"
+                pending={loading}
+                pendingLabel="Guardando…"
+              >
+                <Save aria-hidden="true" data-icon="inline-start" />
+                Guardar contraseña
+              </PendingButton>
             )}
           </FieldGroup>
         </form>

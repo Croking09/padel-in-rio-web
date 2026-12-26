@@ -16,7 +16,7 @@ export function GeneratorSteps({
       aria-label="Pasos para generar partidos"
       steps={steps}
       currentStep={preview ? "generate" : "assign"}
-      className="mx-auto max-w-lg"
+      className="mx-auto max-w-lg flex-wrap gap-2 sm:gap-4"
     />
   );
 }

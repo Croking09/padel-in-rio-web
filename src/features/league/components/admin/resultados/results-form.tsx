@@ -1,11 +1,11 @@
 "use client";
 
 import { appRoutes } from "@/lib/app-routes";
-import { useState } from "react";
-import { redirect } from "next/navigation";
+import { useState, useTransition } from "react";
+import { redirect, useRouter } from "next/navigation";
 import { Input } from "@/shared/components/ui/input";
 import { toast } from "sonner";
-import { Button } from "@/shared/components/ui/button";
+import { PendingButton } from "@/shared/components/pending-button";
 import SetCard from "@/features/league/components/partidos/set-card";
 import {
   Collapsible,
@@ -22,7 +22,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/shared/components/ui/select";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, Save } from "lucide-react";
 import { MemberRow, Player } from "@/features/members/types/member";
 import { registerMatchResults } from "@/app/actions/match-actions";
 import { getMatchSetCombos } from "@/features/league/utils/match";
@@ -36,6 +36,8 @@ export default function ResultsForm({
   players: Player[];
   members: MemberRow[];
 }) {
+  const router = useRouter();
+  const [pending, startTransition] = useTransition();
   const [setScores, setSetScores] = useState([
     { pair1: "", pair2: "" },
     { pair1: "", pair2: "" },
@@ -91,7 +93,9 @@ export default function ResultsForm({
     setPlayerParticipation(updatedParticipation);
   }
 
-  async function handleSubmit() {
+  function handleSubmit(): void {
+    if (pending) return;
+
     if (setScores.some((set) => set.pair1 === "" || set.pair2 === "")) {
       toast.error("No se han introducido todos los resultados");
 
@@ -127,19 +131,28 @@ export default function ResultsForm({
       substitute_id: player.attends ? null : player.substituteId,
     }));
 
-    const result = await registerMatchResults(
-      matchId,
-      matchSets,
-      participationData,
-    );
+    startTransition(async (): Promise<void> => {
+      try {
+        const result = await registerMatchResults(
+          matchId,
+          matchSets,
+          participationData,
+        );
 
-    if (!result.success) {
-      return toast.error("Ha ocurrido un error al registrar los resultados");
-    }
+        if (result.success) {
+          toast.success("Resultados registrados correctamente");
+          router.push(appRoutes.LEAGUE_MATCHES);
 
-    toast.success("Resultados registrados correctamente");
+          return;
+        }
 
-    redirect(appRoutes.LEAGUE_MATCHES);
+        toast.error("Ha ocurrido un error al registrar los resultados");
+      } catch {
+        toast.error(
+          "No se pudo confirmar el guardado. Revisa los resultados antes de volver a intentarlo.",
+        );
+      }
+    });
   }
 
   function isPlayerAbsent(playerId: number) {
@@ -149,28 +162,33 @@ export default function ResultsForm({
   }
 
   return (
-    <div className="mx-auto flex flex-col gap-8 pb-8 px-4 sm:px-8">
+    <div
+      aria-busy={pending}
+      className="page-gutters mx-auto @container/results flex flex-col gap-6 pb-8"
+    >
       <Card className="mx-auto w-full max-w-5xl overflow-hidden py-0 gap-0">
         <Collapsible>
-          <CollapsibleTrigger className="group flex w-full items-center justify-between rounded-md px-4 py-2 text-base font-semibold focus-visible:ring-2 focus-visible:ring-ring">
+          <CollapsibleTrigger className="group flex min-h-comfortable w-full items-center justify-between rounded-md px-4 py-2 text-base font-semibold transition-colors duration-fast ease-state active:bg-accent focus-visible:ring-2 focus-visible:ring-ring">
             Participación{" "}
-            <ChevronDown className="size-4 text-muted-foreground motion-safe:transition-transform group-data-panel-open:rotate-180" />
+            <ChevronDown className="size-4 text-muted-foreground motion-safe:transition-transform duration-normal ease-state group-data-panel-open:rotate-180" />
           </CollapsibleTrigger>
 
           <CollapsibleContent>
-            <CardContent className="space-y-3 px-4 py-4">
+            <CardContent className="@container/attendance space-y-3 px-4 py-4">
               {players.map((player, playerIndex) => (
                 <div
                   key={player.id}
-                  className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between"
+                  className="flex flex-col gap-2 @min-[34rem]/attendance:flex-row @min-[34rem]/attendance:items-center @min-[34rem]/attendance:justify-between"
                 >
-                  <span className="font-medium truncate">
+                  <span className="min-w-0 font-medium wrap-anywhere">
                     {player.nickname || player.full_name}
                   </span>
 
-                  <div className="flex flex-wrap items-center gap-3">
+                  <div className="flex min-w-0 flex-wrap items-center gap-3 @min-[34rem]/attendance:shrink-0">
                     <label className="flex items-center gap-2 text-sm whitespace-nowrap">
                       <Checkbox
+                        disabled={pending}
+                        aria-label={`Asiste ${player.full_name}`}
                         checked={playerParticipation[playerIndex].attends}
                         onCheckedChange={(checked) =>
                           updateParticipation(
@@ -185,6 +203,7 @@ export default function ResultsForm({
 
                     {!playerParticipation[playerIndex].attends && (
                       <Select
+                        disabled={pending}
                         value={
                           playerParticipation[
                             playerIndex
@@ -199,9 +218,9 @@ export default function ResultsForm({
                         }
                       >
                         <SelectTrigger
-                          aria-label={"Substitute for " + player.full_name}
+                          aria-label={"Sustituto de " + player.full_name}
                           size="sm"
-                          className="w-full sm:w-56"
+                          className="w-full @min-[34rem]/attendance:w-56"
                         >
                           <SelectValue placeholder="Selecciona un sustituto">
                             {(() => {
@@ -242,7 +261,7 @@ export default function ResultsForm({
         </Collapsible>
       </Card>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 w-full max-w-5xl mx-auto">
+      <div className="grid grid-cols-1 @min-[56rem]/results:grid-cols-3 gap-4 w-full max-w-5xl mx-auto">
         {setPairings.map((pairing, index) => (
           <SetCard
             key={index}
@@ -264,11 +283,12 @@ export default function ResultsForm({
               ],
               score: (
                 <Input
-                  aria-label={"Set " + (index + 1) + ", team 1 score"}
+                  disabled={pending}
+                  aria-label={`Set ${index + 1}, juegos de la pareja 1`}
                   type="text"
                   inputMode="numeric"
                   placeholder="0"
-                  className="w-16 text-center"
+                  className="w-16 shrink-0 text-center tabular-nums"
                   value={setScores[index].pair1}
                   onChange={(e) =>
                     updateSetScore(index, "pair1", e.target.value)
@@ -293,11 +313,12 @@ export default function ResultsForm({
               ],
               score: (
                 <Input
-                  aria-label={"Set " + (index + 1) + ", team 2 score"}
+                  disabled={pending}
+                  aria-label={`Set ${index + 1}, juegos de la pareja 2`}
                   type="text"
                   inputMode="numeric"
                   placeholder="0"
-                  className="w-16 text-center"
+                  className="w-16 shrink-0 text-center tabular-nums"
                   value={setScores[index].pair2}
                   onChange={(e) =>
                     updateSetScore(index, "pair2", e.target.value)
@@ -309,9 +330,15 @@ export default function ResultsForm({
         ))}
       </div>
 
-      <Button onClick={handleSubmit} className="mx-auto">
+      <PendingButton
+        pending={pending}
+        pendingLabel="Guardando…"
+        onClick={handleSubmit}
+        className="mx-auto"
+      >
+        <Save aria-hidden="true" data-icon="inline-start" />
         Guardar resultados
-      </Button>
+      </PendingButton>
     </div>
   );
 }

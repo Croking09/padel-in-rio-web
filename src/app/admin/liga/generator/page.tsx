@@ -3,7 +3,7 @@ import GeneratorSkeleton from "@/features/league/components/admin/generator/gene
 import type { MonthRow } from "@/features/league/types/month";
 import { Suspense, type ReactElement } from "react";
 import Link from "next/link";
-import { CalendarX, Check, Users, Layers } from "lucide-react";
+import { CalendarX, Check, Download, Users, Layers } from "lucide-react";
 import { matchGeneratorService } from "@/features/league/service/match-generator-service";
 import Generator from "@/features/league/components/admin/generator/generator";
 import MonthSelector from "@/features/league/components/month-selector";
@@ -30,17 +30,18 @@ async function DraftGenerator({
 }): Promise<ReactElement> {
   const roster = await matchGeneratorService.getRoster();
   if (!roster.categories.length) {
-    return <EmptyState icon={Layers} title="No categories available" />;
+    return <EmptyState icon={Layers} title="No hay categorías disponibles." />;
   }
 
   if (!roster.players.length) {
     return (
       <EmptyState
         icon={Users}
-        title="No players available"
+        title="No hay jugadores disponibles."
         action={
           <Link className={buttonVariants()} href={appRoutes.ADMIN_MEMBERS}>
-            Manage members
+            <Users aria-hidden="true" data-icon="inline-start" />
+            Gestionar socios
           </Link>
         }
       />
@@ -69,11 +70,9 @@ export default async function GeneratorPage({
   const month = months[index];
 
   return (
-    <div className="flex flex-col gap-6 px-4 py-8 md:px-8 lg:px-24">
-      <header className="flex flex-col items-center gap-4 md:grid md:grid-cols-[1fr_auto_1fr]">
-        <h1 className="text-center text-4xl font-bold md:col-start-2">
-          {title}
-        </h1>
+    <div className="flex flex-col gap-6 page-gutters py-8">
+      <header className="flex flex-col items-center gap-4 lg:grid lg:grid-cols-[1fr_auto_1fr]">
+        <h1 className="text-center type-page-title lg:col-start-2">{title}</h1>
         {months.length > 0 && (
           <div className="justify-self-end">
             <MonthSelector months={months} currentMonthId={selectedId} />
@@ -96,7 +95,7 @@ function GeneratorContent({
     return (
       <EmptyState
         icon={CalendarX}
-        title="No months scheduled for this season"
+        title="No hay meses programados para esta temporada."
       />
     );
   }
@@ -114,6 +113,7 @@ function GeneratorContent({
             href={appRoutes.ADMIN_MATCHES_PDF + "?monthId=" + month.id}
             target="_blank"
           >
+            <Download aria-hidden="true" data-icon="inline-start" />
             Descargar PDF
           </Link>
         </CardContent>

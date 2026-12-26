@@ -3,15 +3,18 @@ import { Skeleton } from "@/shared/components/ui/skeleton";
 export default function TournamentListSkeleton() {
   return (
     <>
-      <ul className="grid grid-cols-1 gap-16 p-8 md:grid-cols-2 md:gap-8">
+      <ul
+        aria-busy="true"
+        className="page-gutters grid grid-cols-1 gap-6 py-8 md:grid-cols-2 md:gap-8"
+      >
         {Array.from({ length: 4 }).map((_, index) => (
           <li
             key={index}
-            className="bg-card flex min-w-0 flex-col overflow-hidden rounded-xl border xl:flex-row"
+            className="bg-card grid min-w-0 grid-cols-1 content-start overflow-hidden rounded-xl border xl:grid-cols-[2fr_3fr]"
           >
-            <Skeleton className="w-full aspect-[3/4] xl:w-2/5 xl:self-start" />
+            <Skeleton className="w-full aspect-[3/4] self-start" />
 
-            <div className="flex min-w-0 flex-1 flex-col p-5 wrap-anywhere">
+            <div className="flex min-w-0 flex-col p-4 sm:p-5 wrap-anywhere">
               <Skeleton className="h-8 w-3/5" />
               <Skeleton className="h-5 w-2/5" />
 
@@ -22,7 +25,7 @@ export default function TournamentListSkeleton() {
               </div>
 
               <div className="flex w-full max-w-50 flex-col gap-2">
-                <Skeleton className="h-9 w-full" />
+                <Skeleton className="h-compact pointer-coarse:h-comfortable w-full" />
               </div>
             </div>
           </li>

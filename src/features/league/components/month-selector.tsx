@@ -50,7 +50,7 @@ export default function MonthSelector({
   return (
     <Select items={items} value={selectedMonth} onValueChange={handleChange}>
       <SelectTrigger
-        aria-label="Month"
+        aria-label="Mes"
         aria-busy={isPending}
         disabled={isPending}
       >

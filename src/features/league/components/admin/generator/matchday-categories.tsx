@@ -9,10 +9,10 @@ export default function MatchdayCategories({
   categories: CategoryMatches[];
 }) {
   return (
-    <section className="space-y-4">
-      <h2 className="text-2xl font-bold">Jornada {day}</h2>
+    <section className="@container/preview space-y-4">
+      <h2 className="type-section-title">Jornada {day}</h2>
 
-      <div className="grid gap-4 md:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 @min-[41rem]/preview:grid-cols-2 @min-[62rem]/preview:grid-cols-3">
         {categories.map(({ category, matches }) => (
           <CategoryCard
             key={category.id}

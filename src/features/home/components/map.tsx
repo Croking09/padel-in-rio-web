@@ -26,7 +26,7 @@ export default function Map() {
         defaultCenter={CLUB_LOCATION}
         defaultZoom={16}
         mapTypeId="hybrid"
-        gestureHandling={isMobile ? "greedy" : "cooperative"}
+        gestureHandling="cooperative"
         zoomControl={true}
         mapTypeControl={!isMobile}
         streetViewControl={!isMobile}

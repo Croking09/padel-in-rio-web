@@ -27,7 +27,7 @@ export default function PlayerCombobox({
   onSelect,
 }: PlayerComboboxProps): ReactElement {
   return (
-    <div className="flex flex-wrap items-center gap-2">
+    <div className="flex min-w-0 max-w-full flex-wrap items-center gap-2 @max-[38rem]/board:w-full">
       <Combobox
         multiple
         items={available}
@@ -38,10 +38,10 @@ export default function PlayerCombobox({
       >
         <ComboboxTrigger
           render={<Button variant="secondary" />}
-          className="w-full sm:w-auto"
+          className="h-auto min-h-compact pointer-coarse:min-h-comfortable w-full max-w-full whitespace-normal py-1 @min-[38rem]/board:w-auto"
           disabled={!available.length}
         >
-          <Users data-icon="inline-start" />
+          <Users aria-hidden="true" data-icon="inline-start" />
           Seleccionar jugadores
           <Badge variant="outline">
             {available.length}
@@ -61,9 +61,13 @@ export default function PlayerCombobox({
               title="No se encontraron jugadores."
             />
           </ComboboxEmpty>
-          <ComboboxList className="max-h-[min(19.75rem,calc(var(--available-height)_-_2.25rem))]">
+          <ComboboxList className="max-h-[min(19.75rem,calc(var(--available-height)_-_var(--control-comfortable)_-_0.5rem))]">
             {(player: Player) => (
-              <ComboboxItem key={player.id} value={player}>
+              <ComboboxItem
+                key={player.id}
+                value={player}
+                className="wrap-anywhere"
+              >
                 {player.full_name}
               </ComboboxItem>
             )}
@@ -71,7 +75,7 @@ export default function PlayerCombobox({
         </ComboboxContent>
       </Combobox>
       {selected.length > 0 && (
-        <div className="flex items-center gap-1 rounded-md border border-primary/50 bg-muted px-2">
+        <div className="flex min-w-0 max-w-full items-center gap-1 rounded-md border border-primary/50 bg-muted px-2">
           <DraggablePlayers
             ids={selected.map((player) => player.id)}
             label={
@@ -81,7 +85,7 @@ export default function PlayerCombobox({
             }
           />
           <Button
-            size="icon-sm"
+            size="icon"
             variant="ghost"
             aria-label="Limpiar selección"
             onClick={() => onSelect([])}
