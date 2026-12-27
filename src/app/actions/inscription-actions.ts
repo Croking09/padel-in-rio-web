@@ -14,10 +14,6 @@ export async function registerToTournament(
   return result;
 }
 
-export async function getAllInscriptionsForOpenTournaments() {
-  return inscriptionService.getAllForOpenTournaments();
-}
-
 export async function getInscriptionsByTournament(tournamentId: number) {
   "use cache";
   cacheLife("days");

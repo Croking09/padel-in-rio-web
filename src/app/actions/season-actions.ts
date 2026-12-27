@@ -1,10 +1,7 @@
 "use server";
 
 import { CreateSeasonInput } from "@/features/league/types/season";
-import {
-  seasonService,
-  getCachedAllSeasons,
-} from "@/features/league/service/season-service";
+import { seasonService } from "@/features/league/service/season-service";
 import { cacheLife, cacheTag, updateTag } from "next/cache";
 import { cookies } from "next/headers";
 
@@ -14,10 +11,6 @@ export async function getSeasonsCount() {
   cacheTag("season-count");
 
   return seasonService.getCount();
-}
-
-export async function getAllSeasons() {
-  return getCachedAllSeasons();
 }
 
 export async function getAllSeasonsWithMonths() {

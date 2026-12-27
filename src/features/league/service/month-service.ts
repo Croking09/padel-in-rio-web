@@ -39,20 +39,6 @@ export const monthService = {
 
     return data;
   },
-
-  async getByMonthAndYear(month: number, year: number): Promise<MonthRow> {
-    const supabase = createSupabaseAdminClient();
-    const { data, error } = await supabase
-      .from("months")
-      .select("*")
-      .eq("month", month)
-      .eq("year", year)
-      .single();
-
-    if (error) throw error;
-
-    return data;
-  },
 };
 
 export async function getCachedMonthsBySeason(

@@ -1,7 +1,7 @@
 create table public.maintenance_routes (
   path text primary key check (
     length(path) <= 256 and path ~ '^(/|(/[A-Za-z0-9_-]+)+)$'
-    and path !~ '^/(admin|auth|maintenance|telegram|_next)(/|$)'
+    and path !~ '^/(admin|auth|maintenance|_next)(/|$)'
   ),
   message text not null default '' check (length(message) <= 300),
   enabled boolean not null default false

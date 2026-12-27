@@ -27,7 +27,7 @@ This application serves the Pádel in Río association in Riotorto. It manages m
 
 ## Language
 
-- Write all user-facing app copy in Spanish (Spain), including accessibility labels, notifications, and error messages. Keep identifiers, comments, technical documentation, emails, and Telegram bot messages in English.
+- Write all user-facing app copy in Spanish (Spain), including accessibility labels, notifications, and error messages. Keep identifiers, comments, technical documentation, and emails in English.
 - Use English names for new routes. Preserve existing public URLs and other external contracts unless a migration is part of the task. Keep proper names such as Pádel in Río and Riotorto in their original form.
 
 ## Local work and repository ownership
@@ -75,11 +75,11 @@ Repository skills are installed under `.agents/skills/`. Read the relevant `SKIL
 | `src/features/<domain>/components/` | User interface components owned by each feature. |
 | `src/shared/components/` | Reusable components, brand icons, and shadcn UI primitives under `ui/`. |
 | `src/app/_components/` | Components used by the root layout. |
-| `src/lib/`                 | Cross-domain infrastructure including Supabase clients, generated database types, Telegram, permissions, route rules, shared errors and generic helpers. |
+| `src/lib/`                 | Cross-domain infrastructure including Supabase clients, generated database types, permissions, route rules, shared errors and generic helpers. |
 | `public/`              | Static images, icons, documents, and other assets.                                               |
 | `supabase/`            | Local configuration, migrations, seed data, email templates, and SQL snippets.                   |
 
-- Choose the owner by the business rule. A league calculation stays in `features/league/utils/` even when Telegram and PDF rendering use it. Import it directly from the owning domain. Create folders only as needed.
+- Choose the owner by the business rule. A league calculation stays in `features/league/utils/` even when PDF rendering uses it. Import it directly from the owning domain. Create folders only as needed.
 - Keep authentication form validation and error mapping in `features/auth/utils/`. Shared permission checks, redirect validation and route protection belong in `lib/auth/`. Keep database error helpers used across domains in `lib/errors.ts`.
 - Server Actions delegate to services. Services must not import actions. Put shared cached reads in the service when several entry points need them. Keep cookies, request parameters and time-dependent selection outside shared caches. Utilities must not import server services, actions, browser storage or Next.js request APIs.
 - Use TypeScript 5.9 in strict mode and `.tsx` for JSX. Use `import type` for type-only imports and `@/` for imports across project areas. Reuse types from the owning feature or integration and the generated database types. Use `unknown` and narrow it when an input's shape is uncertain.
@@ -130,8 +130,7 @@ Repository skills are installed under `.agents/skills/`. Read the relevant `SKIL
 - **Surfaces and feedback.** Follow the surface and interaction rules in `DESIGN.md`. Reserve glass for designated overlays, keep triggers free of blur and keep in-flow surfaces solid. Respect reduced transparency, preserve opaque fallbacks and avoid stacked blur. Keep focus, selection and pending states clear even with motion disabled.
 - **Controls and views.** Use Sonner for notifications, the existing input-otp and React DayPicker primitives for codes and dates, TanStack Table for the member table, Embla for carousels, and React DnD for the assignment board. Keep mouse and touch support on the board. Sonner uses a fixed dark appearance matching the application palette.
 - **Accessibility and mobile.** Keep accessible labels, keyboard navigation, visible focus, and interaction states. Design navigation for both mobile and desktop. Preserve installation assets and settings in `src/app/manifest.json`, `src/app/layout.tsx`, and `public/icons/`.
-- **Maps and documents.** Google Maps uses `@vis.gl/react-google-maps` and `NEXT_PUBLIC_GOOGLE_MAPS_KEY`. Markdown documents use `react-markdown`, `remark-gfm`, and `src/app/css/typeset.css`. Match PDFs render on the server with `@react-pdf/renderer` in `src/features/league/pdf/`. Both the HTTP handler and Telegram use the same generator, which reads matches through the league service.
-- **Telegram.** The webhook in `src/app/telegram/route.ts` verifies the secret header and delegates to `src/lib/telegram/`. Preserve authorization checks for administrative commands. Keep `TELEGRAM_BOT_TOKEN`, `TELEGRAM_WEBHOOK_SECRET`, and `ADMIN_CHAT_IDS` on the server. Use a development bot for local work.
+- **Maps and documents.** Google Maps uses `@vis.gl/react-google-maps` and `NEXT_PUBLIC_GOOGLE_MAPS_KEY`. Markdown documents use `react-markdown`, `remark-gfm`, and `src/app/css/typeset.css`. Match PDFs render on the server with `@react-pdf/renderer` in `src/features/league/pdf/`. The PDF generator reads matches through the league service.
 
 ## Supabase and PostgreSQL
 

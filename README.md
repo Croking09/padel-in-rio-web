@@ -5,7 +5,7 @@
 
 # 🎾 Pádel in Río Web
 
-Web application for the **Pádel in Río** association, built with Next.js and Supabase. Manages users, bookings, and administrative notifications via Telegram.
+Web application for the **Pádel in Río** association, built with Next.js and Supabase. Manages users and bookings.
 
 ## 🛠️ Tech Stack
 
@@ -15,7 +15,6 @@ Web application for the **Pádel in Río** association, built with Next.js and S
   <img src="https://img.shields.io/badge/Tailwind%20CSS-Styling-38BDF8?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS" />
   <img src="https://img.shields.io/badge/Resend-Emails-000000?style=for-the-badge&logo=resend&logoColor=white" alt="Resend" />
   <img src="https://img.shields.io/badge/Vercel-Deployment-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Vercel" />
-  <img src="https://img.shields.io/badge/Telegram-Bot-26A5E4?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram" />
 </p>
 
 ## ✅ Prerequisites
@@ -23,7 +22,6 @@ Web application for the **Pádel in Río** association, built with Next.js and S
 - 🟢 **Node.js** 26 LTS (26.x)
 - 🐳 **Docker** — required for local Supabase development. The Supabase CLI is installed with `npm ci`.
 - 🗄️ A Supabase account with a project already created
-- 🤖 A Telegram bot created via [@BotFather](https://t.me/BotFather)
 
 ## 📥 Installation
 
@@ -74,14 +72,6 @@ After changing local email templates, restart the Supabase CLI stack with `npx s
 | Variable | Description |
 |---|---|
 | `NEXT_PUBLIC_GOOGLE_MAPS_KEY` | API key for the Google Maps JavaScript API, used to display court locations. Restrict the key by domain before using it in production. |
-
-### 🤖 Telegram
-
-| Variable | Description |
-|---|---|
-| `TELEGRAM_BOT_TOKEN` | Bot token, generated via [@BotFather](https://t.me/BotFather) when creating the bot with `/newbot`. |
-| `TELEGRAM_WEBHOOK_SECRET` | Arbitrary secret sent in the Telegram webhook to verify requests are legitimate and not from third parties. |
-| `ADMIN_CHAT_IDS` | Comma-separated list of chat IDs that will receive administrative notifications. |
 
 ### ▲ Vercel
 

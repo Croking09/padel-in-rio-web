@@ -1,9 +1,4 @@
-import {
-  Instagram,
-  Gmail,
-  WhatsApp,
-  Telegram,
-} from "@/shared/components/icons";
+import { Instagram, Gmail, WhatsApp } from "@/shared/components/icons";
 import { cn } from "@/lib/utils";
 import SocialItem from "./socialItem";
 
@@ -23,12 +18,6 @@ export default function Socials({ className }: { className?: string }) {
       />
 
       <SocialItem icon={<WhatsApp className="size-8" />} text="696 50 38 98" />
-
-      <SocialItem
-        icon={<Telegram className="w-8 h-8" />}
-        href="https://t.me/Padel_in_Rio_bot"
-        text="t.me/Padel_in_Rio_bot"
-      />
     </div>
   );
 }

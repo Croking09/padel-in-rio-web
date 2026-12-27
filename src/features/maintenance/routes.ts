@@ -18,6 +18,6 @@ export function isConfigurablePath(path: unknown): path is string {
     typeof path === "string" &&
     path.length <= 256 &&
     /^(\/|(?:\/[A-Za-z0-9_-]+)+)$/.test(path) &&
-    !/^\/(admin|auth|maintenance|telegram|_next)(\/|$)/.test(path)
+    !/^\/(admin|auth|maintenance|_next)(\/|$)/.test(path)
   );
 }

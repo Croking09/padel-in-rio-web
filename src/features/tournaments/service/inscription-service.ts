@@ -2,8 +2,6 @@ import "server-only";
 
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
-import { TELEGRAM_ADMINS, sendMessage } from "@/lib/telegram/utils";
-import { newInscriptionMessage } from "@/lib/telegram/commands/inscriptions";
 import { isPgError } from "@/lib/errors";
 import type { CreateInscriptionInput } from "@/features/tournaments/types/inscription";
 import { authServerService } from "@/features/auth/service/auth-server-service";
@@ -39,7 +37,7 @@ export const inscriptionService = {
       const supabase = await createSupabaseServerClient();
       const { data, error } = await supabase
         .from("tournaments")
-        .select("name, inscription_end_date, manually_closed")
+        .select("inscription_end_date, manually_closed")
         .eq("id", tournament_id)
         .single();
 
@@ -94,50 +92,7 @@ export const inscriptionService = {
       };
     }
 
-    const adminMessage = newInscriptionMessage(
-      tournament.name,
-      player1_full_name,
-      player2_full_name,
-      phone_number,
-      category,
-    );
-
-    for (const admin of TELEGRAM_ADMINS) {
-      await sendMessage(admin, adminMessage, { parse_mode: "Markdown" });
-    }
-
     return { success: true as const };
-  },
-
-  async getAllForOpenTournaments() {
-    try {
-      const supabase = createSupabaseAdminClient();
-      const today = new Date().toISOString();
-
-      const { data, error } = await supabase
-        .from("inscriptions")
-        .select(
-          `
-          *,
-          tournament:tournament_id (
-            name,
-            inscription_end_date,
-            manually_closed
-          )
-        `,
-        )
-        .eq("tournament.manually_closed", false)
-        .gte("tournament.inscription_end_date", today);
-
-      if (error) throw error;
-
-      return { data, success: true as const };
-    } catch {
-      return {
-        success: false as const,
-        error: "Hubo un error al obtener las inscripciones.",
-      };
-    }
   },
 
   async getByTournament(tournamentId: number) {
