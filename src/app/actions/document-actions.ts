@@ -10,7 +10,7 @@ export async function getLeagueRules(seasonId: number) {
   return documentService.getLeagueRules(seasonId);
 }
 
-export async function getCookiePolicy() {
+export async function getCookiePolicy(): Promise<string> {
   "use cache";
   cacheLife("max");
 

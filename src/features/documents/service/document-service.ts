@@ -1,5 +1,6 @@
 import "server-only";
 
+import { readFile } from "node:fs/promises";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 
 async function downloadDocument(path: string): Promise<string> {
@@ -13,6 +14,10 @@ async function downloadDocument(path: string): Promise<string> {
 }
 
 export const documentService = {
+  async getCookiePolicy(): Promise<string> {
+    return readFile("public/documents/cookie-policy/cookie-policy.md", "utf8");
+  },
+
   async getLeagueRules(seasonId: number) {
     try {
       return {
@@ -22,9 +27,5 @@ export const documentService = {
     } catch {
       return { success: false as const };
     }
-  },
-
-  async getCookiePolicy() {
-    return downloadDocument("cookie_policy.md");
   },
 };
